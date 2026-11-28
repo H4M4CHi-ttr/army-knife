@@ -1,5 +1,14 @@
 # DevToys overlap policy
 
+## Hex dump / binary viewer (2026-11-29 JST)
+
+This tool defaults **on**. The [official bundled DevToys catalog](https://devtoys.app/)
+does not list a binary file viewer. Its radix converter converts numbers, and its
+Base64 tools encode or decode input. This viewer examines raw file bytes at absolute
+offsets and finds byte patterns within a bounded file slice. Army Knife's magic
+bytes inspector identifies known file signatures, while this viewer presents the
+requested bytes without inferring a file type.
+
 ## .gitignore rule tester (2026-11-28 JST)
 
 This tool defaults **on**. The [official bundled DevToys catalog](https://devtoys.app/)

@@ -1,4 +1,5 @@
 import { csvKeyDiffMessages } from "./csv-key-diff.ts";
+import { binaryHexMessages } from "./binary-hex.ts";
 import { gitignoreMessages } from "./gitignore.ts";
 import { cidrAggregateMessages } from "./cidr-aggregate.ts";
 import { gitBranchMessages } from "./git-branch.ts";
@@ -63,6 +64,7 @@ export const messages = {
     ...cidrAggregateMessages["en"],
     ...gitBranchMessages["en"],
     ...csvKeyDiffMessages["en"],
+    ...binaryHexMessages["en"],
     ...gitignoreMessages["en"],
     ...hreflangMessages["en"],
     ...iCalendarMessages["en"],
@@ -118,6 +120,7 @@ export const messages = {
     ...cidrAggregateMessages["ja"],
     ...gitBranchMessages["ja"],
     ...csvKeyDiffMessages["ja"],
+    ...binaryHexMessages["ja"],
     ...gitignoreMessages["ja"],
     ...hreflangMessages["ja"],
     ...iCalendarMessages["ja"],
@@ -173,6 +176,7 @@ export const messages = {
     ...cidrAggregateMessages["zh-CN"],
     ...gitBranchMessages["zh-CN"],
     ...csvKeyDiffMessages["zh-CN"],
+    ...binaryHexMessages["zh-CN"],
     ...gitignoreMessages["zh-CN"],
     ...hreflangMessages["zh-CN"],
     ...iCalendarMessages["zh-CN"],
@@ -228,6 +232,7 @@ export const messages = {
     ...cidrAggregateMessages["zh-TW"],
     ...gitBranchMessages["zh-TW"],
     ...csvKeyDiffMessages["zh-TW"],
+    ...binaryHexMessages["zh-TW"],
     ...gitignoreMessages["zh-TW"],
     ...hreflangMessages["zh-TW"],
     ...iCalendarMessages["zh-TW"],
@@ -283,6 +288,7 @@ export const messages = {
     ...cidrAggregateMessages["ko"],
     ...gitBranchMessages["ko"],
     ...csvKeyDiffMessages["ko"],
+    ...binaryHexMessages["ko"],
     ...gitignoreMessages["ko"],
     ...hreflangMessages["ko"],
     ...iCalendarMessages["ko"],

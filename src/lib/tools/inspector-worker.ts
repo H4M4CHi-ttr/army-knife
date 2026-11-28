@@ -1,4 +1,5 @@
 import type { CsvDiffInput, CsvDiffReport } from "./csv-key-diff";
+import type { BinarySearchReport, BinarySource } from "./binary-hex";
 import type { GitignoreInput, GitignoreReport } from "./gitignore";
 import type { HreflangPairInput, HreflangPairReport } from "./hreflang";
 import type { ICalendarReport } from "./icalendar";
@@ -7,6 +8,7 @@ import type { CaseStyle, LiteralFormat, LiteralDirection, TextAnalysis } from ".
 import type { ConflictEntry, ConflictDiagnostic } from "./inspectors";
 
 export type InspectorWorkerRequest =
+  | { kind: "binary-hex"; input: { window: BinarySource; pattern: Uint8Array; start: number; length: number } }
   | { kind: "text-stats"; input: string; locale: string; style: CaseStyle }
   | { kind: "string-literals"; input: string; format: LiteralFormat; direction: LiteralDirection }
   | { kind: "git-conflicts"; input: string }
@@ -15,6 +17,7 @@ export type InspectorWorkerRequest =
   | { kind: "csv-key-diff"; input: CsvDiffInput }
   | { kind: "gitignore"; input: GitignoreInput };
 export type InspectorWorkerResult =
+  | { kind: "binary-hex"; data: BinarySearchReport }
   | { kind: "text-stats"; data: TextAnalysis }
   | { kind: "string-literals"; data: string }
   | { kind: "icalendar"; data: ICalendarReport }
