@@ -1,4 +1,5 @@
 import { csvKeyDiffGuide } from "./csv-key-diff-guide.ts";
+import { binaryHexGuide } from "./binary-hex-guide.ts";
 import { gitignoreGuide } from "./gitignore-guide.ts";
 import { cidrAggregateGuide } from "./cidr-aggregate-guide.ts";
 import { gitBranchGuide } from "./git-branch-guide.ts";
@@ -182,6 +183,7 @@ export const toolGuides = {
   "cidr-aggregate": cidrAggregateGuide,
   "git-branch": gitBranchGuide,
   "csv-key-diff": csvKeyDiffGuide,
+  "binary-hex": binaryHexGuide,
   gitignore: gitignoreGuide,
   hreflang: hreflangGuide,
   icalendar: iCalendarGuide,

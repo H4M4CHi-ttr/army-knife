@@ -1,4 +1,5 @@
 export type ToolId =
+  | "binary-hex"
   | "gitignore"
   | "csv-key-diff"
   | "hreflang"
@@ -100,6 +101,8 @@ export interface ToolDefinition {
 }
 
 export const tools: readonly ToolDefinition[] = [
+  { id: "binary-hex", category: "data", wasm: false, devtoys: false,
+    keywords: "hex dump hexdump binary file viewer bytes offset ASCII UTF-8 byte pattern バイナリ 16進 十六进制 二进制 十六進位 二進位 바이너리 바이트", color: "purple" },
   { id: "gitignore", category: "text", wasm: false, devtoys: false,
     keywords: "gitignore git ignore check-ignore glob wildcard pattern negation matched path 除外 パターン 無視 忽略 排除 萬用字元 무시 패턴", color: "orange" },
   { id: "csv-key-diff", category: "data", wasm: false, devtoys: false,

@@ -10,6 +10,14 @@ self.onmessage = async (event: MessageEvent<InspectorWorkerRequest>) => {
   try {
     let result: InspectorWorkerResult;
     switch (request.kind) {
+      case "binary-hex": {
+        const { BINARY_HEX_LIMITS, findBinaryPattern, readBinarySlice } = await import("../lib/tools/binary-hex");
+        const { window, pattern, start, length } = request.input;
+        if (length < 1 || length > BINARY_HEX_LIMITS.searchBytes) throw new ToolError("BINARY_HEX_RANGE");
+        const bytes = await readBinarySlice(window, length);
+        result = { kind: request.kind, data: findBinaryPattern(bytes, pattern, start) };
+        break;
+      }
       case "text-stats":
         result = { kind: request.kind, data: analyzeText(request.input, request.locale, request.style) };
         break;
