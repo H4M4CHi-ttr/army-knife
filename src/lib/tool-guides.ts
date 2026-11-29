@@ -10,6 +10,7 @@ import { websocketAcceptGuide } from "./websocket-accept-guide.ts";
 import { pgTextArrayGuide } from "./pg-text-array-guide.ts";
 import { contentRangeGuide } from "./content-range-guide.ts";
 import { dnsTxtGuide } from "./dns-txt-guide.ts";
+import { pgIdentifierGuide } from "./pg-identifier-guide.ts";
 import { pgLsnGuide } from "./pg-lsn-guide.ts";
 import { forwardedGuide } from "./forwarded-guide.ts";
 import { acceptGuide } from "./http-accept-guide.ts";
@@ -195,6 +196,7 @@ export const toolGuides = {
   "content-range": contentRangeGuide,
   "pg-text-array": pgTextArrayGuide,
   "dns-txt": dnsTxtGuide,
+  "pg-identifier": pgIdentifierGuide,
   "pg-lsn": pgLsnGuide,
   forwarded: forwardedGuide,
   hsts: hstsGuide,

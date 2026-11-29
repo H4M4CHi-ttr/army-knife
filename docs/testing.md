@@ -1,5 +1,16 @@
 # Testing and deployment
 
+## PostgreSQL identifier preview coverage (2026-11-30 JST)
+
+The pure tests cover UTF-8 clipping at the 63-byte boundary, ASCII folding,
+distinct-name groups, invalid rows, exact input bounds and visible escapes.
+The real Vapor route checks sample, mode switching, rejection and recovery.
+Production Chromium and Firefox cover all five locales, both themes, keyboard,
+desktop and 390 px viewports, raw CRLF paste boundaries, inert rendering, local
+state reset and requests against the exact distribution manifest. The public
+smoke test checks the existing Pages revision and both modes.
+See [comparison assumptions and limits](pg-identifier.md).
+
 ## .gitignore rule tester coverage (2026-11-28 JST)
 
 Pure tests compare decisions, winning patterns and their line numbers with

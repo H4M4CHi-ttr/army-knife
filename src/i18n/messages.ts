@@ -10,6 +10,7 @@ import { websocketAcceptMessages } from "./websocket-accept.ts";
 import { pgTextArrayMessages } from "./pg-text-array.ts";
 import { contentRangeMessages } from "./content-range.ts";
 import { dnsTxtMessages } from "./dns-txt.ts";
+import { pgIdentifierMessages } from "./pg-identifier.ts";
 import { pgLsnMessages } from "./pg-lsn.ts";
 import { forwardedMessages } from "./forwarded.ts";
 import { acceptMessages } from "./http-accept.ts";
@@ -73,6 +74,7 @@ export const messages = {
     ...pgTextArrayMessages.en,
     ...contentRangeMessages.en,
     ...dnsTxtMessages.en,
+    ...pgIdentifierMessages.en,
     ...pgLsnMessages.en,
     ...mergePatchMessages.en,
     ...forwardedMessages.en,
@@ -129,6 +131,7 @@ export const messages = {
     ...pgTextArrayMessages.ja,
     ...contentRangeMessages.ja,
     ...dnsTxtMessages.ja,
+    ...pgIdentifierMessages.ja,
     ...pgLsnMessages.ja,
     ...mergePatchMessages.ja,
     ...forwardedMessages.ja,
@@ -185,6 +188,7 @@ export const messages = {
     ...pgTextArrayMessages["zh-CN"],
     ...contentRangeMessages["zh-CN"],
     ...dnsTxtMessages["zh-CN"],
+    ...pgIdentifierMessages["zh-CN"],
     ...pgLsnMessages["zh-CN"],
     ...mergePatchMessages["zh-CN"],
     ...forwardedMessages["zh-CN"],
@@ -241,6 +245,7 @@ export const messages = {
     ...pgTextArrayMessages["zh-TW"],
     ...contentRangeMessages["zh-TW"],
     ...dnsTxtMessages["zh-TW"],
+    ...pgIdentifierMessages["zh-TW"],
     ...pgLsnMessages["zh-TW"],
     ...mergePatchMessages["zh-TW"],
     ...forwardedMessages["zh-TW"],
@@ -297,6 +302,7 @@ export const messages = {
     ...pgTextArrayMessages.ko,
     ...contentRangeMessages.ko,
     ...dnsTxtMessages.ko,
+    ...pgIdentifierMessages.ko,
     ...pgLsnMessages.ko,
     ...mergePatchMessages.ko,
     ...forwardedMessages.ko,

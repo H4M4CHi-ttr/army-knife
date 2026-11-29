@@ -45,6 +45,7 @@ const icons = {
   "pg-text-array": Braces,
   "content-range": Ruler,
   "dns-txt": Network,
+  "pg-identifier": CaseSensitive,
   "pg-lsn": GitCompareArrows,
   forwarded: Workflow,
   "http-accept": GitCompareArrows,
