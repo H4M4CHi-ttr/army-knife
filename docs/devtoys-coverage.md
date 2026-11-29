@@ -1,5 +1,13 @@
 # DevToys overlap policy
 
+## PostgreSQL identifier preview (2026-11-30 JST)
+
+This tool defaults **on**. The [official bundled DevToys catalog](https://devtoys.app/)
+lists a SQL formatter and text analyzer. PostgreSQL's UTF-8 identifier clipping
+and the resulting same-name groups are a separate workflow. Army Knife's slug
+generator creates new names, and its DSN, WAL LSN and text-array tools cover
+other PostgreSQL tasks. [Name comparison rules and limits](pg-identifier.md).
+
 ## Hex dump / binary viewer (2026-11-29 JST)
 
 This tool defaults **on**. The [official bundled DevToys catalog](https://devtoys.app/)

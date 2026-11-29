@@ -216,6 +216,36 @@ describe("App integration with real local tools", () => {
     expect(wrapper.get<HTMLTextAreaElement>(after).element.value).toBe("");
   });
 
+  it("previews PostgreSQL identifier collisions through the Vapor route and invalidates rejected edits", async () => {
+    const wrapper = await mountPage(toolPath("en", "pg-identifier"));
+    await expectElement(wrapper, "#pg-identifier-input");
+    const editor = wrapper.get<HTMLTextAreaElement>("#pg-identifier-input");
+    const groups = '[data-testid="pg-identifier-group"]';
+    const rows = '[data-testid="pg-identifier-row"]';
+    await wrapper.get('[data-testid="pg-identifier-sample"]').trigger("click");
+    expect(wrapper.get(groups).text()).toContain("Lines 1, 2");
+    await wrapper.get("#pg-identifier-mode").setValue("fold-ascii");
+    expect(wrapper.get(groups).text()).toContain('"orders"');
+    expect(wrapper.get(groups).text()).toContain("Lines 3, 4");
+    expect(wrapper.findAll('[data-testid="pg-identifier-row-error"]')).toHaveLength(2);
+
+    editor.element.select();
+    const paste = new Event("paste", { bubbles: true, cancelable: true });
+    Object.defineProperty(paste, "clipboardData", { value: { getData: () => "name\ranother" } });
+    expect(editor.element.dispatchEvent(paste)).toBe(false);
+    await nextTick();
+    expect(wrapper.findAll(rows)).toHaveLength(0);
+    expect(wrapper.get("#pg-identifier-error").text()).toContain("standalone CR");
+
+    await editor.setValue("Orders\n\norders");
+    expect(wrapper.get(groups).text()).toContain("Lines 1, 3");
+    expect(wrapper.find("#pg-identifier-error").exists()).toBe(false);
+    await wrapper.get('[data-testid="pg-identifier-clear"]').trigger("click");
+    expect(editor.element.value).toBe("");
+    expect(wrapper.get<HTMLSelectElement>("#pg-identifier-mode").element.value).toBe("preserve");
+    expect(wrapper.findAll(rows)).toHaveLength(0);
+  });
+
   it("compares pasted hreflang heads in the real Vapor tool and removes invalidated results", async () => {
     const wrapper = await mountPage(toolPath("en", "hreflang"));
     await expectElement(wrapper, "#hreflang-a-head");
