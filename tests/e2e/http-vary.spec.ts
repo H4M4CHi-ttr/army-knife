@@ -63,7 +63,7 @@ function paste(editor: Locator, text: string) {
 
 test("checks CRLF paste byte limits before normalization and clears rejected results", async ({ page }) => {
   await page.goto("./en/tools/http-vary/");
-  const vary = page.locator("#http-vary-vary");
+  const vary = page.locator("#http-vary-input");
   const original = page.locator("#http-vary-original");
   const later = page.locator("#http-vary-later");
   const outcome = page.getByTestId("http-vary-outcome");
@@ -108,7 +108,7 @@ test("keeps recorded values in memory and only requests exact distribution asset
   await page.goto("./en/tools/http-vary/");
   const original = page.locator("#http-vary-original");
   const later = page.locator("#http-vary-later");
-  const vary = page.locator("#http-vary-vary");
+  const vary = page.locator("#http-vary-input");
   const report = page.getByTestId("http-vary-result");
   const text = `X-Mode: <img src="https://example.invalid/${marker}">`;
   await vary.fill("X-Mode");

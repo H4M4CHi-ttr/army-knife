@@ -218,12 +218,12 @@ describe("App integration with real local tools", () => {
 
   it("compares recorded Vary fields on the real Vapor route and clears stale results", async () => {
     const wrapper = await mountPage(toolPath("en", "http-vary"));
-    await expectElement(wrapper, "#http-vary-vary");
+    await expectElement(wrapper, "#http-vary-input");
     const result = '[data-testid="http-vary-outcome"]';
     await wrapper.get('[data-testid="http-vary-sample"]').trigger("click");
     expect(wrapper.get(result).text()).toBe("Vary does not match");
     expect(wrapper.findAll('[data-testid="http-vary-field"]')).toHaveLength(4);
-    const input = wrapper.get<HTMLTextAreaElement>("#http-vary-vary");
+    const input = wrapper.get<HTMLTextAreaElement>("#http-vary-input");
     await input.setValue("Accept-Language");
     expect(wrapper.get(result).text()).toBe("Vary matches");
     await input.setValue("Invalid field");

@@ -9,9 +9,9 @@ import { HTTP_VARY_SAMPLE } from "@/lib/tools/http-vary-sample";
 
 const { t } = useAppI18n();
 const inputs = [
-  { id: "vary", bytes: HTTP_VARY_LIMITS.varyBytes, rows: 2, parseErrors: ["HTTP_VARY_SYNTAX", "HTTP_VARY_SLOTS"] },
-  { id: "original", bytes: HTTP_VARY_LIMITS.requestBytes, rows: 5, parseErrors: ["HTTP_VARY_ORIGINAL", "HTTP_VARY_ORIGINAL_LINES"] },
-  { id: "later", bytes: HTTP_VARY_LIMITS.requestBytes, rows: 5, parseErrors: ["HTTP_VARY_LATER", "HTTP_VARY_LATER_LINES"] },
+  { id: "vary", editorId: "http-vary-input", bytes: HTTP_VARY_LIMITS.varyBytes, rows: 2, parseErrors: ["HTTP_VARY_SYNTAX", "HTTP_VARY_SLOTS"] },
+  { id: "original", editorId: "http-vary-original", bytes: HTTP_VARY_LIMITS.requestBytes, rows: 5, parseErrors: ["HTTP_VARY_ORIGINAL", "HTTP_VARY_ORIGINAL_LINES"] },
+  { id: "later", editorId: "http-vary-later", bytes: HTTP_VARY_LIMITS.requestBytes, rows: 5, parseErrors: ["HTTP_VARY_LATER", "HTTP_VARY_LATER_LINES"] },
 ] as const;
 
 type Input = (typeof inputs)[number];
@@ -34,7 +34,7 @@ function hasParseError(input: Input): boolean {
 }
 
 function descriptions(input: Input): string {
-  const prefix = "http-vary-" + input.id;
+  const prefix = input.editorId;
   if (rejections[input.id]) return prefix + "-help " + prefix + "-error";
   return prefix + "-help" + (hasParseError(input) ? " http-vary-parse-error" : "");
 }
@@ -97,9 +97,9 @@ function replace(sample: boolean) {
     </div>
     <div class="vary-inputs">
       <div v-for="input in inputs" :key="input.id" class="code-field">
-        <label class="field-label" :for="'http-vary-' + input.id">{{ t("httpVary.input." + input.id) }}</label>
+        <label class="field-label" :for="input.editorId">{{ t("httpVary.input." + input.id) }}</label>
         <textarea
-          :id="'http-vary-' + input.id"
+          :id="input.editorId"
           :value="values[input.id]"
           :rows="input.rows"
           class="code-editor w-full border-input focus-visible:border-ring focus-visible:ring-ring/50 outline-none focus-visible:ring-3"
@@ -114,10 +114,10 @@ function replace(sample: boolean) {
           @dragover.prevent
           @drop.prevent
         />
-        <p :id="'http-vary-' + input.id + '-help'" class="input-footnote">
+        <p :id="input.editorId + '-help'" class="input-footnote">
           {{ t(input.id === "vary" ? "httpVary.varyHelp" : "httpVary.requestHelp") }}
         </p>
-        <p v-if="rejections[input.id]" :id="'http-vary-' + input.id + '-error'" class="error-panel" role="alert">
+        <p v-if="rejections[input.id]" :id="input.editorId + '-error'" class="error-panel" role="alert">
           {{ t("errors." + rejections[input.id]) }}
         </p>
       </div>
