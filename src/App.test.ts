@@ -216,6 +216,28 @@ describe("App integration with real local tools", () => {
     expect(wrapper.get<HTMLTextAreaElement>(after).element.value).toBe("");
   });
 
+  it("compares recorded Vary fields on the real Vapor route and clears stale results", async () => {
+    const wrapper = await mountPage(toolPath("en", "http-vary"));
+    await expectElement(wrapper, "#http-vary-input");
+    const result = '[data-testid="http-vary-outcome"]';
+    await wrapper.get('[data-testid="http-vary-sample"]').trigger("click");
+    expect(wrapper.get(result).text()).toBe("Vary does not match");
+    expect(wrapper.findAll('[data-testid="http-vary-field"]')).toHaveLength(4);
+    const input = wrapper.get<HTMLTextAreaElement>("#http-vary-input");
+    await input.setValue("Accept-Language");
+    expect(wrapper.get(result).text()).toBe("Vary matches");
+    await input.setValue("Invalid field");
+    expect(input.attributes("aria-invalid")).toBe("true");
+    expect(input.attributes("aria-describedby")).toContain("http-vary-parse-error");
+    expect(wrapper.get('[role="alert"]').text()).toContain("comma-separated");
+    expect(wrapper.find(result).exists()).toBe(false);
+    await input.setValue("*");
+    expect(wrapper.get(result).text()).toBe("Vary: * always fails to match");
+    await wrapper.get('[data-testid="http-vary-clear"]').trigger("click");
+    expect(wrapper.find(result).exists()).toBe(false);
+    expect(input.element.value).toBe("");
+  });
+
   it("previews PostgreSQL identifier collisions through the Vapor route and invalidates rejected edits", async () => {
     const wrapper = await mountPage(toolPath("en", "pg-identifier"));
     await expectElement(wrapper, "#pg-identifier-input");
