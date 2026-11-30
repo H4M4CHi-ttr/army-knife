@@ -10,6 +10,7 @@ export type ToolId =
   | "websocket-accept"
   | "pg-text-array"
   | "content-range"
+  | "http-vary"
   | "dns-txt"
   | "pg-identifier"
   | "pg-lsn"
@@ -122,6 +123,8 @@ export const tools: readonly ToolDefinition[] = [
     keywords: "websocket sec-websocket-key sec-websocket-accept handshake sha1 nonce guid base64 ハンドシェイク 照合 接続 握手 交握 핸드셰이크 비교", color: "blue" },
   { id: "pg-text-array", category: "data", wasm: false, devtoys: false,
     keywords: "postgres postgresql text array json codec null quote escape literal 配列 変換 空文字 引用 数组 转换 空字符串 陣列 轉換 空字串 배열 변환 빈문자열", color: "purple" },
+  { id: "http-vary", category: "network", wasm: false, devtoys: false,
+    keywords: "http vary cache key variant rfc 9111 headers accept encoding language requests キャッシュ 再利用 照合 缓存 快取 캐시 비교", color: "blue" },
   { id: "content-range", category: "network", wasm: false, devtoys: false,
     keywords: "http content range response bytes partial download resume 206 416 offset complete length unknown 応答 区間 全体長 再開 响应 回應 范围 範圍 응답 범위", color: "blue" },
   { id: "dns-txt", category: "network", wasm: false, devtoys: false,

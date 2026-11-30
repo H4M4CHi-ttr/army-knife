@@ -44,6 +44,7 @@ const icons = {
   "websocket-accept": Link2,
   "pg-text-array": Braces,
   "content-range": Ruler,
+  "http-vary": GitCompareArrows,
   "dns-txt": Network,
   "pg-identifier": CaseSensitive,
   "pg-lsn": GitCompareArrows,

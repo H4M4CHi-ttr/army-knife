@@ -8,6 +8,7 @@ import { iCalendarMessages } from "./icalendar.ts";
 import { redisSlotsMessages } from "./redis-slots.ts";
 import { websocketAcceptMessages } from "./websocket-accept.ts";
 import { pgTextArrayMessages } from "./pg-text-array.ts";
+import { httpVaryMessages } from "./http-vary.ts";
 import { contentRangeMessages } from "./content-range.ts";
 import { dnsTxtMessages } from "./dns-txt.ts";
 import { pgIdentifierMessages } from "./pg-identifier.ts";
@@ -73,6 +74,7 @@ export const messages = {
     ...websocketAcceptMessages.en,
     ...pgTextArrayMessages.en,
     ...contentRangeMessages.en,
+    ...httpVaryMessages.en,
     ...dnsTxtMessages.en,
     ...pgIdentifierMessages.en,
     ...pgLsnMessages.en,
@@ -130,6 +132,7 @@ export const messages = {
     ...websocketAcceptMessages.ja,
     ...pgTextArrayMessages.ja,
     ...contentRangeMessages.ja,
+    ...httpVaryMessages.ja,
     ...dnsTxtMessages.ja,
     ...pgIdentifierMessages.ja,
     ...pgLsnMessages.ja,
@@ -187,6 +190,7 @@ export const messages = {
     ...websocketAcceptMessages["zh-CN"],
     ...pgTextArrayMessages["zh-CN"],
     ...contentRangeMessages["zh-CN"],
+    ...httpVaryMessages["zh-CN"],
     ...dnsTxtMessages["zh-CN"],
     ...pgIdentifierMessages["zh-CN"],
     ...pgLsnMessages["zh-CN"],
@@ -244,6 +248,7 @@ export const messages = {
     ...websocketAcceptMessages["zh-TW"],
     ...pgTextArrayMessages["zh-TW"],
     ...contentRangeMessages["zh-TW"],
+    ...httpVaryMessages["zh-TW"],
     ...dnsTxtMessages["zh-TW"],
     ...pgIdentifierMessages["zh-TW"],
     ...pgLsnMessages["zh-TW"],
@@ -301,6 +306,7 @@ export const messages = {
     ...websocketAcceptMessages.ko,
     ...pgTextArrayMessages.ko,
     ...contentRangeMessages.ko,
+    ...httpVaryMessages.ko,
     ...dnsTxtMessages.ko,
     ...pgIdentifierMessages.ko,
     ...pgLsnMessages.ko,

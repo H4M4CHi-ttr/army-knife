@@ -1,5 +1,13 @@
 # DevToys overlap policy
 
+## HTTP Vary comparison (2026-12-01 JST)
+
+This tool defaults **on**. The [bundled DevToys catalog](https://devtoys.app/)
+includes general-purpose text and list comparison. This tool applies the cache
+selection rules to request fields nominated by a stored HTTP response. Army Knife's
+Cache-Control, Cache-Status and Cache Age tools cover directives, an observed
+chain and timing respectively. [HTTP Vary comparison rules](http-vary.md).
+
 ## PostgreSQL identifier preview (2026-11-30 JST)
 
 This tool defaults **on**. The [official bundled DevToys catalog](https://devtoys.app/)

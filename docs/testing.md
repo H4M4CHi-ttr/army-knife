@@ -1,5 +1,16 @@
 # Testing and deployment
 
+## HTTP Vary comparison coverage (2026-12-01 JST)
+
+The parser tests cover case, absence versus a present empty value, wildcard,
+ordered repeated lists, quality weights, uncertain comparisons, malformed
+input and raw byte and line limits. The real Vapor route tests invalidation
+and recovery. Chromium and Firefox cover all five locales, both themes,
+keyboard operation, 390 px layout, CRLF paste boundaries, memory-only lifecycle
+and the exact distribution asset manifest. The live Pages smoke test uses the
+merge revision and verifies both a matching field and a wildcard.
+See [comparison rules and limits](http-vary.md).
+
 ## PostgreSQL identifier preview coverage (2026-11-30 JST)
 
 The pure tests cover UTF-8 clipping at the 63-byte boundary, ASCII folding,
