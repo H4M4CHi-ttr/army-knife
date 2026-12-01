@@ -43,6 +43,7 @@ function inputSelector(id: ToolId): string {
   if (id === "gitignore") return "#gitignore-rules";
   if (id === "hreflang") return "#hreflang-a-url";
   if (id === "pg-lsn") return "#pg-lsn-first";
+  if (id === "css-font-weight") return "#css-font-weight-request";
   if (id === "json-merge-patch") return "#merge-patch-target";
   if (id === "trace-context") return "#trace-parent-input";
   if (id === "http-link") return "#http-link-input";

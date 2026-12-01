@@ -1,5 +1,16 @@
 # Testing and deployment
 
+## CSS font-weight matching coverage (2026-12-02 JST)
+
+Parser and matcher tests cover the directional search at 400 and 500,
+fractional precision, exact matches, reversed and overlapping intervals,
+duplicate faces, and input limits. The real Vapor route checks invalidation
+and recovery. Chromium and Firefox cover the five locales, both themes,
+keyboard operation, 390 px layout, CRLF paste boundaries, memory reset and
+the exact distribution asset manifest. The public Pages smoke test binds
+the asset manifest to the deployment revision and checks a fallback and
+an exact interval match. [Matching rules and input limits](css-font-weight.md).
+
 ## HTTP Vary comparison coverage (2026-12-01 JST)
 
 The parser tests cover case, absence versus a present empty value, wildcard,

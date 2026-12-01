@@ -216,6 +216,29 @@ describe("App integration with real local tools", () => {
     expect(wrapper.get<HTMLTextAreaElement>(after).element.value).toBe("");
   });
 
+  it("updates the CSS font-weight result through the real Vapor route", async () => {
+    const wrapper = await mountPage(toolPath("en", "css-font-weight"));
+    await expectElement(wrapper, "#css-font-weight-request");
+    const request = wrapper.get<HTMLTextAreaElement>("#css-font-weight-request");
+    const faces = wrapper.get<HTMLTextAreaElement>("#css-font-weight-faces");
+    const result = '[data-testid="css-font-weight-match"]';
+    await wrapper.get('[data-testid="css-font-weight-sample"]').trigger("click");
+    expect(wrapper.get(result).text()).toBe("Matched weight: 475.25");
+    await request.setValue("449");
+    expect(wrapper.get(result).text()).toBe("Matched weight: 449");
+    await faces.setValue("449\n800 auto");
+    expect(faces.attributes("aria-invalid")).toBe("true");
+    expect(faces.attributes("aria-describedby")).toContain("css-font-weight-faces-error");
+    expect(wrapper.get('[role="alert"]').text()).toContain("Line 2");
+    expect(wrapper.find(result).exists()).toBe(false);
+    await faces.setValue("400 500\n449");
+    expect(wrapper.get('[data-testid="css-font-weight-lines"]').text()).toBe("Candidate face lines: 1, 2");
+    await wrapper.get('[data-testid="css-font-weight-clear"]').trigger("click");
+    expect(request.element.value).toBe("");
+    expect(faces.element.value).toBe("");
+    expect(wrapper.find(result).exists()).toBe(false);
+  });
+
   it("compares recorded Vary fields on the real Vapor route and clears stale results", async () => {
     const wrapper = await mountPage(toolPath("en", "http-vary"));
     await expectElement(wrapper, "#http-vary-input");

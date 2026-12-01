@@ -56,6 +56,7 @@ const ContentRangeTool = defineAsyncComponent(() => import("@/components/tools/C
 const PgTextArrayTool = defineAsyncComponent(() => import("@/components/tools/PgTextArrayTool.vue"));
 const DnsTxtTool = defineAsyncComponent(() => import("@/components/tools/DnsTxtTool.vue"));
 const HttpVaryTool = defineAsyncComponent(() => import("@/components/tools/HttpVaryTool.vue"));
+const CssFontWeightTool = defineAsyncComponent(() => import("@/components/tools/CssFontWeightTool.vue"));
 const PgIdentifierTool = defineAsyncComponent(() => import("@/components/tools/PgIdentifierTool.vue"));
 const PgLsnTool = defineAsyncComponent(() => import("@/components/tools/PgLsnTool.vue"));
 const ForwardedTool = defineAsyncComponent(() => import("@/components/tools/ForwardedTool.vue"));
@@ -895,6 +896,7 @@ onBeforeUnmount(() => {
             <PgTextArrayTool v-else-if="selectedTool.id === 'pg-text-array'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <DnsTxtTool v-else-if="selectedTool.id === 'dns-txt'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <HttpVaryTool v-else-if="selectedTool.id === 'http-vary'" :key="`${selectedTool.id}:${preferences.locale}`" />
+            <CssFontWeightTool v-else-if="selectedTool.id === 'css-font-weight'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <PgIdentifierTool v-else-if="selectedTool.id === 'pg-identifier'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <PgLsnTool v-else-if="selectedTool.id === 'pg-lsn'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <ForwardedTool v-else-if="selectedTool.id === 'forwarded'" :key="`${selectedTool.id}:${preferences.locale}`" />
