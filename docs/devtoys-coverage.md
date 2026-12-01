@@ -1,5 +1,14 @@
 # DevToys overlap policy
 
+## CSS font-weight matching (2026-12-02 JST)
+
+This tool defaults **on**. The [DevToys catalog](https://devtoys.app/) lists
+no weight matching tool among its bundled and third-party entries. Army
+Knife's fluid type scale calculates font sizes, and its CSS specificity
+tool compares selector weights. This tool diagnoses declared face
+availability and the font-weight fallback order.
+[Matching rules and input limits](css-font-weight.md).
+
 ## HTTP Vary comparison (2026-12-01 JST)
 
 This tool defaults **on**. The [bundled DevToys catalog](https://devtoys.app/)

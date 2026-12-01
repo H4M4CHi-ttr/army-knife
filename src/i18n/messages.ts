@@ -9,6 +9,7 @@ import { redisSlotsMessages } from "./redis-slots.ts";
 import { websocketAcceptMessages } from "./websocket-accept.ts";
 import { pgTextArrayMessages } from "./pg-text-array.ts";
 import { httpVaryMessages } from "./http-vary.ts";
+import { cssFontWeightMessages } from "./css-font-weight.ts";
 import { contentRangeMessages } from "./content-range.ts";
 import { dnsTxtMessages } from "./dns-txt.ts";
 import { pgIdentifierMessages } from "./pg-identifier.ts";
@@ -75,6 +76,7 @@ export const messages = {
     ...pgTextArrayMessages.en,
     ...contentRangeMessages.en,
     ...httpVaryMessages.en,
+    ...cssFontWeightMessages.en,
     ...dnsTxtMessages.en,
     ...pgIdentifierMessages.en,
     ...pgLsnMessages.en,
@@ -133,6 +135,7 @@ export const messages = {
     ...pgTextArrayMessages.ja,
     ...contentRangeMessages.ja,
     ...httpVaryMessages.ja,
+    ...cssFontWeightMessages.ja,
     ...dnsTxtMessages.ja,
     ...pgIdentifierMessages.ja,
     ...pgLsnMessages.ja,
@@ -191,6 +194,7 @@ export const messages = {
     ...pgTextArrayMessages["zh-CN"],
     ...contentRangeMessages["zh-CN"],
     ...httpVaryMessages["zh-CN"],
+    ...cssFontWeightMessages["zh-CN"],
     ...dnsTxtMessages["zh-CN"],
     ...pgIdentifierMessages["zh-CN"],
     ...pgLsnMessages["zh-CN"],
@@ -249,6 +253,7 @@ export const messages = {
     ...pgTextArrayMessages["zh-TW"],
     ...contentRangeMessages["zh-TW"],
     ...httpVaryMessages["zh-TW"],
+    ...cssFontWeightMessages["zh-TW"],
     ...dnsTxtMessages["zh-TW"],
     ...pgIdentifierMessages["zh-TW"],
     ...pgLsnMessages["zh-TW"],
@@ -307,6 +312,7 @@ export const messages = {
     ...pgTextArrayMessages.ko,
     ...contentRangeMessages.ko,
     ...httpVaryMessages.ko,
+    ...cssFontWeightMessages.ko,
     ...dnsTxtMessages.ko,
     ...pgIdentifierMessages.ko,
     ...pgLsnMessages.ko,
