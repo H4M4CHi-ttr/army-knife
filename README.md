@@ -81,7 +81,7 @@ DevToys を補完する、ブラウザ内で動く開発者向けツール集で
 | ダミーテキスト生成      | 多言語・固定seedで再現できる段落/文/文字数のプレースホルダー生成             | TypeScript          | オフ     |
 | CSS セレクター詳細度    | Selectors 4 の対応範囲で (a,b,c) と構成要素別スコアを比較                    | TypeScript          | オフ     |
 | HTMLアクセシビリティ検査 | HTMLのalt・ラベル・見出し順・ID重複などを静的に確認                         | TypeScript          | オン     |
-| CSS font-weight 照合 | 要求ウェイトを宣言済みフェイスのウェイト範囲に照合 | TypeScript | オン |
+| CSS フォントウェイト照合 | 要求ウェイトを宣言済みフェイスのウェイト範囲に照合 | TypeScript | オン |
 | CSS fluid typography  | ビューポートとフォントサイズの2点から clamp() 式とプレビューを生成           | TypeScript          | オフ     |
 | cubic-bezier 調整 | CSS easing の制御点と曲線プレビュー | TypeScript | オフ |
 | CSS グラデーション | linear/radial の停止点・位置を編集 | TypeScript | オフ |
@@ -104,7 +104,7 @@ DevToys を補完する、ブラウザ内で動く開発者向けツール集で
 | パスワード・ランダムトークン生成 | 指定文字集合・除外・長さ・件数を指定して安全な乱数生成 | TypeScript | オフ |
 | Open Graph/Twitter Cardメタタグ生成 | HTML属性をエスケープしたOGP・SNS用メタタグ、ローカル模擬プレビュー | TypeScript | オン |
 
-### CSS font-weight 照合（2026-12-02 JST）
+### CSS フォントウェイト照合（2026-12-02 JST）
 
 同じフォントファミリーの要求ウェイトと候補フェイスのウェイトや範囲を入力すると、CSS のウェイト照合で選ばれる値、選択理由、候補の行番号が分かります。400～500の範囲で数値上最も近い値と結果が異なる場合も確認できます。[照合規則・入力上限](docs/css-font-weight.md)。
 

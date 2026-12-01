@@ -26,7 +26,7 @@ export const cssFontWeightMessages = {
     "cssFontWeight.error.newline": "Use LF or CRLF for line breaks.",
   },
   "ja": {
-    "tool.css-font-weight.name": "CSS font-weight 照合",
+    "tool.css-font-weight.name": "CSS フォントウェイト照合",
     "tool.css-font-weight.description": "CSS のウェイト照合で選ばれるウェイトと、候補に残るフォントフェイスの行を確認します。",
     "tool.css-font-weight.hint": "幅とスタイルを照合済みの1つのフォントファミリーについて、要求ウェイトの計算値と利用可能なウェイトを入力します。",
     "cssFontWeight.input.request": "要求ウェイト",
@@ -104,7 +104,7 @@ export const cssFontWeightMessages = {
     "cssFontWeight.error.newline": "請使用 LF 或 CRLF 換行。",
   },
   "ko": {
-    "tool.css-font-weight.name": "CSS font-weight 일치 검사",
+    "tool.css-font-weight.name": "CSS font-weight 굵기 선택",
     "tool.css-font-weight.description": "CSS 글꼴 굵기 일치 단계에서 선택되는 굵기와 후보로 남는 글꼴 페이스의 줄을 확인합니다.",
     "tool.css-font-weight.hint": "한 글꼴 모음에서 너비와 스타일이 일치하는 페이스의 굵기와 요청 굵기의 계산값을 입력하세요.",
     "cssFontWeight.input.request": "요청 굵기",

@@ -72,6 +72,15 @@ describe("browser LinearSVC classifier parity", () => {
     }
   });
 
+  it.each([
+    ["CSS フォントウェイト", "css-font-weight"],
+    ["CSS 글꼴 굵기", "css-font-weight"],
+    ["옵티마이저 예상 건수와 실제 레코드 수의 불일치 확인", "explain"],
+  ])("keeps a specific result for %s in hybrid search", (query, expected) => {
+    const lexical = searchTools(query).map((tool) => tool.id);
+    expect(combineClassifierRankings(lexical, trained.rank(query), "hybrid")[0]).toBe(expected);
+  });
+
   it("never trusts malformed or out-of-catalog model data", () => {
     expect(() => createBrowserClassifier(null)).toThrow();
     expect(() => createBrowserClassifier({ format: "unsupported" })).toThrow();
