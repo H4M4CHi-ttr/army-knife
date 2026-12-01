@@ -6,8 +6,8 @@ import { CSS_FONT_WEIGHT_SAMPLE } from "./tools/css-font-weight.ts";
 function guide(locale: Locale): ToolGuide {
   const m = cssFontWeightMessages[locale];
   return {
-    introduction: m["tool.css-font-weight.description"],
-    steps: [m["tool.css-font-weight.hint"], m["cssFontWeight.help.request"], m["cssFontWeight.help.faces"]],
+    introduction: m["tool.css-font-weight.hint"],
+    steps: [m["cssFontWeight.help.request"], m["cssFontWeight.help.faces"]],
     exampleInput: [
       m["cssFontWeight.input.request"] + "\n" + CSS_FONT_WEIGHT_SAMPLE.request,
       m["cssFontWeight.input.faces"] + "\n" + CSS_FONT_WEIGHT_SAMPLE.faces,
