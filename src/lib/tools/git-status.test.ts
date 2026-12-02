@@ -75,8 +75,12 @@ C  plain -> "tab\t\303\251\n"
 
   it("reads real Git output with index and worktree renames, intent-to-add and quoted names", () => {
     const cwd = mkdtempSync(join(tmpdir(), "army-knife-git-status-"));
+    // Git hooks can export repository and index paths for their caller.
+    const nonGitEnv = Object.fromEntries(
+      Object.entries(process.env).filter(([name]) => !/^GIT_/iu.test(name)),
+    );
     const env = {
-      ...process.env,
+      ...nonGitEnv,
       GIT_CONFIG_NOSYSTEM: "1",
       GIT_CONFIG_GLOBAL: process.platform === "win32" ? "NUL" : "/dev/null",
     };
