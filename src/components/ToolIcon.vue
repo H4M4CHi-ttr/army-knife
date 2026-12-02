@@ -39,6 +39,7 @@ const icons = {
   hreflang: Languages,
   icalendar: CalendarClock,
   "cidr-aggregate": Network,
+  "git-status": GitCompareArrows,
   "git-branch": GitMerge,
   "redis-slots": Workflow,
   "websocket-accept": Link2,

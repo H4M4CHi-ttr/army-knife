@@ -216,6 +216,30 @@ describe("App integration with real local tools", () => {
     expect(wrapper.get<HTMLTextAreaElement>(after).element.value).toBe("");
   });
 
+  it("counts changes and removes stale results through the real Git status Vapor route", async () => {
+    const wrapper = await mountPage(toolPath("en", "git-status"));
+    await expectElement(wrapper, "#git-status-input");
+    const input = wrapper.get<HTMLTextAreaElement>("#git-status-input");
+    const report = '[data-testid="git-status-result"]';
+    await wrapper.get('[data-testid="git-status-sample"]').trigger("click");
+    expect(wrapper.get('[data-testid="git-status-count-staged"]').text()).toBe("3");
+    expect(wrapper.get('[data-testid="git-status-count-unstaged"]').text()).toBe("1");
+    expect(wrapper.get('[data-testid="git-status-count-conflicted"]').text()).toBe("1");
+    expect(wrapper.get('[data-testid="git-status-original"]').text()).toBe('"old -> notes.md"');
+    await input.setValue("MM demo.txt\n## main");
+    expect(wrapper.get('[role="alert"]').text()).toContain("Line 2");
+    expect(input.attributes("aria-invalid")).toBe("true");
+    expect(input.attributes("aria-describedby")).toContain("git-status-error");
+    expect(wrapper.find(report).exists()).toBe(false);
+    await input.setValue(" A pending.txt\n!! ignored/");
+    expect(wrapper.get(report).text()).toContain("Index (X) · Unchanged");
+    expect(wrapper.get(report).text()).toContain("Working tree (Y) · Added");
+    expect(wrapper.get('[data-testid="git-status-count-ignored"]').text()).toBe("1");
+    await wrapper.get('[data-testid="git-status-clear"]').trigger("click");
+    expect(wrapper.get<HTMLTextAreaElement>("#git-status-input").element.value).toBe("");
+    expect(wrapper.find(report).exists()).toBe(false);
+  });
+
   it("updates the CSS font-weight result through the real Vapor route", async () => {
     const wrapper = await mountPage(toolPath("en", "css-font-weight"));
     await expectElement(wrapper, "#css-font-weight-request");

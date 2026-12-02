@@ -1,5 +1,17 @@
 # Testing and deployment
 
+## Git status porcelain v1 coverage (2026-12-03 JST)
+
+Parser tests cover all seven conflicts, index and worktree counts, paths with
+quoted arrows and C-style escapes, UTF-8 and row limits, and unsupported
+formats. A temporary Git repository exercises native staged and unstaged
+renames and intent-to-add combinations. Vapor integration checks editing and
+stale result removal. Chromium and Firefox cover five locales, both themes,
+keyboard correction after CRLF paste, narrow layout, memory reset and exact
+distribution assets. The Pages smoke test binds its manifest to the deployed
+revision and checks both a sample and an edited snapshot.
+[Status semantics and input limits](git-status.md).
+
 ## CSS font-weight matching coverage (2026-12-02 JST)
 
 Parser and matcher tests cover the directional search at 400 and 500,

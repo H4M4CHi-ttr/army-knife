@@ -2,6 +2,7 @@ import { csvKeyDiffMessages } from "./csv-key-diff.ts";
 import { binaryHexMessages } from "./binary-hex.ts";
 import { gitignoreMessages } from "./gitignore.ts";
 import { cidrAggregateMessages } from "./cidr-aggregate.ts";
+import { gitStatusMessages } from "./git-status.ts";
 import { gitBranchMessages } from "./git-branch.ts";
 import { hreflangMessages } from "./hreflang.ts";
 import { iCalendarMessages } from "./icalendar.ts";
@@ -65,6 +66,7 @@ import { searchMessages } from "./search.ts";
 export const messages = {
   en: {
     ...cidrAggregateMessages["en"],
+    ...gitStatusMessages["en"],
     ...gitBranchMessages["en"],
     ...csvKeyDiffMessages["en"],
     ...binaryHexMessages["en"],
@@ -124,6 +126,7 @@ export const messages = {
   },
   ja: {
     ...cidrAggregateMessages["ja"],
+    ...gitStatusMessages["ja"],
     ...gitBranchMessages["ja"],
     ...csvKeyDiffMessages["ja"],
     ...binaryHexMessages["ja"],
@@ -183,6 +186,7 @@ export const messages = {
   },
   "zh-CN": {
     ...cidrAggregateMessages["zh-CN"],
+    ...gitStatusMessages["zh-CN"],
     ...gitBranchMessages["zh-CN"],
     ...csvKeyDiffMessages["zh-CN"],
     ...binaryHexMessages["zh-CN"],
@@ -242,6 +246,7 @@ export const messages = {
   },
   "zh-TW": {
     ...cidrAggregateMessages["zh-TW"],
+    ...gitStatusMessages["zh-TW"],
     ...gitBranchMessages["zh-TW"],
     ...csvKeyDiffMessages["zh-TW"],
     ...binaryHexMessages["zh-TW"],
@@ -301,6 +306,7 @@ export const messages = {
   },
   ko: {
     ...cidrAggregateMessages["ko"],
+    ...gitStatusMessages["ko"],
     ...gitBranchMessages["ko"],
     ...csvKeyDiffMessages["ko"],
     ...binaryHexMessages["ko"],

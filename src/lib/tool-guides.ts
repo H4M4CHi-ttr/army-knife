@@ -2,6 +2,7 @@ import { csvKeyDiffGuide } from "./csv-key-diff-guide.ts";
 import { binaryHexGuide } from "./binary-hex-guide.ts";
 import { gitignoreGuide } from "./gitignore-guide.ts";
 import { cidrAggregateGuide } from "./cidr-aggregate-guide.ts";
+import { gitStatusGuide } from "./git-status-guide.ts";
 import { gitBranchGuide } from "./git-branch-guide.ts";
 import { hreflangGuide } from "./hreflang-guide.ts";
 import { iCalendarGuide } from "./icalendar-guide.ts";
@@ -184,6 +185,7 @@ function localized(
 // Examples are synthetic and shared across translations, never taken from user input.
 export const toolGuides = {
   "cidr-aggregate": cidrAggregateGuide,
+  "git-status": gitStatusGuide,
   "git-branch": gitBranchGuide,
   "csv-key-diff": csvKeyDiffGuide,
   "binary-hex": binaryHexGuide,

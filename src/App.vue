@@ -44,6 +44,7 @@ import { combineClassifierRankings } from "@/lib/search/classifier-runtime";
 import { legacyHashTool, legacyToolRedirect, localeHomePath, resolvePageRoute, toolPath } from "@/lib/routes";
 
 const CidrAggregateTool = defineAsyncComponent(() => import("@/components/tools/CidrAggregateTool.vue"));
+const GitStatusTool = defineAsyncComponent(() => import("@/components/tools/GitStatusTool.vue"));
 const GitBranchTool = defineAsyncComponent(() => import("@/components/tools/GitBranchTool.vue"));
 const CsvKeyDiffTool = defineAsyncComponent(() => import("@/components/tools/CsvKeyDiffTool.vue"));
 const BinaryHexTool = defineAsyncComponent(() => import("@/components/tools/BinaryHexTool.vue"));
@@ -884,6 +885,7 @@ onBeforeUnmount(() => {
             <ImageReferenceTool v-else-if="selectedTool.id === 'image-reference'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <JsonMergePatchTool v-else-if="selectedTool.id === 'json-merge-patch'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <CidrAggregateTool v-else-if="selectedTool.id === 'cidr-aggregate'" :key="`${selectedTool.id}:${preferences.locale}`" />
+            <GitStatusTool v-else-if="selectedTool.id === 'git-status'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <GitBranchTool v-else-if="selectedTool.id === 'git-branch'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <CsvKeyDiffTool v-else-if="selectedTool.id === 'csv-key-diff'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <BinaryHexTool v-else-if="selectedTool.id === 'binary-hex'" :key="`${selectedTool.id}:${preferences.locale}`" />

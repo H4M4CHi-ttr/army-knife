@@ -73,6 +73,8 @@ describe("browser LinearSVC classifier parity", () => {
   });
 
   it.each([
+    ["Git status porcelain", "git-status"],
+    ["Git ステータス検査", "git-status"],
     ["CSS フォントウェイト", "css-font-weight"],
     ["CSS 글꼴 굵기", "css-font-weight"],
     ["옵티마이저 예상 건수와 실제 레코드 수의 불일치 확인", "explain"],
