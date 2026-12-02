@@ -5,6 +5,7 @@ export type ToolId =
   | "hreflang"
   | "icalendar"
   | "cidr-aggregate"
+  | "git-status"
   | "git-branch"
   | "redis-slots"
   | "websocket-accept"
@@ -116,6 +117,8 @@ export const tools: readonly ToolDefinition[] = [
     keywords: "icalendar ics vevent vtimezone calendar schedule rrule recurrence date timezone カレンダー 予定 繰り返し 日历 日曆 行事曆 일정 달력 반복", color: "purple" },
   { id: "cidr-aggregate", category: "network", wasm: false, devtoys: false,
     keywords: "cidr aggregation collapse supernet prefix union deduplicate containment 集約 重複 包含 聚合 彙整 집약", color: "blue" },
+  { id: "git-status", category: "text", wasm: false, devtoys: false,
+    keywords: "git status porcelain staged unstaged untracked ignored conflicted ステータス ステージ 未追跡 状态 暂存 狀態 暫存 상태 미추적", color: "purple" },
   { id: "git-branch", category: "text", wasm: false, devtoys: false,
     keywords: "git branch ref name check syntax heads release ci ブランチ 名前 構文 分支 名称 檢查 검사 브랜치 이름", color: "orange" },
   { id: "redis-slots", category: "data", wasm: false, devtoys: false,

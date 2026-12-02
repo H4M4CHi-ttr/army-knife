@@ -1,5 +1,14 @@
 # DevToys overlap policy
 
+## Git status porcelain v1 (2026-12-03 JST)
+
+This tool defaults **on**. The [DevToys catalog](https://devtoys.app/) lists
+no Git porcelain status inspector among its bundled or third-party tools.
+Army Knife's Git branch tool validates ref names, its Git patch tool reads
+unified diffs, and its .gitignore tool tests rules against supplied paths.
+The status inspector classifies entries from a captured Git status snapshot.
+[Status semantics and input limits](git-status.md).
+
 ## CSS font-weight matching (2026-12-02 JST)
 
 This tool defaults **on**. The [DevToys catalog](https://devtoys.app/) lists
