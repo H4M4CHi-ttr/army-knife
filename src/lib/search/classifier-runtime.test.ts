@@ -73,6 +73,13 @@ describe("browser LinearSVC classifier parity", () => {
   });
 
   it.each([
+    ["SVG viewBox", "svg-viewbox"],
+    ["SVG viewport transform", "svg-viewbox"],
+    ["SVG ビューポート 縦横比", "svg-viewbox"],
+    ["SVG 视口缩放", "svg-viewbox"],
+    ["SVG 視埠縮放", "svg-viewbox"],
+    ["SVG 뷰포트 배율", "svg-viewbox"],
+    ["部署后的配置与本地设置有什么不同？", "env"],
     ["Git status porcelain", "git-status"],
     ["Git ステータス検査", "git-status"],
     ["CSS フォントウェイト", "css-font-weight"],

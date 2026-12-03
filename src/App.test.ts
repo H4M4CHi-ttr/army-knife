@@ -240,6 +240,37 @@ describe("App integration with real local tools", () => {
     expect(wrapper.find(report).exists()).toBe(false);
   });
 
+  it("computes SVG viewBox transforms and clears invalid edits through the real Vapor route", async () => {
+    const wrapper = await mountPage(toolPath("en", "svg-viewbox"));
+    await expectElement(wrapper, "#svg-viewbox-minX");
+    const width = wrapper.get<HTMLInputElement>("#svg-viewbox-boxWidth");
+    const matrix = '[data-testid="svg-viewbox-matrix"]';
+    await width.setValue("1".repeat(25));
+    expect(width.element.value).toBe("");
+    expect(width.attributes("aria-invalid")).toBe("true");
+    await wrapper.get('[data-testid="svg-viewbox-clear"]').trigger("click");
+    expect(width.attributes("aria-invalid")).toBe("false");
+    await wrapper.get('[data-testid="svg-viewbox-sample"]').trigger("click");
+    expect(width.element.value).toBe("100");
+    expect(wrapper.get(matrix).text()).toBe("matrix(1.2 0 0 1.2 60 0)");
+    await wrapper.get("#svg-viewbox-mode").setValue("slice");
+    expect(wrapper.get(matrix).text()).toBe("matrix(2.4 0 0 2.4 0 -60)");
+    await width.setValue("0");
+    expect(width.attributes("aria-invalid")).toBe("true");
+    expect(wrapper.find(matrix).exists()).toBe(false);
+    await width.setValue("100");
+    await wrapper.get("#svg-viewbox-align").setValue("none");
+    expect(wrapper.get("#svg-viewbox-mode").attributes("disabled")).toBeDefined();
+    expect(wrapper.get(matrix).text()).toBe("matrix(2.4 0 0 1.2 0 0)");
+    await wrapper.get("#svg-viewbox-minX").setValue("999999.999999");
+    await wrapper.get("#svg-viewbox-viewportWidth").setValue("100");
+    await wrapper.get("#svg-viewbox-viewportHeight").setValue("100");
+    await width.setValue("0.000001");
+    expect(wrapper.get(matrix).text()).toBe("matrix(100000000 0 0 1 -99999999999900 0)");
+    await width.setValue("");
+    expect(wrapper.find(matrix).exists()).toBe(false);
+  });
+
   it("updates the CSS font-weight result through the real Vapor route", async () => {
     const wrapper = await mountPage(toolPath("en", "css-font-weight"));
     await expectElement(wrapper, "#css-font-weight-request");

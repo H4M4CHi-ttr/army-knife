@@ -1,5 +1,13 @@
 # DevToys overlap policy
 
+## SVG viewBox fit preview (2026-12-04 JST)
+
+This tool defaults **on**. The [DevToys catalog](https://devtoys.app/) lists
+no SVG viewport transform preview among its bundled or third-party tools.
+The image converter changes file formats. The viewBox tool calculates
+the viewport transform for explicitly supplied geometry and alignment.
+[Calculation and input limits](svg-viewbox.md).
+
 ## Git status porcelain v1 (2026-12-03 JST)
 
 This tool defaults **on**. The [DevToys catalog](https://devtoys.app/) lists

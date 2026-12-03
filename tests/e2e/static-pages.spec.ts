@@ -44,6 +44,7 @@ function inputSelector(id: ToolId): string {
   if (id === "hreflang") return "#hreflang-a-url";
   if (id === "pg-lsn") return "#pg-lsn-first";
   if (id === "git-status") return "#git-status-input";
+  if (id === "svg-viewbox") return "#svg-viewbox-minX";
   if (id === "css-font-weight") return "#css-font-weight-request";
   if (id === "json-merge-patch") return "#merge-patch-target";
   if (id === "trace-context") return "#trace-parent-input";

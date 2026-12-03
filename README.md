@@ -105,6 +105,10 @@ DevToys を補完する、ブラウザ内で動く開発者向けツール集で
 | パスワード・ランダムトークン生成 | 指定文字集合・除外・長さ・件数を指定して安全な乱数生成 | TypeScript | オフ |
 | Open Graph/Twitter Cardメタタグ生成 | HTML属性をエスケープしたOGP・SNS用メタタグ、ローカル模擬プレビュー | TypeScript | オン |
 
+### SVG viewBox のフィットプレビュー（2026-12-04 JST）
+
+viewBox とビューポートの寸法を入力すると、`preserveAspectRatio` による余白や切り取られる領域、拡大率と平行移動の変換行列を確認できます。[計算ルールと入力上限](docs/svg-viewbox.md)。
+
 ### Git ステータス検査（2026-12-03 JST）
 
 `git status --porcelain=v1` の出力を貼り付けると、ステージ済み・未ステージ・未追跡・無視・競合を集計し、各行の状態と名前変更・コピーの前後のパスを確認できます。[使い方・入力上限](docs/git-status.md)。

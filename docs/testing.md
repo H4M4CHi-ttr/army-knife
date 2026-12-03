@@ -1,5 +1,15 @@
 # Testing and deployment
 
+## SVG viewBox fit coverage (2026-12-04 JST)
+
+Unit tests cover all nine anchors, meet, slice, none, signed origins,
+decimal and size bounds, and finite extreme previews. The real Vapor route
+checks editable values and stale-result removal. Production Chromium and
+Firefox exercise keyboard controls, both themes, five locales, narrow
+layouts, native SVG matrix comparisons and the exact distribution asset
+audit. The Pages smoke test checks the revision and two fit modes.
+[Calculation and input limits](svg-viewbox.md).
+
 ## Git status porcelain v1 coverage (2026-12-03 JST)
 
 Parser tests cover all seven conflicts, index and worktree counts, paths with
