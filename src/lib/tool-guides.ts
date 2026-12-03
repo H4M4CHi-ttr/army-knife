@@ -10,6 +10,7 @@ import { redisSlotsGuide } from "./redis-slots-guide.ts";
 import { websocketAcceptGuide } from "./websocket-accept-guide.ts";
 import { pgTextArrayGuide } from "./pg-text-array-guide.ts";
 import { httpVaryGuide } from "./http-vary-guide.ts";
+import { svgViewBoxGuide } from "./svg-viewbox-guide.ts";
 import { cssFontWeightGuide } from "./css-font-weight-guide.ts";
 import { contentRangeGuide } from "./content-range-guide.ts";
 import { dnsTxtGuide } from "./dns-txt-guide.ts";
@@ -199,6 +200,7 @@ export const toolGuides = {
   "json-merge-patch": mergePatchGuide,
   "content-range": contentRangeGuide,
   "http-vary": httpVaryGuide,
+  "svg-viewbox": svgViewBoxGuide,
   "css-font-weight": cssFontWeightGuide,
   "pg-text-array": pgTextArrayGuide,
   "dns-txt": dnsTxtGuide,
