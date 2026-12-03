@@ -28,7 +28,7 @@ export const svgViewBoxMessages = {
     "svgViewBox.example": "With xMidYMid meet, a 100 × 100 viewBox in a 240 × 120 viewport has scale 1.2 and X translation 60.",
   },
   "ja": {
-    "tool.svg-viewbox.name": "SVG viewBox の配置プレビュー",
+    "tool.svg-viewbox.name": "SVG viewBox のフィットプレビュー",
     "tool.svg-viewbox.description": "SVG の viewBox がビューポートに収まる様子と、拡大率・平行移動を表す変換行列を確認します。",
     "tool.svg-viewbox.hint": "viewBox とビューポートの寸法を入力し、配置とフィット方法を切り替えます。",
     "svgViewBox.viewBox": "viewBox",

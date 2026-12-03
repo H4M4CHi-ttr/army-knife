@@ -129,7 +129,7 @@ export const tools: readonly ToolDefinition[] = [
   { id: "pg-text-array", category: "data", wasm: false, devtoys: false,
     keywords: "postgres postgresql text array json codec null quote escape literal 配列 変換 空文字 引用 数组 转换 空字符串 陣列 轉換 空字串 배열 변환 빈문자열", color: "purple" },
   { id: "svg-viewbox", category: "design", wasm: false, devtoys: false,
-    keywords: "svg viewbox viewport preserveaspectratio aspect ratio fit meet slice align transform matrix scale translate ビューポート 配置 縦横比 视口 缩放 視埠 縮放 뷰포트 배율", color: "purple" },
+    keywords: "svg viewbox viewport preserveaspectratio aspect ratio fit meet slice align transform matrix scale translate ビューポート 縦横比 视口 缩放 視埠 縮放 뷰포트 배율", color: "purple" },
   { id: "css-font-weight", category: "design", wasm: false, devtoys: false,
     keywords: "css font weight typography face variable fallback match 400 500 ウェイト 字重 粗細 굵기", color: "purple" },
   { id: "http-vary", category: "network", wasm: false, devtoys: false,
