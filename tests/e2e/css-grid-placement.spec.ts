@@ -64,9 +64,6 @@ for (const locale of ["en", "ja", "zh-CN", "zh-TW", "ko"] as const) {
 test("matches native Grid geometry for numeric shorthand edge cases", async ({ page }) => {
   await page.goto("./en/tools/css-grid-placement/");
   await page.getByTestId("css-grid-placement-sample").click();
-  const diagram = page.getByTestId("css-grid-placement-tracks");
-  const item = page.getByTestId("css-grid-placement-item");
-  const explicit = page.getByTestId("css-grid-placement-explicit");
   const geometry = await page.evaluateHandle(() => {
     const grid = document.createElement("div");
     const item = document.createElement("div");
@@ -98,16 +95,26 @@ test("matches native Grid geometry for numeric shorthand edge cases", async ({ p
       return [bounds.width, bounds.height, cell.x - bounds.x, cell.y - bounds.y, cell.width, cell.height]
         .map(value => value / 10);
     }, [row, column]);
-    const bounds = (await diagram.boundingBox())!;
-    const cell = (await item.boundingBox())!;
-    const fixed = (await explicit.boundingBox())!.width / 3;
-    const preview = [bounds.width, bounds.height, cell.x - bounds.x, cell.y - bounds.y, cell.width, cell.height]
-      .map(value => value / fixed);
-    // DOMRect coordinates may be fractional in Firefox. Compare in track
-    // units to three decimal places so a misplaced track still fails.
-    for (const [index, value] of native.entries()) {
-      expect(preview[index], `grid-row: ${row}, grid-column: ${column}, geometry index: ${index}`).toBeCloseTo(value, 3);
-    }
+    // Wait for Vue to render both edits, then measure all preview boxes
+    // together. Firefox can report fractional DOMRects, so compare in
+    // track units to three decimal places.
+    await expect(async () => {
+      const preview = await page.evaluate(() => {
+        const tracks = document.querySelector('[data-testid="css-grid-placement-tracks"]');
+        const item = tracks?.querySelector('[data-testid="css-grid-placement-item"]');
+        const explicit = tracks?.querySelector('[data-testid="css-grid-placement-explicit"]');
+        if (!tracks || !item || !explicit) return [];
+        const bounds = tracks.getBoundingClientRect();
+        const cell = item.getBoundingClientRect();
+        const trackWidth = explicit.getBoundingClientRect().width / 3;
+        return [bounds.width, bounds.height, cell.x - bounds.x, cell.y - bounds.y, cell.width, cell.height]
+          .map(value => value / trackWidth);
+      });
+      expect(preview).toHaveLength(native.length);
+      for (const [index, value] of native.entries()) {
+        expect(preview[index], `grid-row: ${row}, grid-column: ${column}, geometry index: ${index}`).toBeCloseTo(value, 3);
+      }
+    }).toPass({ timeout: 5000 });
   }
 });
 
