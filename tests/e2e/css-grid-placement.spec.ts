@@ -103,7 +103,11 @@ test("matches native Grid geometry for numeric shorthand edge cases", async ({ p
     const fixed = (await explicit.boundingBox())!.width / 3;
     const preview = [bounds.width, bounds.height, cell.x - bounds.x, cell.y - bounds.y, cell.width, cell.height]
       .map(value => value / fixed);
-    expect(preview, `grid-row: ${row}, grid-column: ${column}`).toEqual(native);
+    // DOMRect coordinates may be fractional in Firefox. Compare in track
+    // units to three decimal places so a misplaced track still fails.
+    for (const [index, value] of native.entries()) {
+      expect(preview[index], `grid-row: ${row}, grid-column: ${column}, geometry index: ${index}`).toBeCloseTo(value, 3);
+    }
   }
 });
 
