@@ -1,5 +1,12 @@
 # DevToys overlap policy
 
+## CSS Grid placement (2026-12-05 JST)
+
+This tool defaults **on**. The [official bundled DevToys catalog](https://devtoys.app/)
+has no CSS Grid line placement tool. The preview diagnoses where a numeric
+placement lands and which implicit tracks it creates.
+[Placement rules and input limits](css-grid-placement.md).
+
 ## SVG viewBox fit preview (2026-12-04 JST)
 
 This tool defaults **on**. The [DevToys catalog](https://devtoys.app/) lists

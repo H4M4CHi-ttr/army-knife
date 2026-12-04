@@ -12,6 +12,7 @@ export type ToolId =
   | "pg-text-array"
   | "content-range"
   | "http-vary"
+  | "css-grid-placement"
   | "svg-viewbox"
   | "css-font-weight"
   | "dns-txt"
@@ -128,6 +129,8 @@ export const tools: readonly ToolDefinition[] = [
     keywords: "websocket sec-websocket-key sec-websocket-accept handshake sha1 nonce guid base64 ハンドシェイク 照合 接続 握手 交握 핸드셰이크 비교", color: "blue" },
   { id: "pg-text-array", category: "data", wasm: false, devtoys: false,
     keywords: "postgres postgresql text array json codec null quote escape literal 配列 変換 空文字 引用 数组 转换 空字符串 陣列 轉換 空字串 배열 변환 빈문자열", color: "purple" },
+  { id: "css-grid-placement", category: "design", wasm: false, devtoys: false,
+    keywords: "css grid placement grid-row grid-column explicit implicit tracks span negative line numbers グリッド 配置 暗黙 明示 线号 网格 格線 佈局 그리드 배치", color: "purple" },
   { id: "svg-viewbox", category: "design", wasm: false, devtoys: false,
     keywords: "svg viewbox viewport preserveaspectratio aspect ratio fit meet slice align transform matrix scale translate ビューポート 縦横比 视口 缩放 視埠 縮放 뷰포트 배율", color: "purple" },
   { id: "css-font-weight", category: "design", wasm: false, devtoys: false,

@@ -240,6 +240,32 @@ describe("App integration with real local tools", () => {
     expect(wrapper.find(report).exists()).toBe(false);
   });
 
+  it("updates CSS Grid placement and clears invalid previews through the real Vapor route", async () => {
+    const wrapper = await mountPage(toolPath("en", "css-grid-placement"));
+    const row = "#css-grid-placement-row";
+    const result = '[data-testid="css-grid-placement-result"]';
+    const summary = '[data-testid="css-grid-placement-rowsAxis"]';
+    await expectElement(wrapper, row);
+    const status = wrapper.get('[data-testid="css-grid-placement-status"]');
+    expect(status.text()).toBe("");
+    expect(wrapper.find(result).exists()).toBe(false);
+    await wrapper.get('[data-testid="css-grid-placement-sample"]').trigger("click");
+    expect(wrapper.get(summary).text()).toContain("Tracks spanned: 3. Implicit tracks before / after the explicit grid: 2 / 0.");
+    expect(status.text()).toContain("Rows. Line -6");
+    await wrapper.get(row).setValue("span 2 / 1");
+    expect(wrapper.get(summary).text()).toContain("Tracks spanned: 2. Implicit tracks before / after the explicit grid: 2 / 0.");
+    await wrapper.get(row).setValue("span 2");
+    expect(status.text()).toBe("");
+    expect(wrapper.get(row).attributes("aria-invalid")).toBe("true");
+    expect(wrapper.find(result).exists()).toBe(false);
+    await wrapper.get(row).setValue("1".repeat(49));
+    expect(wrapper.get<HTMLInputElement>(row).element.value).toBe("");
+    expect(wrapper.get(row).attributes("aria-invalid")).toBe("true");
+    await wrapper.get('[data-testid="css-grid-placement-clear"]').trigger("click");
+    expect(wrapper.get(row).attributes("aria-invalid")).toBe("false");
+    expect(wrapper.find(result).exists()).toBe(false);
+  });
+
   it("computes SVG viewBox transforms and clears invalid edits through the real Vapor route", async () => {
     const wrapper = await mountPage(toolPath("en", "svg-viewbox"));
     await expectElement(wrapper, "#svg-viewbox-minX");
