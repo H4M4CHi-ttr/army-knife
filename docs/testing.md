@@ -1,5 +1,15 @@
 # Testing and deployment
 
+## CSS Grid placement coverage (2026-12-05 JST)
+
+Unit tests cover signed lines, span order, conflicts, tracks on either side
+of the explicit grid, and bounds. The real Vapor route checks edits and stale
+result removal. Chromium and Firefox compare the preview with native CSS Grid
+geometry and cover five locales, both themes, keyboard use, narrow widths
+and the exact distribution asset audit. The Pages smoke test opens the tool
+from the public home and checks the deployed revision.
+[Placement rules and input limits](css-grid-placement.md).
+
 ## SVG viewBox fit coverage (2026-12-04 JST)
 
 Unit tests cover all nine anchors, meet, slice, none, signed origins,

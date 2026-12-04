@@ -82,6 +82,7 @@ DevToys を補完する、ブラウザ内で動く開発者向けツール集で
 | CSS セレクター詳細度    | Selectors 4 の対応範囲で (a,b,c) と構成要素別スコアを比較                    | TypeScript          | オフ     |
 | HTMLアクセシビリティ検査 | HTMLのalt・ラベル・見出し順・ID重複などを静的に確認                         | TypeScript          | オン     |
 | Git ステータス検査 | porcelain v1 のステージ済み・未ステージ・未追跡・無視・競合を集計 | TypeScript | オン |
+| CSS Grid 線番号プレビュー | グリッド線番号と span からアイテムの配置と暗黙トラックを可視化 | TypeScript / 即時 | オン |
 | CSS フォントウェイト照合 | 要求ウェイトを宣言済みフェイスのウェイト範囲に照合 | TypeScript | オン |
 | CSS fluid typography  | ビューポートとフォントサイズの2点から clamp() 式とプレビューを生成           | TypeScript          | オフ     |
 | cubic-bezier 調整 | CSS easing の制御点と曲線プレビュー | TypeScript | オフ |
@@ -104,6 +105,10 @@ DevToys を補完する、ブラウザ内で動く開発者向けツール集で
 | UUID・ULID生成と検査 | UUID v4/v7・ULIDを暗号学的乱数で生成、時刻情報検査 | TypeScript | オフ |
 | パスワード・ランダムトークン生成 | 指定文字集合・除外・長さ・件数を指定して安全な乱数生成 | TypeScript | オフ |
 | Open Graph/Twitter Cardメタタグ生成 | HTML属性をエスケープしたOGP・SNS用メタタグ、ローカル模擬プレビュー | TypeScript | オン |
+
+### CSS Grid 線番号プレビュー（2026-12-05 JST）
+
+明示トラック数と `grid-row`・`grid-column` を入力すると、正負の線番号、アイテムがまたがる範囲、前後に追加される暗黙トラックを確認できます。[配置規則と入力上限](docs/css-grid-placement.md)。
 
 ### SVG viewBox のフィットプレビュー（2026-12-04 JST）
 

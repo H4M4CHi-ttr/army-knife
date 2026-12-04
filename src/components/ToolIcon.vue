@@ -46,6 +46,7 @@ const icons = {
   "pg-text-array": Braces,
   "content-range": Ruler,
   "http-vary": GitCompareArrows,
+  "css-grid-placement": TableProperties,
   "svg-viewbox": Ruler,
   "css-font-weight": CaseSensitive,
   "dns-txt": Network,

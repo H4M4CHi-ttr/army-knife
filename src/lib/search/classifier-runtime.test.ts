@@ -73,6 +73,8 @@ describe("browser LinearSVC classifier parity", () => {
   });
 
   it.each([
+    ["CSS Grid placement", "css-grid-placement"],
+    ["CSS Grid 暗黙トラック", "css-grid-placement"],
     ["SVG viewBox", "svg-viewbox"],
     ["SVG viewport transform", "svg-viewbox"],
     ["SVG ビューポート 縦横比", "svg-viewbox"],
