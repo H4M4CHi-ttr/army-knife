@@ -20,6 +20,7 @@ export type ToolId =
   | "pg-lsn"
   | "forwarded"
   | "http-accept"
+  | "json-patch"
   | "json-merge-patch"
   | "hsts"
   | "http-link"
@@ -149,6 +150,8 @@ export const tools: readonly ToolDefinition[] = [
     keywords: "http forwarded proxy reverse for by host proto header chain record プロキシ 記録 代理 记录 記錄 프록시 기록", color: "blue" },
   { id: "http-accept", category: "network", wasm: false, devtoys: false,
     keywords: "http accept content type media negotiation quality q wildcard 406 preference メディア 交渉 優先 照合 协商 協商 媒体 媒體 협상 미디어", color: "blue" },
+  { id: "json-patch", category: "data", wasm: false, devtoys: false,
+    keywords: "json patch apply preview rfc6902 rfc6901 application/json-patch+json pointer add remove replace move copy test パッチ 適用 操作 补丁 应用 修補 套用 패치 적용", color: "green" },
   { id: "json-merge-patch", category: "data", wasm: false, devtoys: false,
     keywords: "json merge patch rfc7396 application/merge-patch+json null delete array replace マージ パッチ 削除 配列 合并 合併 补丁 修補 병합 패치 삭제 배열", color: "green" },
   { id: "hsts", category: "network", wasm: false, devtoys: false,

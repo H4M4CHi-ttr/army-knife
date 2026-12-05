@@ -54,6 +54,7 @@ const icons = {
   "pg-lsn": GitCompareArrows,
   forwarded: Workflow,
   "http-accept": GitCompareArrows,
+  "json-patch": GitMerge,
   "json-merge-patch": GitMerge,
   hsts: LockKeyhole,
   "http-link": Link2,

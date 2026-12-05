@@ -1,5 +1,17 @@
 # Testing and deployment
 
+## JSON Patch Apply Preview coverage (2026-12-06 JST)
+
+Unit tests cover ordered operations, pointer escaping, object and array rules,
+root policy, numeric precision, exact UTF-8 and copy growth limits, and trace
+truncation. Real Vapor integration checks stale exports, rejected paste,
+editable CR whitespace, clipboard and countdown cancellation. Production
+Chromium and Firefox cover all five locales, both themes, narrow widths,
+keyboard access, actual export, Worker cancellation, memory lifecycle and the
+exact distribution asset audit. The Pages smoke test checks the deployed
+revision and verifies success and first-failure behavior from the public home.
+[Patch rules and limits](json-patch.md).
+
 ## CSS Grid placement coverage (2026-12-05 JST)
 
 Unit tests cover signed lines, span order, conflicts, tracks on either side

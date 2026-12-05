@@ -248,6 +248,7 @@ export const searchIntents = {
     "json-format": [
       "美化與格式化JSON",
       "壓縮JSON字串",
+      "移除JSON中多餘的空格以壓縮字串",
       "驗證JSON語法",
     ],
     contrast: [
