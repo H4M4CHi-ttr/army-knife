@@ -77,8 +77,8 @@ const ja = {
 } satisfies Record<keyof typeof en, string>;
 
 const zhCN = {
-  "tool.json-patch.name": "JSON Patch 应用预览",
-  "tool.json-patch.description": "在浏览器内按顺序应用 RFC 6902 JSON Patch。查看操作直至首次失败，全部成功后可导出完整 JSON。",
+  "tool.json-patch.name": "JSON Patch 执行预览",
+  "tool.json-patch.description": "在浏览器内按顺序执行 RFC 6902 JSON Patch。查看操作直至首次失败，全部成功后可导出完整 JSON。",
   "tool.json-patch.hint": "粘贴原始 JSON 文档和补丁操作数组。简单编辑立即应用，较长或较复杂的输入在 800 毫秒后应用，也可手动应用。",
   "jsonPatch.introduction": "JSON Patch 使用 JSON Pointer 定位单个值。每项操作都基于上一项操作后的文档，便于在其他地方应用补丁前验证数组索引和前置条件。",
   "jsonPatch.target": "原始 JSON",
