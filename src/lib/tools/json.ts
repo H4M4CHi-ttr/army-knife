@@ -176,6 +176,13 @@ export function escapeJsonPointerSegment(segment: string): string {
   return segment.replace(/~/g, "~0").replace(/\//g, "~1");
 }
 
+/** Decode an RFC 6901 JSON string pointer, or return null for invalid syntax. */
+export function decodeJsonPointer(value: string): string[] | null {
+  if (value === "") return [];
+  if (!value.startsWith("/") || /~(?![01])/.test(value)) return null;
+  return value.slice(1).split("/").map(token => token.replaceAll("~1", "/").replaceAll("~0", "~"));
+}
+
 function isObject(value: JsonValue): value is { [key: string]: JsonValue } {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }

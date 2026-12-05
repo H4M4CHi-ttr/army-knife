@@ -203,6 +203,13 @@ dictionary and URL tools do not model negotiation. Community extensions are
 outside this comparison. No server is contacted.
 [Exact literal-parameter model, privacy and limits](http-accept.md).
 
+## JSON Patch Apply Preview (2026-12-06 JST)
+
+The DevToys bundled tools have no dedicated RFC 6902 apply-and-trace workflow,
+so this tool is enabled by default. It applies a supplied operation array in
+order, reports the first failure, and exports the complete result after
+success. [Supported operations, limits and privacy](json-patch.md).
+
 ## JSON Merge Patch preview (2026-11-08 JST)
 
 Applying an RFC 7396 patch to a target, including null member deletion and

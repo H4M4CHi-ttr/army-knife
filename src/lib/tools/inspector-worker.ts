@@ -3,6 +3,7 @@ import type { BinarySearchReport, BinarySource } from "./binary-hex";
 import type { GitignoreInput, GitignoreReport } from "./gitignore";
 import type { HreflangPairInput, HreflangPairReport } from "./hreflang";
 import type { ICalendarReport } from "./icalendar";
+import type { JsonPatchInput, JsonPatchPreview } from "./json-patch";
 import { ToolError } from "./errors";
 import type { CaseStyle, LiteralFormat, LiteralDirection, TextAnalysis } from "./text-advanced";
 import type { ConflictEntry, ConflictDiagnostic } from "./inspectors";
@@ -15,7 +16,8 @@ export type InspectorWorkerRequest =
   | { kind: "icalendar"; input: string }
   | { kind: "hreflang"; input: HreflangPairInput }
   | { kind: "csv-key-diff"; input: CsvDiffInput }
-  | { kind: "gitignore"; input: GitignoreInput };
+  | { kind: "gitignore"; input: GitignoreInput }
+  | { kind: "json-patch"; input: JsonPatchInput };
 export type InspectorWorkerResult =
   | { kind: "binary-hex"; data: BinarySearchReport }
   | { kind: "text-stats"; data: TextAnalysis }
@@ -24,6 +26,7 @@ export type InspectorWorkerResult =
   | { kind: "hreflang"; data: HreflangPairReport }
   | { kind: "csv-key-diff"; data: CsvDiffReport }
   | { kind: "gitignore"; data: GitignoreReport }
+  | { kind: "json-patch"; data: JsonPatchPreview }
   | { kind: "git-conflicts"; data: { conflicts: ConflictEntry[]; diagnostics: ConflictDiagnostic[]; lines: number } };
 
 interface WorkerReply { ok: boolean; result?: InspectorWorkerResult; code?: string }

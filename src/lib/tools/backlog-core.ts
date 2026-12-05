@@ -1,6 +1,6 @@
 import { scanDelimited } from "./delimited";
 import { assertInputSize, ToolError } from "./errors";
-import { parseJsonSafely, type JsonValue } from "./json";
+import { decodeJsonPointer, escapeJsonPointerSegment, parseJsonSafely, type JsonValue } from "./json";
 import { recordedInstant } from "./backlog-dates";
 
 export const BACKLOG_LIMITS = { inputBytes: 64 * 1024, lines: 2000, rows: 100, outputBytes: 128 * 1024 } as const;
@@ -84,14 +84,8 @@ export function inspectNdjson(input: string): BacklogReport {
     rows, exportText, invalid ? ["invalidRows"] : []);
 }
 type FlatNode = { pointer: string; kind: "object" | "array" | "value"; value?: JsonValue };
-function pointerToken(value: string): string { return value.replace(/~/g, "~0").replace(/\//g, "~1"); }
 function decodePointer(value: string): string[] {
-  if (!value) return [];
-  if (!value.startsWith("/")) return fail();
-  return value.slice(1).split("/").map(token => {
-    if (/~(?![01])/.test(token)) return fail();
-    return token.replace(/~1/g, "/").replace(/~0/g, "~");
-  });
+  return decodeJsonPointer(value) ?? fail();
 }
 /** #36: typed RFC6901 nodes preserve empty containers and numeric object keys. */
 export function convertJsonPointer(input: string, mode: "flatten" | "restore" = "flatten"): BacklogReport {
@@ -106,7 +100,7 @@ export function convertJsonPointer(input: string, mode: "flatten" | "restore" = 
         value.forEach((item, i) => visit(item, pointer + "/" + i, depth + 1));
       } else if (value !== null && typeof value === "object") {
         nodes.push({ pointer, kind: "object" });
-        for (const [key, item] of Object.entries(value)) visit(item, pointer + "/" + pointerToken(key), depth + 1);
+        for (const [key, item] of Object.entries(value)) visit(item, pointer + "/" + escapeJsonPointerSegment(key), depth + 1);
       } else nodes.push({ pointer, kind: "value", value });
     }
     visit(parsed, "", 0);
@@ -138,7 +132,7 @@ export function convertJsonPointer(input: string, mode: "flatten" | "restore" = 
     for (const node of nodes.slice(1)) {
       const segments = decodePointer(node.pointer);
       const last = segments.pop()!;
-      const parentPointer = segments.length ? "/" + segments.map(pointerToken).join("/") : "";
+      const parentPointer = segments.length ? "/" + segments.map(escapeJsonPointerSegment).join("/") : "";
       const parentNode = table.get(parentPointer);
       const parent = built.get(parentPointer);
       if (!parentNode || !parent || typeof parent !== "object" ||

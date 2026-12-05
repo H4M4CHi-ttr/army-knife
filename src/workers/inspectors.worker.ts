@@ -34,6 +34,11 @@ self.onmessage = async (event: MessageEvent<InspectorWorkerRequest>) => {
         result = { kind: request.kind, data: inspectGitignore(request.input) };
         break;
       }
+      case "json-patch": {
+        const { previewJsonPatch } = await import("../lib/tools/json-patch");
+        result = { kind: request.kind, data: previewJsonPatch(request.input.target, request.input.patch) };
+        break;
+      }
       case "hreflang": {
         const { inspectHreflangPair } = await import("../lib/tools/hreflang");
         result = { kind: request.kind, data: inspectHreflangPair(request.input) };

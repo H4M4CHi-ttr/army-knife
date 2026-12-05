@@ -47,6 +47,7 @@ function inputSelector(id: ToolId): string {
   if (id === "css-grid-placement") return "#css-grid-placement-rows";
   if (id === "svg-viewbox") return "#svg-viewbox-minX";
   if (id === "css-font-weight") return "#css-font-weight-request";
+  if (id === "json-patch") return "#json-patch-target";
   if (id === "json-merge-patch") return "#merge-patch-target";
   if (id === "trace-context") return "#trace-parent-input";
   if (id === "http-link") return "#http-link-input";
