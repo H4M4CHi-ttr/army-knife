@@ -1,5 +1,13 @@
 # DevToys overlap policy
 
+## Chrome Trace Long Tasks (2026-12-07 JST)
+
+This tool defaults **on**. The [official bundled DevToys catalog](https://devtoys.app/)
+does not list a diagnostic for Chrome renderer main-thread tasks. Bundled gzip
+and JSON tools handle the encoding and format. This inspector classifies
+recorded tasks from Chrome DevTools Performance exports.
+[Format and bounds](chrome-trace.md).
+
 ## CSS Grid placement (2026-12-05 JST)
 
 This tool defaults **on**. The [official bundled DevToys catalog](https://devtoys.app/)

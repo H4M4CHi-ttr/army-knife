@@ -1,5 +1,18 @@
 # Testing and deployment
 
+## Chrome Trace Long Tasks coverage (2026-12-07 JST)
+
+Parser tests cover observed Chrome metadata and task timings, identity by
+process/thread pair, complete-phase and category matching, the exact 50 ms
+boundary, duplicate and overlapping traces, precision, and invalid or empty
+input. File tests exercise plain UTF-8, bounded native gzip decompression,
+and malformed data. Production Chromium and Firefox tests run in desktop and
+390 px projects, cover five locales, both themes, keyboard input, real Worker
+cancellation and timeout, raw and gzip files, memory lifetime, and requests
+against the exact distribution manifest. A Pages test checks the published
+revision and processes the recorded fixture projection.
+[Format, limits, and capture provenance](chrome-trace.md).
+
 ## JSON Patch Apply Preview coverage (2026-12-06 JST)
 
 Unit tests cover ordered operations, pointer escaping, object and array rules,

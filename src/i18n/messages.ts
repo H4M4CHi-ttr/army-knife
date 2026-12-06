@@ -19,6 +19,7 @@ import { pgIdentifierMessages } from "./pg-identifier.ts";
 import { pgLsnMessages } from "./pg-lsn.ts";
 import { forwardedMessages } from "./forwarded.ts";
 import { acceptMessages } from "./http-accept.ts";
+import { chromeTraceMessages } from "./chrome-trace.ts";
 import { jsonPatchMessages } from "./json-patch.ts";
 import { mergePatchMessages } from "./json-merge-patch.ts";
 import { etagMessages } from "./etag.ts";
@@ -87,6 +88,7 @@ export const messages = {
     ...dnsTxtMessages.en,
     ...pgIdentifierMessages.en,
     ...pgLsnMessages.en,
+    ...chromeTraceMessages.en,
     ...jsonPatchMessages.en,
     ...mergePatchMessages.en,
     ...forwardedMessages.en,
@@ -150,6 +152,7 @@ export const messages = {
     ...dnsTxtMessages.ja,
     ...pgIdentifierMessages.ja,
     ...pgLsnMessages.ja,
+    ...chromeTraceMessages.ja,
     ...jsonPatchMessages.ja,
     ...mergePatchMessages.ja,
     ...forwardedMessages.ja,
@@ -213,6 +216,7 @@ export const messages = {
     ...dnsTxtMessages["zh-CN"],
     ...pgIdentifierMessages["zh-CN"],
     ...pgLsnMessages["zh-CN"],
+    ...chromeTraceMessages["zh-CN"],
     ...jsonPatchMessages["zh-CN"],
     ...mergePatchMessages["zh-CN"],
     ...forwardedMessages["zh-CN"],
@@ -276,6 +280,7 @@ export const messages = {
     ...dnsTxtMessages["zh-TW"],
     ...pgIdentifierMessages["zh-TW"],
     ...pgLsnMessages["zh-TW"],
+    ...chromeTraceMessages["zh-TW"],
     ...jsonPatchMessages["zh-TW"],
     ...mergePatchMessages["zh-TW"],
     ...forwardedMessages["zh-TW"],
@@ -339,6 +344,7 @@ export const messages = {
     ...dnsTxtMessages.ko,
     ...pgIdentifierMessages.ko,
     ...pgLsnMessages.ko,
+    ...chromeTraceMessages.ko,
     ...jsonPatchMessages.ko,
     ...mergePatchMessages.ko,
     ...forwardedMessages.ko,

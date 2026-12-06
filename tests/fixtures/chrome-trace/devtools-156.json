@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "source": "DevTools",
+    "dataOrigin": "TraceEvents"
+  },
+  "traceEvents": [
+    {
+      "args": {
+        "name": "CrRendererMain"
+      },
+      "cat": "__metadata",
+      "name": "thread_name",
+      "ph": "M",
+      "pid": 6277,
+      "tid": 6277,
+      "ts": 0
+    },
+    {
+      "args": {
+        "name": "DedicatedWorker thread"
+      },
+      "cat": "__metadata",
+      "name": "thread_name",
+      "ph": "M",
+      "pid": 6277,
+      "tid": 6349,
+      "ts": 0
+    },
+    {
+      "args": {
+        "name": "PerfettoTrace"
+      },
+      "cat": "__metadata",
+      "name": "thread_name",
+      "ph": "M",
+      "pid": 6277,
+      "tid": 6287,
+      "ts": 0
+    },
+    {
+      "args": {
+        "name": "Renderer"
+      },
+      "cat": "__metadata",
+      "name": "process_name",
+      "ph": "M",
+      "pid": 6277,
+      "tid": 0,
+      "ts": 0
+    },
+    {
+      "args": {},
+      "cat": "disabled-by-default-devtools.timeline",
+      "dur": 129039,
+      "name": "RunTask",
+      "ph": "X",
+      "pid": 6277,
+      "tdur": 55866,
+      "tid": 6349,
+      "ts": 331120127,
+      "tts": 7343
+    },
+    {
+      "args": {},
+      "cat": "disabled-by-default-devtools.timeline",
+      "dur": 131718,
+      "name": "RunTask",
+      "ph": "X",
+      "pid": 6277,
+      "tdur": 92017,
+      "tid": 6277,
+      "ts": 331130373,
+      "tts": 102826
+    },
+    {
+      "args": {},
+      "cat": "disabled-by-default-devtools.timeline",
+      "dur": 85763,
+      "name": "RunTask",
+      "ph": "X",
+      "pid": 6277,
+      "tdur": 54812,
+      "tid": 6277,
+      "ts": 331340593,
+      "tts": 196001
+    },
+    {
+      "args": {},
+      "cat": "disabled-by-default-devtools.timeline",
+      "name": "RunTask",
+      "ph": "B",
+      "pid": 6277,
+      "tid": 6287,
+      "ts": 332134333
+    },
+    {
+      "cat": "cc,benchmark,disabled-by-default-devtools.timeline.frame",
+      "id2": {
+        "local": "0x1"
+      },
+      "name": "PipelineReporter",
+      "ph": "b",
+      "pid": 6191,
+      "tid": 6191,
+      "ts": 329486820,
+      "args": {
+        "frame_reporter": {
+          "surface_frame_trace_id": -3428432853060030500
+        }
+      }
+    }
+  ]
+}

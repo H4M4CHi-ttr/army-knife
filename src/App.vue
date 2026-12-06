@@ -67,6 +67,7 @@ const IdnTool = defineAsyncComponent(() => import("@/components/tools/IdnTool.vu
 const ImageReferenceTool = defineAsyncComponent(() => import("@/components/tools/ImageReferenceTool.vue"));
 const TraceContextTool = defineAsyncComponent(() => import("@/components/tools/TraceContextTool.vue"));
 const HttpLinkTool = defineAsyncComponent(() => import("@/components/tools/HttpLinkTool.vue"));
+const ChromeTraceTool = defineAsyncComponent(() => import("@/components/tools/ChromeTraceTool.vue"));
 const JsonPatchTool = defineAsyncComponent(() => import("@/components/tools/JsonPatchTool.vue"));
 const JsonMergePatchTool = defineAsyncComponent(() => import("@/components/tools/JsonMergePatchTool.vue"));
 const HttpAcceptTool = defineAsyncComponent(() => import("@/components/tools/HttpAcceptTool.vue"));
@@ -886,6 +887,7 @@ onBeforeUnmount(() => {
             <DummyTextTool v-else-if="selectedTool.id === 'dummy-text'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <SpecificityTool v-else-if="selectedTool.id === 'css-specificity'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <ImageReferenceTool v-else-if="selectedTool.id === 'image-reference'" :key="`${selectedTool.id}:${preferences.locale}`" />
+            <ChromeTraceTool v-else-if="selectedTool.id === 'chrome-trace'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <JsonPatchTool v-else-if="selectedTool.id === 'json-patch'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <JsonMergePatchTool v-else-if="selectedTool.id === 'json-merge-patch'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <CidrAggregateTool v-else-if="selectedTool.id === 'cidr-aggregate'" :key="`${selectedTool.id}:${preferences.locale}`" />
