@@ -60,9 +60,9 @@ function sample() {
         </Button>
       </div>
     </div>
-    <label for="chrome-trace-file">{{ t("chromeTrace.input") }}</label>
+    <label for="chrome-trace-input">{{ t("chromeTrace.input") }}</label>
     <input
-      id="chrome-trace-file"
+      id="chrome-trace-input"
       ref="picker"
       class="trace-file"
       type="file"

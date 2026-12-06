@@ -78,7 +78,7 @@ for (const locale of ["en", "ja", "zh-CN", "zh-TW", "ko"] as const) {
 
 test("analyzes real-format raw and gzip uploads and separates uncertain, unsupported and empty states", async ({ page }) => {
   await page.goto(route);
-  const file = page.locator("#chrome-trace-file");
+  const file = page.locator("#chrome-trace-input");
   const result = page.getByTestId("chrome-trace-result");
   const raw = await readFile(fixture);
   const trace = raw.toString("utf8").replace('"metadata": {', `"metadata": { "ignored": "https://example.invalid/${marker}",`);
