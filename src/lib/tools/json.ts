@@ -48,7 +48,7 @@ function canonicalDecimal(token: string): string {
   return `${negative ? "-" : ""}${digits}e${exponent}`;
 }
 
-function checkedNumber(token: string): number {
+export function checkedJsonNumber(token: string): number {
   if (token.length > JSON_LIMITS.numberCharacters) throw new ToolError("JSON_NUMBER_PRECISION");
   const value = Number(token);
   if (!Number.isFinite(value)) throw new ToolError("JSON_NUMBER_PRECISION");
@@ -66,11 +66,21 @@ function checkedNumber(token: string): number {
 /**
  * Bounded JSON parser. Objects have no prototype; duplicate keys and numbers
  * that would silently lose decimal digits are rejected before transformation.
+ * Schema hooks can project numbers and stop an oversized array before reading
+ * its next value. The supplied path is valid for the duration of the call.
  */
-export function parseJsonSafely(input: string): JsonValue {
-  assertInputSize(input, JSON_LIMITS.inputBytes);
+export function parseJsonSafely(
+  input: string,
+  limits: { inputBytes: number; depth: number; nodes: number } = JSON_LIMITS,
+  schema?: {
+    number?: (token: string, path: readonly (string | number)[]) => number | null;
+    arrayLimit?: (path: readonly (string | number)[]) => { count: number; error: string } | undefined;
+  },
+): JsonValue {
+  assertInputSize(input, limits.inputBytes);
   let offset = 0;
   let nodes = 0;
+  const path: (string | number)[] = [];
   const numberPattern = /-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;
   const fail = (): never => {
     throw new ToolError("JSON_INVALID", String(offset));
@@ -97,10 +107,14 @@ export function parseJsonSafely(input: string): JsonValue {
     }
     return fail();
   };
-  const readValue = (depth: number): JsonValue => {
-    if (depth > JSON_LIMITS.depth) throw new ToolError("JSON_DEPTH_LIMIT");
+  const readValue = (depth: number, key?: string | number): JsonValue => {
+    if (schema && key !== undefined) {
+      path.length = depth;
+      path[depth - 1] = key;
+    }
+    if (depth > limits.depth) throw new ToolError("JSON_DEPTH_LIMIT");
     nodes += 1;
-    if (nodes > JSON_LIMITS.nodes) throw new ToolError("JSON_NODE_LIMIT");
+    if (nodes > limits.nodes) throw new ToolError("JSON_NODE_LIMIT");
     whitespace();
     const character = input[offset];
     if (character === '"') return readString();
@@ -119,7 +133,7 @@ export function parseJsonSafely(input: string): JsonValue {
         whitespace();
         if (input[offset] !== ":") return fail();
         offset += 1;
-        result[key] = readValue(depth + 1);
+        result[key] = readValue(depth + 1, key);
         whitespace();
         if (input[offset] === "}") {
           offset += 1;
@@ -131,6 +145,7 @@ export function parseJsonSafely(input: string): JsonValue {
       return fail();
     }
     if (character === "[") {
+      const limit = schema?.arrayLimit?.(path);
       const result: JsonValue[] = [];
       offset += 1;
       whitespace();
@@ -139,7 +154,8 @@ export function parseJsonSafely(input: string): JsonValue {
         return result;
       }
       while (offset < input.length) {
-        result.push(readValue(depth + 1));
+        if (limit && result.length >= limit.count) throw new ToolError(limit.error);
+        result.push(readValue(depth + 1, result.length));
         whitespace();
         if (input[offset] === "]") {
           offset += 1;
@@ -164,7 +180,7 @@ export function parseJsonSafely(input: string): JsonValue {
     const matched = numberPattern.exec(input);
     if (!matched) return fail();
     offset = numberPattern.lastIndex;
-    return checkedNumber(matched[0]);
+    return schema?.number ? schema.number(matched[0], path) : checkedJsonNumber(matched[0]);
   };
   const parsed = readValue(0);
   whitespace();

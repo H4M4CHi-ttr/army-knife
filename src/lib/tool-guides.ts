@@ -19,6 +19,7 @@ import { pgIdentifierGuide } from "./pg-identifier-guide.ts";
 import { pgLsnGuide } from "./pg-lsn-guide.ts";
 import { forwardedGuide } from "./forwarded-guide.ts";
 import { acceptGuide } from "./http-accept-guide.ts";
+import { chromeTraceGuide } from "./chrome-trace-guide.ts";
 import { jsonPatchGuide } from "./json-patch-guide.ts";
 import { mergePatchGuide } from "./json-merge-patch-guide.ts";
 import { etagGuide } from "./etag-guide.ts";
@@ -199,6 +200,7 @@ export const toolGuides = {
   "websocket-accept": websocketAcceptGuide,
   "http-accept": acceptGuide,
   "http-link": httpLinkGuide,
+  "chrome-trace": chromeTraceGuide,
   "json-patch": jsonPatchGuide,
   "json-merge-patch": mergePatchGuide,
   "content-range": contentRangeGuide,
