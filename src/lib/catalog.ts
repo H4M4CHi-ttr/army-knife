@@ -145,7 +145,7 @@ export const tools: readonly ToolDefinition[] = [
   { id: "dns-txt", category: "network", wasm: false, devtoys: false,
     keywords: "dns txt rdata split restore fragment octet utf8 zone spf dkim verification 分割 復元 断片 拆分 还原 分割 還原 분할 복원", color: "blue" },
   { id: "pg-bind", category: "data", wasm: false, devtoys: false,
-    keywords: "postgres postgresql sql bind prepared statement positional parameter placeholder query パラメータ 位置 绑定 參數 바인드 매개변수", color: "green" },
+    keywords: "postgres postgresql sql bind prepared statement positional placeholder バインド 绑定 繫結 바인드", color: "green" },
   { id: "pg-identifier", category: "data", wasm: false, devtoys: false,
     keywords: "postgres postgresql sql schema migration identifier name length truncate collision utf8 63 bytes 識別子 名前 バイト 切り詰め 衝突 标识符 截断 冲突 識別字 截斷 衝突 식별자 자르기 충돌", color: "purple" },
   { id: "pg-lsn", category: "data", wasm: false, devtoys: false,

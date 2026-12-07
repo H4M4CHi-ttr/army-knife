@@ -73,6 +73,11 @@ describe("browser LinearSVC classifier parity", () => {
   });
 
   it.each([
+    ["PostgreSQL bind parameter", "pg-bind"],
+    ["PostgreSQL バインドパラメータ", "pg-bind"],
+    ["PostgreSQL 绑定参数", "pg-bind"],
+    ["PostgreSQL 位置繫結", "pg-bind"],
+    ["PostgreSQL 바인드 매개변수", "pg-bind"],
     ["CSS Grid placement", "css-grid-placement"],
     ["CSS Grid 暗黙トラック", "css-grid-placement"],
     ["SVG viewBox", "svg-viewbox"],

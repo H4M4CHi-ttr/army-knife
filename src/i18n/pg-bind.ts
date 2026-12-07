@@ -78,8 +78,8 @@ export const pgBindMessages = {
     "pgBind.example": "提供 4 个参数时，$3 出现两次，$5 缺失，$2 和 $4 未使用。",
   },
   "zh-TW": {
-    "tool.pg-bind.name": "PostgreSQL 繫結參數檢查",
-    "tool.pg-bind.description": "檢查單一 PostgreSQL 查詢中缺少、未使用及重複的位置參數。",
+    "tool.pg-bind.name": "PostgreSQL 位置繫結檢查",
+    "tool.pg-bind.description": "比對 PostgreSQL 查詢的 $n 繫結位置與引數個數。",
     "tool.pg-bind.hint": "輸入傳給驅動程式的引數個數（0–128）。每個陣列引數計為一個位置。",
     "pgBind.sql": "PostgreSQL 查詢",
     "pgBind.suppliedCount": "引數個數",
