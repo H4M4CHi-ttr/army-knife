@@ -7,7 +7,7 @@ function guide(locale: Locale): ToolGuide {
   const m = pgBindMessages[locale];
   return {
     introduction: m["tool.pg-bind.description"],
-    steps: [m["tool.pg-bind.hint"]],
+    steps: [m["pgBind.guidePaste"], m["tool.pg-bind.hint"]],
     exampleInput: PG_BIND_SAMPLE,
     exampleResult: m["pgBind.example"],
     limitations: [m["pgBind.scope"], m["pgBind.limits"], m["pgBind.privacy"]],
