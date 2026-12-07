@@ -16,6 +16,7 @@ import { cssFontWeightMessages } from "./css-font-weight.ts";
 import { contentRangeMessages } from "./content-range.ts";
 import { dnsTxtMessages } from "./dns-txt.ts";
 import { pgIdentifierMessages } from "./pg-identifier.ts";
+import { pgBindMessages } from "./pg-bind.ts";
 import { pgLsnMessages } from "./pg-lsn.ts";
 import { forwardedMessages } from "./forwarded.ts";
 import { acceptMessages } from "./http-accept.ts";
@@ -87,6 +88,7 @@ export const messages = {
     ...cssFontWeightMessages.en,
     ...dnsTxtMessages.en,
     ...pgIdentifierMessages.en,
+    ...pgBindMessages.en,
     ...pgLsnMessages.en,
     ...chromeTraceMessages.en,
     ...jsonPatchMessages.en,
@@ -151,6 +153,7 @@ export const messages = {
     ...cssFontWeightMessages.ja,
     ...dnsTxtMessages.ja,
     ...pgIdentifierMessages.ja,
+    ...pgBindMessages.ja,
     ...pgLsnMessages.ja,
     ...chromeTraceMessages.ja,
     ...jsonPatchMessages.ja,
@@ -215,6 +218,7 @@ export const messages = {
     ...cssFontWeightMessages["zh-CN"],
     ...dnsTxtMessages["zh-CN"],
     ...pgIdentifierMessages["zh-CN"],
+    ...pgBindMessages["zh-CN"],
     ...pgLsnMessages["zh-CN"],
     ...chromeTraceMessages["zh-CN"],
     ...jsonPatchMessages["zh-CN"],
@@ -279,6 +283,7 @@ export const messages = {
     ...cssFontWeightMessages["zh-TW"],
     ...dnsTxtMessages["zh-TW"],
     ...pgIdentifierMessages["zh-TW"],
+    ...pgBindMessages["zh-TW"],
     ...pgLsnMessages["zh-TW"],
     ...chromeTraceMessages["zh-TW"],
     ...jsonPatchMessages["zh-TW"],
@@ -343,6 +348,7 @@ export const messages = {
     ...cssFontWeightMessages.ko,
     ...dnsTxtMessages.ko,
     ...pgIdentifierMessages.ko,
+    ...pgBindMessages.ko,
     ...pgLsnMessages.ko,
     ...chromeTraceMessages.ko,
     ...jsonPatchMessages.ko,

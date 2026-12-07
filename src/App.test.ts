@@ -342,6 +342,26 @@ describe("App integration with real local tools", () => {
     expect(input.element.value).toBe("");
   });
 
+  it("updates the Vapor bind report and suppresses stale rows on invalid edits", async () => {
+    const wrapper = await mountPage(toolPath("en", "pg-bind"));
+    await expectElement(wrapper, "#pg-bind-input");
+    await wrapper.get('[data-testid="pg-bind-sample"]').trigger("click");
+    const order = '[data-testid="pg-bind-order"]';
+    expect(wrapper.get(order).text()).toBe("$3, $1, $3, $5");
+
+    const editor = wrapper.get("#pg-bind-input");
+    await editor.setValue("SELECT $2, '");
+    expect(wrapper.find(order).exists()).toBe(false);
+    expect(wrapper.get('[role="alert"]').text()).toContain("unfinished quote");
+    await editor.setValue("SELECT $2");
+    expect(wrapper.get(order).text()).toBe("$2");
+
+    await wrapper.get("#pg-bind-count").setValue("129");
+    expect(wrapper.find(order).exists()).toBe(false);
+    await wrapper.get("#pg-bind-count").setValue("1");
+    expect(wrapper.get('[data-testid="pg-bind-row"]').text()).toContain("Missing");
+  });
+
   it("previews PostgreSQL identifier collisions through the Vapor route and invalidates rejected edits", async () => {
     const wrapper = await mountPage(toolPath("en", "pg-identifier"));
     await expectElement(wrapper, "#pg-identifier-input");

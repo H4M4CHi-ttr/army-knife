@@ -177,6 +177,7 @@ export const searchIntents = {
       "找出复制文本中的隐藏字符",
       "检测零宽字符和不可见空格",
       "检查Unicode文本方向控制符",
+      "定位文本中的不可见格式控制字符",
     ],
     "json-diff": [
       "比较两个JSON的结构变化",

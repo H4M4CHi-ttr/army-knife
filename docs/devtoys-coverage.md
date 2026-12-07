@@ -1,5 +1,12 @@
 # DevToys overlap policy
 
+## PostgreSQL bind parameter check (2026-12-08 JST)
+
+This tool defaults **on**. The [bundled DevToys catalog](https://devtoys.app/)
+lists a SQL formatter. The bind check compares positional references in one
+query with the number of driver arguments.
+[Scope and limits](pg-bind.md).
+
 ## Chrome Trace Long Tasks (2026-12-07 JST)
 
 This tool defaults **on**. The [official bundled DevToys catalog](https://devtoys.app/)
