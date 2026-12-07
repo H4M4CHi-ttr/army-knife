@@ -1,5 +1,15 @@
 # Testing and deployment
 
+## PostgreSQL bind parameter check coverage (2026-12-08 JST)
+
+Unit tests cover quoting, comments, identifier boundaries, positional array
+arguments, repeated references, malformed input and exact limits. Production
+Chromium and Firefox test five locales, both themes, keyboard activation,
+desktop and 390 px layouts, stale-result removal, reload and exact-distribution
+request auditing. The public smoke test checks the deployed revision and
+recalculates a missing argument after editing the count.
+[Scope and limits](pg-bind.md).
+
 ## Chrome Trace Long Tasks coverage (2026-12-07 JST)
 
 Parser tests cover observed Chrome metadata and task timings, identity by
