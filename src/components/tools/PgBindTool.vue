@@ -57,9 +57,9 @@ function pasteSql(event: ClipboardEvent) {
       </div>
     </div>
     <div class="code-field">
-      <label class="field-label" for="pg-bind-sql">{{ t("pgBind.sql") }}</label>
+      <label class="field-label" for="pg-bind-input">{{ t("pgBind.sql") }}</label>
       <textarea
-        id="pg-bind-sql"
+        id="pg-bind-input"
         :value="sql"
         rows="5"
         class="code-editor w-full border-input focus-visible:border-ring focus-visible:ring-ring/50 outline-none focus-visible:ring-3"
