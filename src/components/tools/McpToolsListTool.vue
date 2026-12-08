@@ -1,5 +1,6 @@
 <script setup vapor lang="ts">
 import { computed, reactive } from "vue";
+import { MCP_TOOLS_LIST_SAMPLES } from "@/lib/tools/mcp-tools-list-sample";
 import { Button } from "@/components/ui/button";
 import EmptyResult from "@/components/EmptyResult.vue";
 import { useAppI18n } from "@/i18n/useAppI18n";
@@ -8,7 +9,6 @@ import {
   exceedsMcpToolsListBytes,
   formatMcpName,
   inspectMcpToolsList,
-  MCP_TOOLS_LIST_SAMPLES,
 } from "@/lib/tools/mcp-tools-list";
 
 const { t } = useAppI18n();

@@ -1,7 +1,7 @@
 import { mcpToolsListMessages } from "../i18n/mcp-tools-list.ts";
 import type { Locale } from "./preferences";
 import type { ToolGuide } from "./tool-guides";
-import { MCP_TOOLS_LIST_SAMPLES } from "./tools/mcp-tools-list.ts";
+import { MCP_TOOLS_LIST_SAMPLES } from "./tools/mcp-tools-list-sample.ts";
 
 function guide(locale: Locale): ToolGuide {
   const m = mcpToolsListMessages[locale];

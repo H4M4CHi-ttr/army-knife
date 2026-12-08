@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
+import { MCP_TOOLS_LIST_SAMPLES } from "./mcp-tools-list-sample";
 import {
   compareMcpToolsLists,
   formatMcpName,
   inspectMcpToolsList,
   MCP_TOOLS_LIST_LIMITS,
-  MCP_TOOLS_LIST_SAMPLES,
 } from "./mcp-tools-list";
 
 function tool(name: string, required?: string[]) {
