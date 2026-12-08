@@ -42,6 +42,7 @@ function inputSelector(id: ToolId): string {
   if (id === "csv-key-diff") return "#csv-key-diff-before";
   if (id === "gitignore") return "#gitignore-rules";
   if (id === "hreflang") return "#hreflang-a-url";
+  if (id === "mcp-tools-list") return "#mcp-tools-list-a";
   if (id === "pg-lsn") return "#pg-lsn-first";
   if (id === "git-status") return "#git-status-input";
   if (id === "css-grid-placement") return "#css-grid-placement-rows";

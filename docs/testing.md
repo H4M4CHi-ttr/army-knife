@@ -1,5 +1,16 @@
 # Testing and deployment
 
+## MCP tools/list inspector coverage (2026-12-09 JST)
+
+Unit tests cover bare and wrapped responses, shape and duplicate validation,
+exact names, required-name sets, pagination presence and input limits.
+The real Vapor route tests separate inspection, comparison and invalidation.
+Production Chromium and Firefox test five locales, both themes, keyboard
+activation, desktop and 390 px layouts, inert names, oversized paste,
+reload and exact-distribution request auditing. The Pages smoke test checks
+the deployed revision and edits an input to recompute the comparison.
+[Formats and comparison scope](mcp-tools-list.md).
+
 ## PostgreSQL bind parameter check coverage (2026-12-08 JST)
 
 Unit tests cover quoting, comments, identifier boundaries, positional array

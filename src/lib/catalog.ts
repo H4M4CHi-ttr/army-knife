@@ -16,6 +16,7 @@ export type ToolId =
   | "svg-viewbox"
   | "css-font-weight"
   | "dns-txt"
+  | "mcp-tools-list"
   | "pg-bind"
   | "pg-identifier"
   | "pg-lsn"
@@ -144,6 +145,8 @@ export const tools: readonly ToolDefinition[] = [
     keywords: "http content range response bytes partial download resume 206 416 offset complete length unknown 応答 区間 全体長 再開 响应 回應 范围 範圍 응답 범위", color: "blue" },
   { id: "dns-txt", category: "network", wasm: false, devtoys: false,
     keywords: "dns txt rdata split restore fragment octet utf8 zone spf dkim verification 分割 復元 断片 拆分 还原 分割 還原 분할 복원", color: "blue" },
+  { id: "mcp-tools-list", category: "data", wasm: false, devtoys: false,
+    keywords: "mcp model context protocol tools/list jsonrpc snapshot tool list schema required compare ツール一覧 工具列表 工具清單 도구 목록", color: "green" },
   { id: "pg-bind", category: "data", wasm: false, devtoys: false,
     keywords: "postgres postgresql sql bind prepared statement positional placeholder バインド 绑定 繫結 바인드", color: "green" },
   { id: "pg-identifier", category: "data", wasm: false, devtoys: false,

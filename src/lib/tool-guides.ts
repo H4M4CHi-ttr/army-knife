@@ -16,6 +16,7 @@ import { cssFontWeightGuide } from "./css-font-weight-guide.ts";
 import { contentRangeGuide } from "./content-range-guide.ts";
 import { dnsTxtGuide } from "./dns-txt-guide.ts";
 import { pgIdentifierGuide } from "./pg-identifier-guide.ts";
+import { mcpToolsListGuide } from "./mcp-tools-list-guide.ts";
 import { pgBindGuide } from "./pg-bind-guide.ts";
 import { pgLsnGuide } from "./pg-lsn-guide.ts";
 import { forwardedGuide } from "./forwarded-guide.ts";
@@ -212,6 +213,7 @@ export const toolGuides = {
   "pg-text-array": pgTextArrayGuide,
   "dns-txt": dnsTxtGuide,
   "pg-identifier": pgIdentifierGuide,
+  "mcp-tools-list": mcpToolsListGuide,
   "pg-bind": pgBindGuide,
   "pg-lsn": pgLsnGuide,
   forwarded: forwardedGuide,

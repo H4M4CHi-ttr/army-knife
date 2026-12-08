@@ -1,5 +1,12 @@
 # DevToys overlap policy
 
+## MCP tools/list inspector (2026-12-09 JST)
+
+This tool defaults **on**. The [bundled DevToys catalog](https://devtoys.app/)
+does not list an MCP tools/list inspector. The Army Knife inspector projects
+tool names, explicitly required argument names and pagination presence from
+saved results. [Formats and comparison scope](mcp-tools-list.md).
+
 ## PostgreSQL bind parameter check (2026-12-08 JST)
 
 This tool defaults **on**. The [bundled DevToys catalog](https://devtoys.app/)

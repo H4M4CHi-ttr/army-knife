@@ -73,6 +73,7 @@ describe("browser LinearSVC classifier parity", () => {
   });
 
   it.each([
+    ["MCP tools/list", "mcp-tools-list"],
     ["PostgreSQL bind parameter", "pg-bind"],
     ["PostgreSQL バインドパラメータ", "pg-bind"],
     ["PostgreSQL 绑定参数", "pg-bind"],
