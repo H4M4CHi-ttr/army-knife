@@ -342,6 +342,28 @@ describe("App integration with real local tools", () => {
     expect(input.element.value).toBe("");
   });
 
+  it("inspects one MCP record and updates the Vapor comparison after editing the second", async () => {
+    const wrapper = await mountPage(toolPath("en", "mcp-tools-list"));
+    const compare = '[data-testid="mcp-tools-list-comparison"]';
+    await expectElement(wrapper, "#mcp-tools-list-a");
+    await wrapper.get("#mcp-tools-list-a").setValue('{"tools":[]}');
+    expect(wrapper.get('[data-testid="mcp-tools-list-record-a"]').text()).toContain("Tools observed (0)");
+    expect(wrapper.find(compare).exists()).toBe(false);
+
+    await wrapper.get('[data-testid="mcp-tools-list-sample"]').trigger("click");
+    expect(wrapper.get(compare).text()).toContain('Required names declared only in B "sector"');
+    expect(wrapper.get(compare).text()).toContain("Not observed in record B.");
+    const b = wrapper.get("#mcp-tools-list-b");
+    await b.setValue('{"tools":[],"nextCursor":7}');
+    expect(wrapper.find(compare).exists()).toBe(false);
+    expect(b.attributes("aria-invalid")).toBe("true");
+    expect(wrapper.get('[role="alert"]').text()).toContain("nextCursor must be a string");
+    expect(wrapper.find('[data-testid="mcp-tools-list-record-a"]').exists()).toBe(true);
+    await b.setValue('{"tools":[]}');
+    expect(b.attributes("aria-invalid")).toBe("false");
+    expect(wrapper.get(compare).text()).toContain("Not observed in record B.");
+  });
+
   it("updates the Vapor bind report and suppresses stale rows on invalid edits", async () => {
     const wrapper = await mountPage(toolPath("en", "pg-bind"));
     await expectElement(wrapper, "#pg-bind-input");
