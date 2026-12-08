@@ -7,7 +7,7 @@ function guide(locale: Locale): ToolGuide {
   const m = mcpToolsListMessages[locale];
   return {
     introduction: m["tool.mcp-tools-list.description"],
-    steps: [m["tool.mcp-tools-list.hint"]],
+    steps: [m["tool.mcp-tools-list.hint"], m["mcpToolsList.guideCheck"]],
     exampleInput: MCP_TOOLS_LIST_SAMPLES[0],
     exampleResult: m["mcpToolsList.example"],
     limitations: [m["mcpToolsList.scope"], m["mcpToolsList.coverage"], m["mcpToolsList.limits"], m["mcpToolsList.privacy"]],
