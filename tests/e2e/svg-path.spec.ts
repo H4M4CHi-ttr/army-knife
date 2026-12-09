@@ -95,11 +95,15 @@ test("invalidates results on malformed and oversized edits and keeps inputs in m
   const rows = page.getByTestId("svg-path-row");
   await input.fill(sample);
   await expect(rows).toHaveCount(2);
-  await input.evaluate((editor, limit) => {
-    const clipboardData = new DataTransfer();
-    clipboardData.setData("text/plain", " ".repeat(limit + 1));
-    editor.dispatchEvent(new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }));
+  const prevented = await input.evaluate((editor, limit) => {
+    const event = new Event("paste", { bubbles: true, cancelable: true });
+    Object.defineProperty(event, "clipboardData", {
+      value: { getData: (type: string) => type === "text/plain" ? " ".repeat(limit + 1) : "" },
+    });
+    editor.dispatchEvent(event);
+    return event.defaultPrevented;
   }, svgPathInputLimit);
+  expect(prevented).toBe(true);
   await expect(input).toHaveValue(sample);
   await expect(input).toHaveAttribute("aria-invalid", "true");
   await expect(rows).toHaveCount(0);
