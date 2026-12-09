@@ -2,6 +2,7 @@ export const svgPathMessages = {
   "en": {
     "tool.svg-path.name": "SVG path command viewer",
     "tool.svg-path.description": "Preview SVG path data and inspect its commands, absolute endpoints, and geometry bounds.",
+    "svgPath.guideIntro": "Relative endpoints are resolved to absolute coordinates, and each implicit command gets its own row.",
     "tool.svg-path.hint": "Paste the contents of a path’s d attribute, or load the sample.",
     "svgPath.inspect": "Check the outline and bounds, then follow the absolute endpoints in command order.",
     "svgPath.input": "SVG path data (d)",
@@ -22,8 +23,9 @@ export const svgPathMessages = {
     "svgPath.example": "The sample draws a closed outline with quadratic curves and an arc. Its closing command returns to (15, 80).",
   },
   "ja": {
-    "tool.svg-path.name": "SVG パスコマンドビューアー",
+    "tool.svg-path.name": "SVG パスコマンド表示",
     "tool.svg-path.description": "SVG パスをプレビューし、コマンドや絶対座標での終点、形状の境界を確認できます。",
+    "svgPath.guideIntro": "相対指定の終点は絶対座標で表示し、コマンド文字が省略された繰り返しも1行ずつ並べます。",
     "tool.svg-path.hint": "path 要素の d 属性の値を貼り付けるか、サンプルを読み込みます。",
     "svgPath.inspect": "輪郭と境界を確認し、コマンド順に終点の絶対座標を追います。",
     "svgPath.input": "SVG パスデータ (d)",
@@ -46,6 +48,7 @@ export const svgPathMessages = {
   "zh-CN": {
     "tool.svg-path.name": "SVG 路径命令查看器",
     "tool.svg-path.description": "预览 SVG 路径，查看命令、绝对终点坐标和几何边界。",
+    "svgPath.guideIntro": "相对终点会换算为绝对坐标，省略命令字母的重复参数组也会逐行显示。",
     "tool.svg-path.hint": "粘贴 path 元素的 d 属性值，或载入示例。",
     "svgPath.inspect": "查看轮廓和边界，再按命令顺序检查绝对终点。",
     "svgPath.input": "SVG 路径数据 (d)",
@@ -68,6 +71,7 @@ export const svgPathMessages = {
   "zh-TW": {
     "tool.svg-path.name": "SVG 路徑指令檢視器",
     "tool.svg-path.description": "預覽 SVG 路徑，檢視指令、絕對終點座標與幾何邊界。",
+    "svgPath.guideIntro": "相對終點會換算為絕對座標，省略指令字母的重複引數組也會逐列顯示。",
     "tool.svg-path.hint": "貼上 path 元素的 d 屬性值，或載入範例。",
     "svgPath.inspect": "查看輪廓與邊界，再依指令順序檢查絕對終點。",
     "svgPath.input": "SVG 路徑資料 (d)",
@@ -90,6 +94,7 @@ export const svgPathMessages = {
   "ko": {
     "tool.svg-path.name": "SVG 경로 명령 뷰어",
     "tool.svg-path.description": "SVG 경로를 미리 보고 명령어, 절대 끝점 좌표, 도형의 경계를 확인합니다.",
+    "svgPath.guideIntro": "상대 끝점은 절대 좌표로 표시하며, 명령 문자가 생략된 반복 그룹도 한 행씩 보여 줍니다.",
     "tool.svg-path.hint": "path 요소의 d 속성값을 붙여 넣거나 예제를 불러오세요.",
     "svgPath.inspect": "윤곽선과 경계를 확인한 뒤 명령 순서대로 절대 끝점을 살펴보세요.",
     "svgPath.input": "SVG 경로 데이터 (d)",

@@ -6,7 +6,7 @@ import { svgPathSample } from "./tools/svg-path.ts";
 function guide(locale: Locale): ToolGuide {
   const m = svgPathMessages[locale];
   return {
-    introduction: m["tool.svg-path.description"],
+    introduction: m["svgPath.guideIntro"],
     steps: [m["tool.svg-path.hint"], m["svgPath.inspect"]],
     exampleInput: svgPathSample,
     exampleResult: m["svgPath.example"],
