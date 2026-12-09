@@ -297,6 +297,26 @@ describe("App integration with real local tools", () => {
     expect(wrapper.find(matrix).exists()).toBe(false);
   });
 
+  it("updates SVG command endpoints and removes stale results through the real Vapor route", async () => {
+    const wrapper = await mountPage(toolPath("en", "svg-path"));
+    await expectElement(wrapper, "#svg-path-input");
+    const input = wrapper.get<HTMLTextAreaElement>("#svg-path-input");
+    const rows = '[data-testid="svg-path-row"]';
+    await wrapper.get('[data-testid="svg-path-sample"]').trigger("click");
+    expect(wrapper.findAll(rows)).toHaveLength(7);
+    await input.setValue("M10 20 h3 v-4z");
+    expect(wrapper.findAll(rows).map(row => row.findAll("td")[2].text())).toEqual([
+      "10, 20", "13, 20", "13, 16", "10, 20",
+    ]);
+    await input.setValue("M10 20 h");
+    expect(wrapper.get('[role="alert"]').text()).toContain("position 9");
+    expect(input.attributes("aria-invalid")).toBe("true");
+    expect(wrapper.findAll(rows)).toHaveLength(0);
+    await wrapper.get('[data-testid="svg-path-clear"]').trigger("click");
+    expect(input.element.value).toBe("");
+    expect(input.attributes("aria-invalid")).toBe("false");
+  });
+
   it("updates the CSS font-weight result through the real Vapor route", async () => {
     const wrapper = await mountPage(toolPath("en", "css-font-weight"));
     await expectElement(wrapper, "#css-font-weight-request");

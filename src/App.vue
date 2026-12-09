@@ -59,6 +59,7 @@ const DnsTxtTool = defineAsyncComponent(() => import("@/components/tools/DnsTxtT
 const HttpVaryTool = defineAsyncComponent(() => import("@/components/tools/HttpVaryTool.vue"));
 const CssGridPlacementTool = defineAsyncComponent(() => import("@/components/tools/CssGridPlacementTool.vue"));
 const SvgViewBoxTool = defineAsyncComponent(() => import("@/components/tools/SvgViewBoxTool.vue"));
+const SvgPathTool = defineAsyncComponent(() => import("@/components/tools/SvgPathTool.vue"));
 const CssFontWeightTool = defineAsyncComponent(() => import("@/components/tools/CssFontWeightTool.vue"));
 const PgIdentifierTool = defineAsyncComponent(() => import("@/components/tools/PgIdentifierTool.vue"));
 const McpToolsListTool = defineAsyncComponent(() => import("@/components/tools/McpToolsListTool.vue"));
@@ -908,6 +909,7 @@ onBeforeUnmount(() => {
             <HttpVaryTool v-else-if="selectedTool.id === 'http-vary'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <CssGridPlacementTool v-else-if="selectedTool.id === 'css-grid-placement'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <SvgViewBoxTool v-else-if="selectedTool.id === 'svg-viewbox'" :key="`${selectedTool.id}:${preferences.locale}`" />
+            <SvgPathTool v-else-if="selectedTool.id === 'svg-path'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <CssFontWeightTool v-else-if="selectedTool.id === 'css-font-weight'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <PgIdentifierTool v-else-if="selectedTool.id === 'pg-identifier'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <McpToolsListTool v-else-if="selectedTool.id === 'mcp-tools-list'" :key="`${selectedTool.id}:${preferences.locale}`" />
