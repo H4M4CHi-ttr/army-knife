@@ -14,6 +14,7 @@ export type ToolId =
   | "http-vary"
   | "css-grid-placement"
   | "svg-viewbox"
+  | "svg-path"
   | "css-font-weight"
   | "dns-txt"
   | "mcp-tools-list"
@@ -137,6 +138,8 @@ export const tools: readonly ToolDefinition[] = [
     keywords: "css grid placement grid-row grid-column explicit implicit tracks span negative line numbers グリッド 配置 暗黙 明示 线号 网格 格線 佈局 그리드 배치", color: "purple" },
   { id: "svg-viewbox", category: "design", wasm: false, devtoys: false,
     keywords: "svg viewbox viewport preserveaspectratio aspect ratio fit meet slice align transform matrix scale translate ビューポート 縦横比 视口 缩放 視埠 縮放 뷰포트 배율", color: "purple" },
+  { id: "svg-path", category: "design", wasm: false, devtoys: false,
+    keywords: "svg path d commands curve quadratic cubic bezier arc endpoint bounds パス コマンド 円弧 路径 命令 路徑 指令 경로 명령", color: "purple" },
   { id: "css-font-weight", category: "design", wasm: false, devtoys: false,
     keywords: "css font weight typography face variable fallback match 400 500 ウェイト 字重 粗細 굵기", color: "purple" },
   { id: "http-vary", category: "network", wasm: false, devtoys: false,

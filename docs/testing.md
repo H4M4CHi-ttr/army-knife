@@ -1,5 +1,16 @@
 # Testing and deployment
 
+## SVG path command viewer coverage (2026-12-10 JST)
+
+Unit tests cover relative and absolute commands, implicit groups, compact
+arc flags, exponent notation, zero-length paths, syntax errors and limits.
+The real Vapor route validates immediate updates and stale result removal.
+Production Chromium and Firefox compare curve bounds with native SVG,
+check degenerate paths and exercise five locales, both themes, keyboard
+activation, narrow layouts, rejected paste and exact-distribution request
+auditing. The Pages smoke test verifies the deployed revision and recalculates
+geometry after an edit. [Input format and limits](svg-path.md).
+
 ## MCP tools/list inspector coverage (2026-12-09 JST)
 
 Unit tests cover bare and wrapped responses, shape and duplicate validation,

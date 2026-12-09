@@ -12,6 +12,7 @@ import { pgTextArrayMessages } from "./pg-text-array.ts";
 import { httpVaryMessages } from "./http-vary.ts";
 import { cssGridPlacementMessages } from "./css-grid-placement.ts";
 import { svgViewBoxMessages } from "./svg-viewbox.ts";
+import { svgPathMessages } from "./svg-path.ts";
 import { cssFontWeightMessages } from "./css-font-weight.ts";
 import { contentRangeMessages } from "./content-range.ts";
 import { dnsTxtMessages } from "./dns-txt.ts";
@@ -86,6 +87,7 @@ export const messages = {
     ...httpVaryMessages.en,
     ...cssGridPlacementMessages.en,
     ...svgViewBoxMessages.en,
+    ...svgPathMessages.en,
     ...cssFontWeightMessages.en,
     ...dnsTxtMessages.en,
     ...pgIdentifierMessages.en,
@@ -152,6 +154,7 @@ export const messages = {
     ...httpVaryMessages.ja,
     ...cssGridPlacementMessages.ja,
     ...svgViewBoxMessages.ja,
+    ...svgPathMessages.ja,
     ...cssFontWeightMessages.ja,
     ...dnsTxtMessages.ja,
     ...pgIdentifierMessages.ja,
@@ -218,6 +221,7 @@ export const messages = {
     ...httpVaryMessages["zh-CN"],
     ...cssGridPlacementMessages["zh-CN"],
     ...svgViewBoxMessages["zh-CN"],
+    ...svgPathMessages["zh-CN"],
     ...cssFontWeightMessages["zh-CN"],
     ...dnsTxtMessages["zh-CN"],
     ...pgIdentifierMessages["zh-CN"],
@@ -284,6 +288,7 @@ export const messages = {
     ...httpVaryMessages["zh-TW"],
     ...cssGridPlacementMessages["zh-TW"],
     ...svgViewBoxMessages["zh-TW"],
+    ...svgPathMessages["zh-TW"],
     ...cssFontWeightMessages["zh-TW"],
     ...dnsTxtMessages["zh-TW"],
     ...pgIdentifierMessages["zh-TW"],
@@ -350,6 +355,7 @@ export const messages = {
     ...httpVaryMessages.ko,
     ...cssGridPlacementMessages.ko,
     ...svgViewBoxMessages.ko,
+    ...svgPathMessages.ko,
     ...cssFontWeightMessages.ko,
     ...dnsTxtMessages.ko,
     ...pgIdentifierMessages.ko,

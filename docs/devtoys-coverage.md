@@ -1,5 +1,13 @@
 # DevToys overlap policy
 
+## SVG path command viewer (2026-12-10 JST)
+
+This tool defaults **on**. The [bundled DevToys catalog](https://devtoys.app/)
+includes image conversion, and Army Knife already includes an SVG viewBox
+fit preview for viewport alignment. The path viewer inspects literal SVG
+path commands, endpoints, and geometry bounds.
+[Input format and limits](svg-path.md).
+
 ## MCP tools/list inspector (2026-12-09 JST)
 
 This tool defaults **on**. The [bundled DevToys catalog](https://devtoys.app/)
