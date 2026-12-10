@@ -81,7 +81,7 @@ function errorText(code: string) {
     </div>
     <CodeInput
       :key="'html-' + source.revision"
-      input-id="css-selector-html"
+      input-id="css-selector-input"
       :label="t('cssSelector.html')"
       :model-value="source.input.html"
       :max-bytes="limits.htmlBytes"

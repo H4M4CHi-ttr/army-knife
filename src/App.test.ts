@@ -299,8 +299,8 @@ describe("App integration with real local tools", () => {
 
   it("matches a pasted fragment and updates the count through the real Vapor route", async () => {
     const wrapper = await mountPage(toolPath("en", "css-selector"));
-    await expectElement(wrapper, "#css-selector-html");
-    const html = wrapper.get<HTMLTextAreaElement>("#css-selector-html");
+    await expectElement(wrapper, "#css-selector-input");
+    const html = wrapper.get<HTMLTextAreaElement>("#css-selector-input");
     const selector = wrapper.get<HTMLTextAreaElement>("#css-selector-expression");
     const count = '[data-testid="css-selector-count"]';
     const rows = '[data-testid="css-selector-match"]';

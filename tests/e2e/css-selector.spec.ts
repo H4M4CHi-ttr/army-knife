@@ -4,7 +4,7 @@ import { parsePublicAssets } from "../../scripts/public-assets";
 import { cssSelectorMessages } from "../../src/i18n/css-selector";
 import { CSS_SELECTOR_LIMITS as limits, CSS_SELECTOR_SAMPLE, CSS_SELECTOR_TARGET_CARD } from "../../src/lib/tools/css-selector-input";
 
-const fragment = "#css-selector-html";
+const fragment = "#css-selector-input";
 const selector = "#css-selector-expression";
 const m = cssSelectorMessages.en;
 

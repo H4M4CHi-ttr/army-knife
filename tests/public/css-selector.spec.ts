@@ -24,7 +24,7 @@ test("the published selector tester preserves a zero-match result on the verifie
   const rows = page.getByTestId("css-selector-match");
   await expect(count).toHaveText(m["cssSelector.one"]);
   await expect(rows.locator("td")).toHaveText("$12");
-  await page.locator("#css-selector-html").fill(CSS_SELECTOR_SAMPLE.html.replace(CSS_SELECTOR_TARGET_CARD, ""));
+  await page.locator("#css-selector-input").fill(CSS_SELECTOR_SAMPLE.html.replace(CSS_SELECTOR_TARGET_CARD, ""));
   await expect(count).toHaveText(m["cssSelector.zero"]);
   await expect(rows).toHaveCount(0);
 
