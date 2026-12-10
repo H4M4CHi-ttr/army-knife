@@ -12,6 +12,7 @@ import { pgTextArrayGuide } from "./pg-text-array-guide.ts";
 import { httpVaryGuide } from "./http-vary-guide.ts";
 import { cssGridPlacementGuide } from "./css-grid-placement-guide.ts";
 import { svgViewBoxGuide } from "./svg-viewbox-guide.ts";
+import { cssSelectorGuide } from "./css-selector-guide.ts";
 import { svgPathGuide } from "./svg-path-guide.ts";
 import { cssFontWeightGuide } from "./css-font-weight-guide.ts";
 import { contentRangeGuide } from "./content-range-guide.ts";
@@ -210,6 +211,7 @@ export const toolGuides = {
   "http-vary": httpVaryGuide,
   "css-grid-placement": cssGridPlacementGuide,
   "svg-viewbox": svgViewBoxGuide,
+  "css-selector": cssSelectorGuide,
   "svg-path": svgPathGuide,
   "css-font-weight": cssFontWeightGuide,
   "pg-text-array": pgTextArrayGuide,

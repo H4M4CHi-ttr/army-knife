@@ -1,5 +1,12 @@
 # DevToys overlap policy
 
+## CSS selector tester (2026-12-11 JST)
+
+This tool defaults **on**. The [bundled DevToys catalog](https://devtoys.app/)
+lists HTML encoding and decoding. The selector tester checks CSS matches
+against a parsed fragment and gives the tree location of each result.
+[Sample and limits](css-selector.md).
+
 ## SVG path command viewer (2026-12-10 JST)
 
 This tool defaults **on**. The [bundled DevToys catalog](https://devtoys.app/)
