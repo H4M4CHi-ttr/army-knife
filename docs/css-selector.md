@@ -13,28 +13,34 @@ zero elements. Use `.price` with both articles to see two matches.
 
 ## Scope and limits
 
-The browser parses the input as the contents of a detached HTML template
-and runs its native selector engine on the fragment. It may repair
-malformed markup or insert elements such as `tbody`. Results use the
-parsed tree and that browser's selector support. The fragment has no
-rendered page styles or interactive state, and nested template contents
-form separate trees. The fragment itself is not an element, so `:scope > div` does not target
-its top-level divs. Pseudo-elements such as `::before` are outside the
-result set. Text previews collapse whitespace and may include text
-from hidden elements because they use `textContent`. Paths and previews
-mark shortened tag names and text with an ellipsis.
+The tool uses parse5 to turn the fragment into a plain data tree. This
+may repair malformed markup or insert elements such as `tbody`. CSS
+Select matches tag, ID, class, attribute, combinator, and structural
+selectors, including `:has()`, `:is()`, `:not()`, `:where()`,
+`:empty`, and the first, last, and only child/of-type pseudo-classes.
+Each branch inside `:has()` accepts a compound selector with an optional
+leading `>`, `+`, or `~`. The scope is static matching on the parsed
+tree. Pseudo-elements,
+namespaces, `:scope`, `:nth-*`, interactive states, and nested template
+contents are outside the supported subset.
+Text previews collapse whitespace and can contain text from hidden elements.
 
 The tool accepts up to 16 KiB of UTF-8 HTML, 512 UTF-8 bytes for the
-selector, 250 elements, and 12 levels of nesting. The selector budget
-counts up to 10 runs of CSS whitespace, one tilde, six opening parentheses,
-and eight commas, including characters inside quoted strings. To keep the
-count accurate, an out-of-bounds input is rejected as a whole. Long tag
-names and text are shortened to at most 32 and 160 UTF-16 code units
+selector, 250 elements, 12 levels of HTML nesting, 32 selector
+components, and 3 levels of nested selector functions. Descendant
+combinators, general-sibling combinators, and `:has()` may occur up to four
+times combined, including at most one general-sibling combinator. To keep
+the count accurate, an out-of-bounds input is rejected as a whole. Long
+tag names and text are shortened to at most 32 and 160 UTF-16 code units,
 respectively, including the ellipsis.
 
 Up to 2,048 combined UTF-16 code units run immediately. Larger inputs
-use the shared 800 ms countdown and manual apply. You can cancel a
-pending check. Each native check is synchronous, and a result that
-takes more than 250 ms is discarded when control returns to the app.
-Scripts, event handlers, and resource references remain inert inside
-the template. Input and results stay in memory in the open tool.
+use the shared 800 ms countdown and a cancellable Worker, with manual
+apply also available. Matching checks its 250 ms budget between elements,
+and the Worker has a five-second watchdog including startup. Scripts,
+handlers, and resource URLs are ordinary strings throughout parsing and
+matching. Input and results stay in memory in the open tool.
+
+CSS Select and CSS What use the BSD-2-Clause license. The distribution
+includes original JavaScript dependency notices in
+`licenses/javascript-dependencies.md`.

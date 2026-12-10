@@ -39,6 +39,11 @@ self.onmessage = async (event: MessageEvent<InspectorWorkerRequest>) => {
         result = { kind: request.kind, data: previewJsonPatch(request.input.target, request.input.patch) };
         break;
       }
+      case "css-selector": {
+        const { inspectCssSelector } = await import("../lib/tools/css-selector");
+        result = { kind: request.kind, data: inspectCssSelector(request.input) };
+        break;
+      }
       case "hreflang": {
         const { inspectHreflangPair } = await import("../lib/tools/hreflang");
         result = { kind: request.kind, data: inspectHreflangPair(request.input) };

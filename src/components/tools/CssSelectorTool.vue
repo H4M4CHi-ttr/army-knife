@@ -7,19 +7,22 @@ import OutputActions from "@/components/OutputActions.vue";
 import { Button } from "@/components/ui/button";
 import { useToolExecution } from "@/composables/useToolExecution";
 import { useAppI18n } from "@/i18n/useAppI18n";
-import { CSS_SELECTOR_LIMITS, CSS_SELECTOR_SAMPLE, inspectCssSelector, type CssSelectorInput } from "@/lib/tools/css-selector";
+import { inspectCssSelector } from "@/lib/tools/css-selector";
+import { CSS_SELECTOR_LIMITS, CSS_SELECTOR_SAMPLE, type CssSelectorInput } from "@/lib/tools/css-selector-input";
+import { runInspectorWorker } from "@/lib/tools/inspector-worker";
 
 const { t, locale } = useAppI18n();
 const limits = CSS_SELECTOR_LIMITS;
 const blank = { html: "", selector: "" };
 const source = shallowRef({ input: blank, rejected: new Set<keyof CssSelectorInput>(), revision: 0 });
+const instant = computed(() => source.value.input.html.length + source.value.input.selector.length <= limits.instantCharacters);
 const { result, error, control, apply, cancel, setAuto } = useToolExecution({
   source,
   canRun: () => /[^\t\n\f\r ]/.test(source.value.input.selector) && !source.value.rejected.size,
-  mode: () => source.value.input.html.length + source.value.input.selector.length <= limits.instantCharacters
-    ? "instant"
-    : "deferred",
-  execute: () => inspectCssSelector(source.value.input),
+  mode: () => instant.value ? "instant" : "deferred",
+  execute: signal => instant.value
+    ? inspectCssSelector(source.value.input)
+    : runInspectorWorker({ kind: "css-selector", input: source.value.input }, signal).then(reply => reply.data),
 });
 
 const number = computed(() => new Intl.NumberFormat(locale.value));
@@ -56,6 +59,7 @@ function ignoreFileDrop(event: DragEvent) {
 function errorText(code: string) {
   switch (code) {
     case "syntax":
+    case "unsupported":
     case "complexity":
     case "structure":
     case "time":

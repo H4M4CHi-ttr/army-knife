@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import { parsePublicAssets } from "../../scripts/public-assets";
 import { cssSelectorMessages } from "../../src/i18n/css-selector";
-import { CSS_SELECTOR_LIMITS as limits, CSS_SELECTOR_SAMPLE, CSS_SELECTOR_TARGET_CARD } from "../../src/lib/tools/css-selector";
+import { CSS_SELECTOR_LIMITS as limits, CSS_SELECTOR_SAMPLE, CSS_SELECTOR_TARGET_CARD } from "../../src/lib/tools/css-selector-input";
 
 const fragment = "#css-selector-html";
 const selector = "#css-selector-expression";
@@ -112,7 +112,7 @@ test("clears stale output on rejected inputs, marks previews, and cancels deferr
   await html.fill("<b>Tea</b>".repeat(limits.rows + 1));
   await expect(count).toHaveText(`Multiple matches (${limits.rows + 1})`);
   await expect(page.getByTestId("css-selector-match")).toHaveCount(limits.rows);
-  await expect(page.getByTestId("css-selector-omitted")).toContainText("1 additional match");
+  await expect(page.getByTestId("css-selector-omitted")).toContainText("omitting 1");
   await html.fill("<b>" + "x".repeat(limits.textCharacters + 1) + "</b>");
   await expect(page.getByTestId("css-selector-shortened")).toHaveText(m["cssSelector.shortened"]);
 
@@ -182,6 +182,9 @@ test("keeps resource references inactive and input out of storage and requests",
   await html.fill(inert);
   const rows = page.getByTestId("css-selector-match");
   await expect(rows.locator("td")).toHaveText(`<img src="${prefix}.png">`);
+  await page.locator(selector).fill(`#${marker} img[onerror]`);
+  await expect(rows.locator("th")).toHaveText("div[1] › img[5]");
+  await page.locator(selector).fill(`#${marker} p`);
   await html.fill("<!--" + " ".repeat(limits.instantCharacters + 1) + "-->" + inert);
   await page.getByTestId("apply-now").click();
   await expect(rows.locator("td")).toHaveText(`<img src="${prefix}.png">`);

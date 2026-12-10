@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { parsePublicAssets } from "../../scripts/public-assets";
 import { cssSelectorMessages } from "../../src/i18n/css-selector";
-import { CSS_SELECTOR_SAMPLE, CSS_SELECTOR_TARGET_CARD } from "../../src/lib/tools/css-selector";
+import { CSS_SELECTOR_SAMPLE, CSS_SELECTOR_TARGET_CARD } from "../../src/lib/tools/css-selector-input";
 
 test("the published selector tester preserves a zero-match result on the verified Pages revision", async ({ page, request, baseURL }) => {
   const origin = new URL(baseURL!).origin;

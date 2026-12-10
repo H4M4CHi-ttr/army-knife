@@ -1,7 +1,7 @@
 import { cssSelectorMessages } from "../i18n/css-selector.ts";
 import type { Locale } from "./preferences";
 import type { ToolGuide } from "./tool-guides";
-import { CSS_SELECTOR_SAMPLE } from "./tools/css-selector.ts";
+import { CSS_SELECTOR_SAMPLE } from "./tools/css-selector-input.ts";
 
 function guide(locale: Locale): ToolGuide {
   const m = cssSelectorMessages[locale];
