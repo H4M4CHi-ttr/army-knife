@@ -147,6 +147,43 @@ test("clears stale output on rejected inputs, marks previews, and cancels deferr
   await expect(count).toHaveText(m["cssSelector.one"]);
 });
 
+test("terminates a running worker and applies the next fragment", async ({ page }) => {
+  await page.addInitScript(() => {
+    const post = Worker.prototype.postMessage;
+    const terminate = Worker.prototype.terminate;
+    let held: Worker | undefined;
+    Worker.prototype.postMessage = function (...args: unknown[]) {
+      if ((args[0] as { kind?: string } | undefined)?.kind === "css-selector" && !held) {
+        held = this;
+        document.documentElement.dataset.selectorWorker = "running";
+        return;
+      }
+      Reflect.apply(post, this, args);
+    };
+    Worker.prototype.terminate = function () {
+      terminate.call(this);
+      if (this === held) document.documentElement.dataset.selectorWorker = "terminated";
+    };
+  });
+  await page.goto("./en/tools/css-selector/");
+  const padded = "<!--" + " ".repeat(limits.instantCharacters + 1) + "-->" + CSS_SELECTOR_SAMPLE.html;
+  const status = page.getByTestId("apply-control");
+  const apply = page.getByTestId("apply-now");
+  const count = page.getByTestId("css-selector-count");
+  await page.locator(selector).fill(CSS_SELECTOR_SAMPLE.selector);
+  await page.locator(fragment).fill(padded);
+  await apply.click();
+  await expect(page.locator("html")).toHaveAttribute("data-selector-worker", "running");
+  await expect(status).toHaveAttribute("data-status", "running");
+  await status.getByRole("button", { name: "Cancel" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-selector-worker", "terminated");
+  await expect(status).toHaveAttribute("data-status", "cancelled");
+  await expect(count).toHaveCount(0);
+  await page.locator(fragment).fill(padded.replace(CSS_SELECTOR_TARGET_CARD, ""));
+  await apply.click();
+  await expect(count).toHaveText(m["cssSelector.zero"]);
+});
+
 test("keeps resource references inactive and input out of storage and requests", async ({ page, context, baseURL }) => {
   const marker = "SYNTH_CSS_SELECTOR_7391";
   const allowed = parsePublicAssets(await readFile("dist/public-assets.json", "utf8"));

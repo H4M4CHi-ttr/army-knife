@@ -19,11 +19,12 @@ Select matches tag, ID, class, attribute, combinator, and structural
 selectors, including `:has()`, `:is()`, `:not()`, `:where()`,
 `:empty`, and the first, last, and only child/of-type pseudo-classes.
 Each branch inside `:has()` accepts a compound selector with an optional
-leading `>`, `+`, or `~`. The scope is static matching on the parsed
-tree. Pseudo-elements,
-namespaces, `:scope`, `:nth-*`, interactive states, and nested template
-contents are outside the supported subset.
-Text previews collapse whitespace and can contain text from hidden elements.
+leading `>`, `+`, or `~`. Pseudo-elements, namespaces, `:scope`, `:nth-*`,
+interactive states, and nested template contents are outside the
+supported subset. CSS Select and CSS What may differ from browser
+matching and syntax acceptance, for example for classes containing
+non-ASCII whitespace and unescaped IDs starting with a digit. Text
+previews collapse whitespace and can contain text from hidden elements.
 
 The tool accepts up to 16 KiB of UTF-8 HTML, 512 UTF-8 bytes for the
 selector, 250 elements, 12 levels of HTML nesting, 32 selector

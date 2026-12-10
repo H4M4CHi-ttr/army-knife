@@ -6,7 +6,8 @@ Unit tests cover tree order, exact counts, text shortening, byte and
 structure boundaries, selector complexity and the display budget. The
 Vapor route checks input changes and empty fragments. Production Chromium
 and Firefox exercise the product-card sample, unsupported and invalid selectors,
-deferred cancellation, five languages, both themes, keyboard operation,
+cancellation during the countdown and Worker execution, five languages,
+both themes, keyboard operation,
 390 px layouts and request auditing with inert markup. The Pages smoke
 test checks both the deployed revision and the no-fallback sample.
 [Sample and limits](css-selector.md).
