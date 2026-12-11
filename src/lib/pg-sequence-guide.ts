@@ -6,8 +6,8 @@ import { PG_SEQUENCE_SAMPLE } from "./tools/pg-sequence.ts";
 function guide(locale: Locale): ToolGuide {
   const m = pgSequenceMessages[locale];
   return {
-    introduction: m["pgSequence.order"],
-    steps: [m["pgSequence.guidePaste"]],
+    introduction: m["pgSequence.guideIntro"],
+    steps: [m["pgSequence.guidePaste"], m["pgSequence.order"]],
     exampleInput: PG_SEQUENCE_SAMPLE,
     exampleResult: m["pgSequence.example"],
     limitations: [m["tool.pg-sequence.hint"], m["pgSequence.privacy"], m["pgSequence.limits"]],
