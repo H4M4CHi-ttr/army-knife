@@ -10,7 +10,8 @@ test("the published sequence headroom tool recomputes an edited snapshot", async
   page.on("request", request => requests.push(new URL(request.url())));
   const messages = pgSequenceMessages.ja;
   expect((await page.goto("./ja/"))?.status()).toBe(200);
-  await page.getByRole("link", { name: messages["tool.pg-sequence.name"] }).click();
+  await page.getByTestId("tool-card-pg-sequence").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(messages["tool.pg-sequence.name"]);
   await expect(page).toHaveURL(/\/ja\/tools\/pg-sequence\/$/);
   await page.getByTestId("pg-sequence-sample").focus();
   await page.keyboard.press("Enter");

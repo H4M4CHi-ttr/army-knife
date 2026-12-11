@@ -45,7 +45,7 @@ test("opens from the home, validates edits and imports locally, and keeps the sn
 
   const messages = pgSequenceMessages.en;
   await page.goto("./en/");
-  await page.getByRole("link", { name: messages["tool.pg-sequence.name"] }).click();
+  await page.getByTestId("tool-card-pg-sequence").click();
   await expect(page).toHaveURL(/\/en\/tools\/pg-sequence\/$/);
   const input = page.getByRole("textbox", { name: messages["pgSequence.input"] });
   const report = page.getByTestId("pg-sequence-report");
