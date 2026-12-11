@@ -57,6 +57,8 @@ JavaScript のバージョンと依存グラフは [package.json](package.json) 
 | [Class Variance Authority](https://github.com/joe-bell/cva)      | 0.7.1              | Apache-2.0                                        |
 | [clsx](https://github.com/lukeed/clsx)                           | 2.1.1              | MIT                                               |
 | [tailwind-merge](https://github.com/dcastil/tailwind-merge)      | 3.7.0              | MIT                                               |
+| [CSS Select](https://github.com/fb55/css-select)                | 7.0.0              | BSD-2-Clause                                      |
+| [CSS What](https://github.com/fb55/css-what)                    | 8.1.0              | BSD-2-Clause                                      |
 | [parse5](https://github.com/inikulin/parse5)                     | 8.1.1              | MIT                                               |
 | [entities](https://github.com/fb55/entities)                     | 9.0.0（間接依存）   | BSD-2-Clause                                      |
 | [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss)      | 4.3.3              | MIT                                               |

@@ -22,6 +22,8 @@
     "@vueuse/core": "15.0.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
+    "css-select": "7.0.0",
+    "css-what": "8.1.0",
     "parse5": "8.1.1",
     "reka-ui": "2.11.0",
     "tailwind-merge": "3.7.0",

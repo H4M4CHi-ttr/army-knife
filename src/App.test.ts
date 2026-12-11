@@ -297,6 +297,25 @@ describe("App integration with real local tools", () => {
     expect(wrapper.find(matrix).exists()).toBe(false);
   });
 
+  it("matches a pasted fragment and updates the count through the real Vapor route", async () => {
+    const wrapper = await mountPage(toolPath("en", "css-selector"));
+    await expectElement(wrapper, "#css-selector-input");
+    const html = wrapper.get<HTMLTextAreaElement>("#css-selector-input");
+    const selector = wrapper.get<HTMLTextAreaElement>("#css-selector-expression");
+    const count = '[data-testid="css-selector-count"]';
+    const rows = '[data-testid="css-selector-match"]';
+    await html.setValue('<div><span class="price">$12</span><span class="price">$24</span></div>');
+    await selector.setValue(".price");
+    expect(wrapper.get(count).text()).toBe("Multiple matches (2)");
+    expect(wrapper.findAll(rows).map(row => row.get("td").text())).toEqual(["$12", "$24"]);
+    await html.setValue("");
+    expect(wrapper.get(count).text()).toBe("No matches (0)");
+    expect(wrapper.findAll(rows)).toHaveLength(0);
+    await wrapper.get('[data-testid="css-selector-clear"]').trigger("click");
+    expect(wrapper.find(count).exists()).toBe(false);
+    expect(wrapper.get<HTMLTextAreaElement>("#css-selector-expression").element.value).toBe("");
+  });
+
   it("updates SVG command endpoints and removes stale results through the real Vapor route", async () => {
     const wrapper = await mountPage(toolPath("en", "svg-path"));
     await expectElement(wrapper, "#svg-path-input");

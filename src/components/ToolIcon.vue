@@ -48,6 +48,7 @@ const icons = {
   "http-vary": GitCompareArrows,
   "css-grid-placement": TableProperties,
   "svg-viewbox": Ruler,
+  "css-selector": ScanText,
   "svg-path": Paintbrush,
   "css-font-weight": CaseSensitive,
   "dns-txt": Network,

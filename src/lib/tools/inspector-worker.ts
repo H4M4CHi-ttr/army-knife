@@ -1,3 +1,5 @@
+import type { CssSelectorInput } from "./css-selector-input";
+import type { CssSelectorReport } from "./css-selector";
 import type { CsvDiffInput, CsvDiffReport } from "./csv-key-diff";
 import type { BinarySearchReport, BinarySource } from "./binary-hex";
 import type { GitignoreInput, GitignoreReport } from "./gitignore";
@@ -14,6 +16,7 @@ export type InspectorWorkerRequest =
   | { kind: "string-literals"; input: string; format: LiteralFormat; direction: LiteralDirection }
   | { kind: "git-conflicts"; input: string }
   | { kind: "icalendar"; input: string }
+  | { kind: "css-selector"; input: CssSelectorInput }
   | { kind: "hreflang"; input: HreflangPairInput }
   | { kind: "csv-key-diff"; input: CsvDiffInput }
   | { kind: "gitignore"; input: GitignoreInput }
@@ -23,6 +26,7 @@ export type InspectorWorkerResult =
   | { kind: "text-stats"; data: TextAnalysis }
   | { kind: "string-literals"; data: string }
   | { kind: "icalendar"; data: ICalendarReport }
+  | { kind: "css-selector"; data: CssSelectorReport }
   | { kind: "hreflang"; data: HreflangPairReport }
   | { kind: "csv-key-diff"; data: CsvDiffReport }
   | { kind: "gitignore"; data: GitignoreReport }
