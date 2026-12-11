@@ -1,5 +1,12 @@
 # DevToys overlap policy
 
+## PostgreSQL sequence headroom (2026-12-12 JST)
+
+This tool defaults **on**. The [official DevToys collection](https://github.com/DevToys-app/DevToys)
+has no bundled workflow for inspecting exported PostgreSQL sequence state.
+It computes exact remaining allocations and stop or wrap behavior from a CSV
+snapshot in the browser. [Snapshot semantics and limits](pg-sequence.md).
+
 ## CSS selector tester (2026-12-11 JST)
 
 This tool defaults **on**. The [bundled DevToys catalog](https://devtoys.app/)

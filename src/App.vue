@@ -65,6 +65,7 @@ const CssFontWeightTool = defineAsyncComponent(() => import("@/components/tools/
 const PgIdentifierTool = defineAsyncComponent(() => import("@/components/tools/PgIdentifierTool.vue"));
 const McpToolsListTool = defineAsyncComponent(() => import("@/components/tools/McpToolsListTool.vue"));
 const PgBindTool = defineAsyncComponent(() => import("@/components/tools/PgBindTool.vue"));
+const PgSequenceTool = defineAsyncComponent(() => import("@/components/tools/PgSequenceTool.vue"));
 const PgLsnTool = defineAsyncComponent(() => import("@/components/tools/PgLsnTool.vue"));
 const ForwardedTool = defineAsyncComponent(() => import("@/components/tools/ForwardedTool.vue"));
 const IdnTool = defineAsyncComponent(() => import("@/components/tools/IdnTool.vue"));
@@ -916,6 +917,7 @@ onBeforeUnmount(() => {
             <PgIdentifierTool v-else-if="selectedTool.id === 'pg-identifier'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <McpToolsListTool v-else-if="selectedTool.id === 'mcp-tools-list'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <PgBindTool v-else-if="selectedTool.id === 'pg-bind'" :key="`${selectedTool.id}:${preferences.locale}`" />
+            <PgSequenceTool v-else-if="selectedTool.id === 'pg-sequence'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <PgLsnTool v-else-if="selectedTool.id === 'pg-lsn'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <ForwardedTool v-else-if="selectedTool.id === 'forwarded'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <HstsTool v-else-if="selectedTool.id === 'hsts'" :key="`${selectedTool.id}:${preferences.locale}`" />

@@ -423,6 +423,21 @@ describe("App integration with real local tools", () => {
     expect(wrapper.get('[data-testid="pg-bind-row"]').text()).toContain("Missing");
   });
 
+  it("recomputes sequence headroom through the Vapor route and discards invalid snapshots", async () => {
+    const wrapper = await mountPage(toolPath("en", "pg-sequence"));
+    await expectElement(wrapper, "#pg-sequence-input");
+    await wrapper.get('[data-testid="pg-sequence-sample"]').trigger("click");
+    const editor = wrapper.get<HTMLTextAreaElement>("#pg-sequence-input");
+    const remaining = '[data-testid="pg-sequence-remaining"]';
+    expect(wrapper.findAll(remaining).map(row => row.text())).toEqual(["0", "2"]);
+    const sample = editor.element.value;
+    await editor.setValue(sample.replace("9223372036854775802", "9223372036854775804"));
+    expect(wrapper.findAll(remaining).map(row => row.text())).toEqual(["0", "1"]);
+    await editor.setValue("schemaname,wrong");
+    expect(wrapper.find('[data-testid="pg-sequence-report"]').exists()).toBe(false);
+    expect(wrapper.get('[role="alert"]').text()).toContain("CSV header");
+  });
+
   it("previews PostgreSQL identifier collisions through the Vapor route and invalidates rejected edits", async () => {
     const wrapper = await mountPage(toolPath("en", "pg-identifier"));
     await expectElement(wrapper, "#pg-identifier-input");
