@@ -55,6 +55,7 @@ const icons = {
   "pg-identifier": CaseSensitive,
   "mcp-tools-list": TableProperties,
   "pg-bind": CaseSensitive,
+  "pg-sequence": Ruler,
   "pg-lsn": GitCompareArrows,
   forwarded: Workflow,
   "http-accept": GitCompareArrows,

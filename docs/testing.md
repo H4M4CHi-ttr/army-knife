@@ -1,5 +1,15 @@
 # Testing and deployment
 
+## PostgreSQL sequence headroom coverage (2026-12-12 JST)
+
+Unit tests cover ascending and descending steps, no-cycle and cycling
+boundaries, unknown state, exact 64-bit inputs, CSV validation and input
+bounds. The Vapor route and the production browsers exercise edits,
+stale-result removal and recovery. Chromium and Firefox cover all five
+locales, both themes, keyboard activation, 390 px layouts and privacy.
+The public smoke test binds the static assets to the deployed revision and
+recomputes the sample after an edit. [Export and calculation details](pg-sequence.md).
+
 ## CSS selector tester coverage (2026-12-11 JST)
 
 Unit tests cover tree order, exact counts, text shortening, byte and

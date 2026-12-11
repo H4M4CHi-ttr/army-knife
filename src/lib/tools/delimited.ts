@@ -1,4 +1,4 @@
-import { ToolError } from "./errors";
+import { ToolError } from "./errors.ts";
 
 /** RFC 4180-style quoting, with an optional tab separator and LF or CR record breaks. */
 export function* scanDelimited(
