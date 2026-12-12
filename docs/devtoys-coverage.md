@@ -1,5 +1,12 @@
 # DevToys overlap policy
 
+## WebVTT subtitle timing checker (2026-12-13 JST)
+
+This tool defaults **on**. The [bundled DevToys catalog](https://devtoys.app/)
+does not list a WebVTT timing checker. Army Knife checks the timing order
+of subtitle cues and lists simultaneous intervals with source line numbers.
+[Timing rules and limits](webvtt.md).
+
 ## PostgreSQL sequence headroom (2026-12-12 JST)
 
 This tool defaults **on**. The [official DevToys collection](https://github.com/DevToys-app/DevToys)

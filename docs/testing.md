@@ -1,5 +1,16 @@
 # Testing and deployment
 
+## WebVTT subtitle timing coverage (2026-12-13 JST)
+
+Unit tests cover timing grammar, block markers, optional identifiers, line
+endings, exact milliseconds, order, simultaneous and touching cues, and
+input limits. The Vapor route tests invalidation and recovery. Production
+Chromium and Firefox cover home search, keyboard input, five locales, both
+themes, desktop and 390 px layouts, pagination, local file import, pending
+read replacement, rejected paste, inert markup and request auditing. The
+Pages smoke test checks the deployed revision and edits the sample to remove
+the overlap. [Timing rules and limits](webvtt.md).
+
 ## PostgreSQL sequence headroom coverage (2026-12-12 JST)
 
 Unit tests cover ascending and descending steps, no-cycle and cycling
