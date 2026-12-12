@@ -423,6 +423,23 @@ describe("App integration with real local tools", () => {
     expect(wrapper.get('[data-testid="pg-bind-row"]').text()).toContain("Missing");
   });
 
+  it("checks WebVTT timing through the Vapor route and clears invalidated ranges", async () => {
+    const wrapper = await mountPage(toolPath("en", "webvtt"));
+    await expectElement(wrapper, "#webvtt-input");
+    await wrapper.get('[data-testid="webvtt-sample"]').trigger("click");
+    const editor = wrapper.get<HTMLTextAreaElement>("#webvtt-input");
+    const sample = editor.element.value;
+    const report = '[data-testid="webvtt-report"]';
+    expect(wrapper.get(report).text()).toContain("Lines 3, 6 · 500 ms");
+    await editor.setValue(sample.replace("00:02.500", "00:00.500"));
+    expect(wrapper.find(report).exists()).toBe(false);
+    expect(wrapper.get('[role="alert"]').text()).toContain("Line 6 starts earlier");
+    await editor.setValue(sample.replace("00:02.500", "00:03.000"));
+    expect(wrapper.get(report).text()).toContain("No simultaneous cues");
+    await editor.setValue("");
+    expect(wrapper.find(report).exists()).toBe(false);
+  });
+
   it("recomputes sequence headroom through the Vapor route and discards invalid snapshots", async () => {
     const wrapper = await mountPage(toolPath("en", "pg-sequence"));
     await expectElement(wrapper, "#pg-sequence-input");
