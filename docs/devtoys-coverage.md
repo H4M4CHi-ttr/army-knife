@@ -1,5 +1,12 @@
 # DevToys overlap policy
 
+## LSP position converter (2026-12-14 JST)
+
+This tool defaults **on**. The [bundled DevToys catalog](https://devtoys.app/)
+lists text analysis and comparison. Army Knife's Unicode inspector locates
+unusual characters. This converter maps a diagnostic's line and character
+between the three LSP position encodings. [Examples and limits](lsp-position.md).
+
 ## WebVTT subtitle timing checker (2026-12-13 JST)
 
 This tool defaults **on**. The [bundled DevToys catalog](https://devtoys.app/)

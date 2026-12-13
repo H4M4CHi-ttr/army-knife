@@ -65,6 +65,7 @@ const CssFontWeightTool = defineAsyncComponent(() => import("@/components/tools/
 const PgIdentifierTool = defineAsyncComponent(() => import("@/components/tools/PgIdentifierTool.vue"));
 const McpToolsListTool = defineAsyncComponent(() => import("@/components/tools/McpToolsListTool.vue"));
 const PgBindTool = defineAsyncComponent(() => import("@/components/tools/PgBindTool.vue"));
+const LspPositionTool = defineAsyncComponent(() => import("@/components/tools/LspPositionTool.vue"));
 const WebVttTool = defineAsyncComponent(() => import("@/components/tools/WebVttTool.vue"));
 const PgSequenceTool = defineAsyncComponent(() => import("@/components/tools/PgSequenceTool.vue"));
 const PgLsnTool = defineAsyncComponent(() => import("@/components/tools/PgLsnTool.vue"));
@@ -918,6 +919,7 @@ onBeforeUnmount(() => {
             <PgIdentifierTool v-else-if="selectedTool.id === 'pg-identifier'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <McpToolsListTool v-else-if="selectedTool.id === 'mcp-tools-list'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <PgBindTool v-else-if="selectedTool.id === 'pg-bind'" :key="`${selectedTool.id}:${preferences.locale}`" />
+            <LspPositionTool v-else-if="selectedTool.id === 'lsp-position'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <WebVttTool v-else-if="selectedTool.id === 'webvtt'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <PgSequenceTool v-else-if="selectedTool.id === 'pg-sequence'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <PgLsnTool v-else-if="selectedTool.id === 'pg-lsn'" :key="`${selectedTool.id}:${preferences.locale}`" />

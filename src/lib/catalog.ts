@@ -3,6 +3,7 @@ export type ToolId =
   | "gitignore"
   | "csv-key-diff"
   | "hreflang"
+  | "lsp-position"
   | "webvtt"
   | "icalendar"
   | "cidr-aggregate"
@@ -123,6 +124,8 @@ export const tools: readonly ToolDefinition[] = [
     keywords: "csv tsv diff compare table database primary composite key export 主キー 複合キー 行差分 主键 主鍵 기본 키", color: "orange" },
   { id: "hreflang", category: "network", wasm: false, devtoys: false,
     keywords: "hreflang html head alternate seo localized pair reciprocal language 多言語 言語 相互 语言 語言 언어 상호", color: "blue" },
+  { id: "lsp-position", category: "text", wasm: false, devtoys: false,
+    keywords: "lsp language server protocol position character line utf8 utf16 utf32 byte offset column editor diagnostic 言語サーバー 行 列 文字位置 字节 偏移 位移 行號 언어 서버 위치", color: "blue" },
   { id: "webvtt", category: "text", wasm: false, devtoys: false,
     keywords: "webvtt vtt subtitles captions cue timing overlap timestamps 字幕 時刻 キュー 同時表示 重叠 重疊 时间 時間 자막 시간 겹침", color: "purple" },
   { id: "icalendar", category: "data", wasm: false, devtoys: false,

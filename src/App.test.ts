@@ -423,6 +423,21 @@ describe("App integration with real local tools", () => {
     expect(wrapper.get('[data-testid="pg-bind-row"]').text()).toContain("Missing");
   });
 
+  it("converts LSP positions on the Vapor route and removes stale results", async () => {
+    const wrapper = await mountPage(toolPath("en", "lsp-position"));
+    await expectElement(wrapper, "#lsp-source");
+    await wrapper.get('[data-testid="lsp-sample"]').trigger("click");
+    const columns = () => wrapper.findAll('[data-testid="lsp-column"]').map(cell => cell.text());
+    expect(columns()).toEqual(["5", "3", "2"]);
+    await wrapper.get("#lsp-character").setValue("2");
+    expect(columns()).toEqual([]);
+    expect(wrapper.get('[role="alert"]').text()).toContain("inside a code point");
+    await wrapper.get("#lsp-encoding").setValue("UTF-32");
+    expect(columns()).toEqual(["5", "3", "2"]);
+    await wrapper.get('[data-testid="lsp-clear"]').trigger("click");
+    expect(columns()).toEqual([]);
+  });
+
   it("checks WebVTT timing through the Vapor route and clears invalidated ranges", async () => {
     const wrapper = await mountPage(toolPath("en", "webvtt"));
     await expectElement(wrapper, "#webvtt-input");
