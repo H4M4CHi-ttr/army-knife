@@ -425,7 +425,7 @@ describe("App integration with real local tools", () => {
 
   it("converts LSP positions on the Vapor route and removes stale results", async () => {
     const wrapper = await mountPage(toolPath("en", "lsp-position"));
-    await expectElement(wrapper, "#lsp-source");
+    await expectElement(wrapper, "#lsp-position-input");
     await wrapper.get('[data-testid="lsp-sample"]').trigger("click");
     const columns = () => wrapper.findAll('[data-testid="lsp-column"]').map(cell => cell.text());
     expect(columns()).toEqual(["5", "3", "2"]);

@@ -62,7 +62,7 @@ function replace(sample: boolean) {
       :model-value="source ?? ''"
       :label="t('lsp.source')"
       :input-hint="t('lsp.limit')"
-      input-id="lsp-source"
+      input-id="lsp-position-input"
       :rows="4"
       accept="text/*,.js,.ts,.py,.json,.rs,.go,.java"
       preserve-bom

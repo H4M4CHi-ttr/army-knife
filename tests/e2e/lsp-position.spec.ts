@@ -45,7 +45,7 @@ test("searches from home, keeps LSP source private and preserves file offsets", 
   await page.locator(".global-search").fill("LSP");
   await page.getByTestId("tool-card-lsp-position").click();
   await expect(page).toHaveURL(/\/en\/tools\/lsp-position\/$/);
-  const source = page.locator("#lsp-source");
+  const source = page.locator("#lsp-position-input");
   const bytes = page.getByTestId("lsp-bytes");
   const report = page.getByTestId("lsp-result");
   await page.getByTestId("lsp-sample").click();
@@ -62,7 +62,7 @@ test("searches from home, keeps LSP source private and preserves file offsets", 
   await expect(page.getByRole("alert")).toHaveText(lspPositionMessages.en["lsp.range"]);
   await page.locator("#lsp-line").fill("1");
   await expect(bytes).toHaveText("11");
-  const file = page.locator("#lsp-source-file");
+  const file = page.locator("#lsp-position-input-file");
   await page.getByTestId("lsp-clear").click();
   await file.setInputFiles({ name: "empty.txt", mimeType: "text/plain", buffer: Buffer.alloc(0) });
   await expect(page.getByTestId("lsp-column")).toHaveText(["0", "0", "0"]);
