@@ -6,7 +6,7 @@ import type { GitignoreInput, GitignoreReport } from "./gitignore";
 import type { HreflangPairInput, HreflangPairReport } from "./hreflang";
 import type { ICalendarReport } from "./icalendar";
 import type { JsonPatchInput, JsonPatchPreview } from "./json-patch";
-import { ToolError } from "./errors";
+import { runToolWorker } from "../worker-task";
 import type { CaseStyle, LiteralFormat, LiteralDirection, TextAnalysis } from "./text-advanced";
 import type { ConflictEntry, ConflictDiagnostic } from "./inspectors";
 
@@ -42,47 +42,19 @@ export function runInspectorWorker<K extends InspectorWorkerRequest["kind"]>(
 export function runInspectorWorker(
   request: InspectorWorkerRequest, signal: AbortSignal,
 ): Promise<InspectorWorkerResult> {
-  return new Promise((resolve, reject) => {
-    if (signal.aborted) { reject(new ToolError("CANCELLED")); return; }
-    let settled = false;
-    let worker: Worker | undefined;
-    let timeout: ReturnType<typeof setTimeout> | undefined;
-    const cleanup = () => {
-      if (timeout !== undefined) clearTimeout(timeout);
-      signal.removeEventListener("abort", onAbort);
-      if (worker) {
-        worker.onmessage = null;
-        worker.onerror = null;
-        worker.onmessageerror = null;
-        worker.terminate();
-      }
-    };
-    const fail = (code: string) => {
-      if (settled) return;
-      settled = true;
-      cleanup();
-      reject(new ToolError(code));
-    };
-    const onAbort = () => fail("CANCELLED");
-    signal.addEventListener("abort", onAbort, { once: true });
-    if (signal.aborted) { onAbort(); return; }
-    timeout = setTimeout(() => fail("TIMEOUT"), 5000);
-    try {
-      worker = new Worker(new URL("../../workers/inspectors.worker.ts", import.meta.url), {
+  return runToolWorker<InspectorWorkerRequest, WorkerReply, InspectorWorkerResult>({
+    createWorker: () =>
+      new Worker(new URL("../../workers/inspectors.worker.ts", import.meta.url), {
         type: "module", name: "army-knife-inspectors",
-      });
-      worker.onmessage = (event: MessageEvent<WorkerReply>) => {
-        const reply = event.data;
-        if (!reply?.ok || !reply.result) { fail(reply?.code ?? "INTERNAL_ERROR"); return; }
-        if (reply.result.kind !== request.kind) { fail("INTERNAL_ERROR"); return; }
-        if (settled) return;
-        settled = true;
-        cleanup();
-        resolve(reply.result);
-      };
-      worker.onerror = (event) => { event.preventDefault(); fail("INTERNAL_ERROR"); };
-      worker.onmessageerror = () => fail("INTERNAL_ERROR");
-      worker.postMessage(request);
-    } catch { fail("INTERNAL_ERROR"); }
+      }),
+    request,
+    signal,
+    timeoutMs: 5_000,
+    parseReply(reply) {
+      if (!reply?.ok || !reply.result || reply.result.kind !== request.kind) {
+        return { ok: false, code: !reply?.ok ? (reply?.code ?? "INTERNAL_ERROR") : "INTERNAL_ERROR" };
+      }
+      return { ok: true, value: reply.result };
+    },
   });
 }

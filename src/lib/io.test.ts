@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { prepareLargeText, readTextFile, LARGE_TEXT_PREVIEW, LARGE_TEXT_THRESHOLD } from "./io";
+import { downloadBlob, prepareLargeText, readTextFile, LARGE_TEXT_PREVIEW, LARGE_TEXT_THRESHOLD } from "./io";
 
 class FakeWorker {
   static instances: FakeWorker[] = [];
@@ -86,5 +86,24 @@ describe("large text input transport", () => {
     oldHandler({ data: { id: 1, ok: true, text: "private" } } as MessageEvent<any>);
     await expect(job).rejects.toThrow("CANCELLED");
     expect(worker.terminate).toHaveBeenCalledOnce();
+  });
+
+  it("downloads a Blob via a temporary object URL and revokes it after the delay", () => {
+    vi.useFakeTimers();
+    try {
+      const createUrl = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:test-download");
+      const revokeUrl = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+      const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+
+      downloadBlob(new Blob(["abc"], { type: "text/plain" }), "report.txt");
+
+      expect(createUrl).toHaveBeenCalledOnce();
+      expect(click).toHaveBeenCalledOnce();
+      expect(revokeUrl).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(1000);
+      expect(revokeUrl).toHaveBeenCalledWith("blob:test-download");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

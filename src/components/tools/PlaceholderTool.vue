@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import ApplyControl from "@/components/ApplyControl.vue";
 import OutputActions from "@/components/OutputActions.vue";
 import { useToolExecution } from "@/composables/useToolExecution";
+import { downloadBlob } from "@/lib/io";
 import { createPlaceholder } from "@/lib/tools/placeholder";
 const {t}=useAppI18n();
 const width=ref(640),height=ref(360),background=ref("#2D5B8A"),
@@ -28,9 +29,7 @@ async function savePng(){
     const ctx=canvas.getContext("2d");if(!ctx)throw new Error("Canvas unavailable");
     ctx.drawImage(bitmap,0,0);bitmap.close();
     const png=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error("PNG unavailable")),"image/png"));
-    const url=URL.createObjectURL(png),link=document.createElement("a");
-    link.href=url;link.download="army-knife-placeholder.png";link.click();
-    requestAnimationFrame(()=>URL.revokeObjectURL(url));
+    downloadBlob(png,"army-knife-placeholder.png");
   }catch{pngError.value=true;}
 }
 </script>
