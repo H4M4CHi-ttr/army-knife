@@ -18,6 +18,9 @@ jobs:
     name: Build, verify, and test app & WASM
     runs-on: ubuntu-24.04
     timeout-minutes: 180
+    outputs:
+      dist_artifact: ${{ steps.dist-meta.outputs.artifact_name }}
+      build_attempt: ${{ steps.dist-meta.outputs.build_attempt }}
     env:
       CI: "true"
       RUSTUP_TOOLCHAIN: "1.99.0"
@@ -110,8 +113,8 @@ jobs:
       - name: Verify production Vapor compilation and VDOM interoperability
         run: pnpm verify:vapor
 
-      - name: Test production verification and license collection failure cases
-        run: node --test scripts/verify-dist.test.mjs scripts/build-rust-notices.test.mjs scripts/verify-static-pages.test.mjs
+      - name: Test production verification, shard selection, and license collection failure cases
+        run: node --test scripts/verify-dist.test.mjs scripts/build-rust-notices.test.mjs scripts/verify-static-pages.test.mjs scripts/select-shard-reports.test.mjs
 
       - name: Lint the application and static page generator
         run: pnpm exec vp lint
@@ -131,13 +134,19 @@ jobs:
       - name: Archive the verified production build for browser shards
         run: tar -cf dist.tar dist
 
+      - name: Record verified build metadata
+        id: dist-meta
+        run: |
+          echo "artifact_name=tested-dist-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+          echo "build_attempt=${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+
       - name: Share the verified production build across browser shards
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: tested-dist-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ steps.dist-meta.outputs.artifact_name }}
           path: dist.tar
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 3
 
   e2e:
     name: Browser E2E (${{ matrix.browser }} ${{ matrix.shard }}/${{ matrix.shards }})
@@ -173,7 +182,7 @@ jobs:
       - name: Download the verified production build
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: tested-dist-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ needs.build.outputs.dist_artifact }}
 
       - name: Extract the verified production build
         run: tar -xf dist.tar && rm -f dist.tar
@@ -207,24 +216,24 @@ jobs:
         if: ${{ !cancelled() && (steps.browser-tests.outcome == 'success' || steps.browser-tests.outcome == 'failure') }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: blob-report-${{ matrix.browser }}-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: blob-report-${{ github.run_id }}-b${{ needs.build.outputs.build_attempt }}-${{ matrix.browser }}-${{ matrix.shard }}-of-${{ matrix.shards }}-a${{ github.run_attempt }}
           path: blob-report
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 3
 
       - name: Upload shard failure traces and screenshots
         if: ${{ !cancelled() && (steps.browser-tests.outcome == 'success' || steps.browser-tests.outcome == 'failure') }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: test-results-${{ matrix.browser }}-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: test-results-${{ github.run_id }}-b${{ needs.build.outputs.build_attempt }}-${{ matrix.browser }}-${{ matrix.shard }}-of-${{ matrix.shards }}-a${{ github.run_attempt }}
           path: test-results
           if-no-files-found: ignore
-          retention-days: 1
+          retention-days: 3
 
-  quality:
-    name: Test, build, and inspect the static app
+  browser-report:
+    name: Merge browser E2E report
     needs: [build, e2e]
-    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    if: ${{ always() && !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
@@ -247,35 +256,47 @@ jobs:
       - name: Install the exact JavaScript dependency graph
         run: vp install --frozen-lockfile
 
-      - name: Download all shard blob reports
+      - name: Download shard blob reports for this build
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          pattern: blob-report-*-${{ github.run_id }}-${{ github.run_attempt }}
-          path: all-blob-reports
-          merge-multiple: true
+          pattern: blob-report-${{ github.run_id }}-b${{ needs.build.outputs.build_attempt }}-*
+          path: downloaded-blobs
+          merge-multiple: false
 
-      - name: Download any shard failure traces and screenshots
+      - name: Download shard failure traces and screenshots for this build
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          pattern: test-results-*-${{ github.run_id }}-${{ github.run_attempt }}
-          path: test-results
-          merge-multiple: true
+          pattern: test-results-${{ github.run_id }}-b${{ needs.build.outputs.build_attempt }}-*
+          path: downloaded-test-results
+          merge-multiple: false
+
+      - name: Select the latest report for each E2E shard and verify completeness
+        id: select-reports
+        run: |
+          node scripts/select-shard-reports.mjs \
+            --blob-source downloaded-blobs \
+            --results-source downloaded-test-results \
+            --blob-dest selected-blobs \
+            --results-dest test-results \
+            --blob-prefix "blob-report-${{ github.run_id }}-b${{ needs.build.outputs.build_attempt }}-" \
+            --results-prefix "test-results-${{ github.run_id }}-b${{ needs.build.outputs.build_attempt }}-" \
+            --expected "chromium-1-of-6,chromium-2-of-6,chromium-3-of-6,chromium-4-of-6,chromium-5-of-6,chromium-6-of-6,firefox-1-of-6,firefox-2-of-6,firefox-3-of-6,firefox-4-of-6,firefox-5-of-6,firefox-6-of-6" \
+            --max-attempt "${{ github.run_attempt }}" \
+            --require-complete "${{ needs.e2e.result == 'success' }}"
+          shopt -s nullglob
+          blobs=(selected-blobs/*.zip)
+          if (( ${#blobs[@]} > 0 )); then
+            echo "has_report=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_report=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Merge shard reports into a unified HTML report
-        id: merge-report
-        run: |
-          shopt -s nullglob
-          blobs=(all-blob-reports/*.zip)
-          if (( ${#blobs[@]} == 0 )); then
-            echo "No shard blob reports were uploaded." >&2
-            echo "has_report=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          pnpm exec playwright merge-reports --config=playwright.config.ts ./all-blob-reports
-          echo "has_report=true" >> "$GITHUB_OUTPUT"
+        if: steps.select-reports.outputs.has_report == 'true'
+        run: pnpm exec playwright merge-reports --config=playwright.config.ts ./selected-blobs
 
       - name: Preserve the browser report, screenshots, and failure traces
-        if: ${{ !cancelled() && steps.merge-report.outputs.has_report == 'true' }}
+        if: ${{ !cancelled() && steps.select-reports.outputs.has_report == 'true' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: browser-report-${{ github.run_id }}-${{ github.run_attempt }}
@@ -285,17 +306,28 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Require every browser shard to pass
-        if: ${{ needs.e2e.result != 'success' }}
+  quality:
+    name: Test, build, and inspect the static app
+    needs: [build, e2e, browser-report]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Require build, all E2E shards, and unified report to succeed
         run: |
-          echo "One or more browser E2E shards failed (result: ${{ needs.e2e.result }})." >&2
-          exit 1
+          echo "build=${{ needs.build.result }}"
+          echo "e2e=${{ needs.e2e.result }}"
+          echo "browser-report=${{ needs.browser-report.result }}"
+          if [[ "${{ needs.build.result }}" != "success" || "${{ needs.e2e.result }}" != "success" || "${{ needs.browser-report.result }}" != "success" ]]; then
+            echo "Quality gate failed." >&2
+            exit 1
+          fi
 
       - name: Download the verified production build for GitHub Pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: tested-dist-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ needs.build.outputs.dist_artifact }}
 
       - name: Extract the verified production build for GitHub Pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -313,6 +345,8 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      deploy_attempt: ${{ steps.deploy-meta.outputs.deploy_attempt }}
     permissions:
       contents: read
       pages: write
@@ -334,6 +368,10 @@ jobs:
         uses: actions/deploy-pages@v4.0.5
         with:
           timeout: "240000"
+
+      - name: Record deployment attempt metadata
+        id: deploy-meta
+        run: echo "deploy_attempt=${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
 
   verify-public:
     name: Verify published Pages (${{ matrix.browser }})
@@ -394,24 +432,24 @@ jobs:
         if: ${{ !cancelled() && (steps.public-tests.outcome == 'success' || steps.public-tests.outcome == 'failure') }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: public-blob-report-${{ matrix.browser }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: public-blob-report-${{ github.run_id }}-d${{ needs.deploy.outputs.deploy_attempt }}-${{ matrix.browser }}-a${{ github.run_attempt }}
           path: public-blob-report
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 3
 
       - name: Upload public shard failure traces and screenshots
         if: ${{ !cancelled() && (steps.public-tests.outcome == 'success' || steps.public-tests.outcome == 'failure') }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: public-test-results-${{ matrix.browser }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: public-test-results-${{ github.run_id }}-d${{ needs.deploy.outputs.deploy_attempt }}-${{ matrix.browser }}-a${{ github.run_attempt }}
           path: public-test-results
           if-no-files-found: ignore
-          retention-days: 1
+          retention-days: 3
 
   verify-public-report:
     name: Verify the published Forwarded tool
     needs: [deploy, verify-public]
-    if: ${{ !cancelled() && needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    if: ${{ always() && needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
@@ -434,35 +472,47 @@ jobs:
       - name: Install the exact JavaScript dependency graph
         run: vp install --frozen-lockfile
 
-      - name: Download public shard blob reports
+      - name: Download public shard blob reports for this deployment
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          pattern: public-blob-report-*-${{ github.run_id }}-${{ github.run_attempt }}
-          path: all-public-blob-reports
-          merge-multiple: true
+          pattern: public-blob-report-${{ github.run_id }}-d${{ needs.deploy.outputs.deploy_attempt }}-*
+          path: downloaded-public-blobs
+          merge-multiple: false
 
-      - name: Download any public shard failure traces and screenshots
+      - name: Download public shard failure traces and screenshots for this deployment
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          pattern: public-test-results-*-${{ github.run_id }}-${{ github.run_attempt }}
-          path: public-test-results
-          merge-multiple: true
+          pattern: public-test-results-${{ github.run_id }}-d${{ needs.deploy.outputs.deploy_attempt }}-*
+          path: downloaded-public-test-results
+          merge-multiple: false
+
+      - name: Select the latest report for each public browser suite and verify completeness
+        id: select-public-reports
+        run: |
+          node scripts/select-shard-reports.mjs \
+            --blob-source downloaded-public-blobs \
+            --results-source downloaded-public-test-results \
+            --blob-dest selected-public-blobs \
+            --results-dest public-test-results \
+            --blob-prefix "public-blob-report-${{ github.run_id }}-d${{ needs.deploy.outputs.deploy_attempt }}-" \
+            --results-prefix "public-test-results-${{ github.run_id }}-d${{ needs.deploy.outputs.deploy_attempt }}-" \
+            --expected "chromium,firefox" \
+            --max-attempt "${{ github.run_attempt }}" \
+            --require-complete "${{ needs.verify-public.result == 'success' }}"
+          shopt -s nullglob
+          blobs=(selected-public-blobs/*.zip)
+          if (( ${#blobs[@]} > 0 )); then
+            echo "has_report=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_report=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Merge public reports into a unified HTML report
-        id: merge-public-report
-        run: |
-          shopt -s nullglob
-          blobs=(all-public-blob-reports/*.zip)
-          if (( ${#blobs[@]} == 0 )); then
-            echo "No public blob reports were uploaded." >&2
-            echo "has_report=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          pnpm exec playwright merge-reports --config=playwright.public.config.ts ./all-public-blob-reports
-          echo "has_report=true" >> "$GITHUB_OUTPUT"
+        if: steps.select-public-reports.outputs.has_report == 'true'
+        run: pnpm exec playwright merge-reports --config=playwright.public.config.ts ./selected-public-blobs
 
       - name: Preserve public operation screenshots and traces
-        if: ${{ !cancelled() && steps.merge-public-report.outputs.has_report == 'true' }}
+        if: ${{ !cancelled() && steps.select-public-reports.outputs.has_report == 'true' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: public-browser-report-${{ github.run_id }}-${{ github.run_attempt }}
