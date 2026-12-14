@@ -20,6 +20,7 @@ import { dnsTxtMessages } from "./dns-txt.ts";
 import { pgIdentifierMessages } from "./pg-identifier.ts";
 import { mcpToolsListMessages } from "./mcp-tools-list.ts";
 import { pgBindMessages } from "./pg-bind.ts";
+import { lspPositionMessages } from "./lsp-position.ts";
 import { webVttMessages } from "./webvtt.ts";
 import { pgSequenceMessages } from "./pg-sequence.ts";
 import { pgLsnMessages } from "./pg-lsn.ts";
@@ -97,6 +98,7 @@ export const messages = {
     ...pgIdentifierMessages.en,
     ...mcpToolsListMessages.en,
     ...pgBindMessages.en,
+    ...lspPositionMessages.en,
     ...webVttMessages.en,
     ...pgSequenceMessages.en,
     ...pgLsnMessages.en,
@@ -167,6 +169,7 @@ export const messages = {
     ...pgIdentifierMessages.ja,
     ...mcpToolsListMessages.ja,
     ...pgBindMessages.ja,
+    ...lspPositionMessages.ja,
     ...webVttMessages.ja,
     ...pgSequenceMessages.ja,
     ...pgLsnMessages.ja,
@@ -237,6 +240,7 @@ export const messages = {
     ...pgIdentifierMessages["zh-CN"],
     ...mcpToolsListMessages["zh-CN"],
     ...pgBindMessages["zh-CN"],
+    ...lspPositionMessages["zh-CN"],
     ...webVttMessages["zh-CN"],
     ...pgSequenceMessages["zh-CN"],
     ...pgLsnMessages["zh-CN"],
@@ -307,6 +311,7 @@ export const messages = {
     ...pgIdentifierMessages["zh-TW"],
     ...mcpToolsListMessages["zh-TW"],
     ...pgBindMessages["zh-TW"],
+    ...lspPositionMessages["zh-TW"],
     ...webVttMessages["zh-TW"],
     ...pgSequenceMessages["zh-TW"],
     ...pgLsnMessages["zh-TW"],
@@ -377,6 +382,7 @@ export const messages = {
     ...pgIdentifierMessages.ko,
     ...mcpToolsListMessages.ko,
     ...pgBindMessages.ko,
+    ...lspPositionMessages.ko,
     ...webVttMessages.ko,
     ...pgSequenceMessages.ko,
     ...pgLsnMessages.ko,

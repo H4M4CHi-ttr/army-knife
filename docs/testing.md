@@ -1,5 +1,15 @@
 # Testing and deployment
 
+## LSP position converter (2026-12-14 JST)
+
+Unit tests check UTF-8, UTF-16 and UTF-32 boundaries, line terminators,
+combining marks, BOMs, clamping and input limits. The Vapor route covers
+invalidation and recovery. Chromium and Firefox exercise all five locales,
+desktop light and 390 px dark themes, keyboard input, search, empty files,
+CRLF imports, rejected pastes, request auditing and reload. The Pages test
+checks the deployed revision and edits the sample from the Japanese home.
+[Examples and limits](lsp-position.md).
+
 ## WebVTT subtitle timing coverage (2026-12-13 JST)
 
 Unit tests cover timing grammar, block markers, optional identifiers, line

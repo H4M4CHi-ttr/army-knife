@@ -20,6 +20,7 @@ import { dnsTxtGuide } from "./dns-txt-guide.ts";
 import { pgIdentifierGuide } from "./pg-identifier-guide.ts";
 import { mcpToolsListGuide } from "./mcp-tools-list-guide.ts";
 import { pgBindGuide } from "./pg-bind-guide.ts";
+import { lspPositionGuide } from "./lsp-position-guide.ts";
 import { webVttGuide } from "./webvtt-guide.ts";
 import { pgSequenceGuide } from "./pg-sequence-guide.ts";
 import { pgLsnGuide } from "./pg-lsn-guide.ts";
@@ -221,6 +222,7 @@ export const toolGuides = {
   "pg-identifier": pgIdentifierGuide,
   "mcp-tools-list": mcpToolsListGuide,
   "pg-bind": pgBindGuide,
+  "lsp-position": lspPositionGuide,
   webvtt: webVttGuide,
   "pg-sequence": pgSequenceGuide,
   "pg-lsn": pgLsnGuide,
