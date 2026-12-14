@@ -1,4 +1,4 @@
-import { assertInputSize, ToolError } from "./errors";
+import { assertInputSize, assertWellFormedUnicode, ToolError } from "./errors";
 
 export const PG_TEXT_ARRAY_LIMITS = {
   inputBytes: 8192, items: 256, outputBytes: 32768, previewItems: 32, deferredCharacters: 2048,
@@ -15,14 +15,8 @@ export interface PgTextArrayReport {
 const space = (c: string | undefined) => c !== undefined && " \t\n\r\v\f".includes(c);
 function syntax(): never { throw new ToolError("PG_ARRAY_SYNTAX"); }
 function text(value: string): void {
-  for (let i = 0; i < value.length; i++) {
-    const c = value.charCodeAt(i);
-    if (c === 0) throw new ToolError("PG_ARRAY_TEXT");
-    if (c >= 0xd800 && c <= 0xdbff) {
-      const next = value.charCodeAt(++i);
-      if (!(next >= 0xdc00 && next <= 0xdfff)) throw new ToolError("PG_ARRAY_TEXT");
-    } else if (c >= 0xdc00 && c <= 0xdfff) throw new ToolError("PG_ARRAY_TEXT");
-  }
+  if (value.includes("\0")) throw new ToolError("PG_ARRAY_TEXT");
+  assertWellFormedUnicode(value, "PG_ARRAY_TEXT");
 }
 function inputGuard(input: string): void {
   assertInputSize(input, PG_TEXT_ARRAY_LIMITS.inputBytes);

@@ -14,7 +14,7 @@ import {
   type Base64Direction,
   type Base64Result,
 } from "@/lib/tools/base64";
-import { ToolError } from "@/lib/tools/errors";
+import { runToolWorker } from "@/lib/worker-task";
 
 interface WorkerReply {
   ok: boolean;
@@ -28,35 +28,23 @@ function processInWorker(
   alphabet: Base64Alphabet,
   signal: AbortSignal,
 ): Promise<Base64Result> {
-  return new Promise((resolve, reject) => {
-    if (signal.aborted) {
-      reject(new ToolError("CANCELLED"));
-      return;
-    }
-    const worker = new Worker(new URL("../../workers/base64.worker.ts", import.meta.url), {
-      type: "module",
-    });
-    let done = false;
-    const finish = (result?: Base64Result, error?: string) => {
-      if (done) return;
-      done = true;
-      clearTimeout(timeout);
-      signal.removeEventListener("abort", abort);
-      worker.terminate();
-      if (error) reject(new ToolError(error));
-      else if (result) resolve(result);
-      else reject(new ToolError("INTERNAL_ERROR"));
-    };
-    const abort = () => finish(undefined, "CANCELLED");
-    const timeout = setTimeout(() => finish(undefined, "TIMEOUT"), 5000);
-    signal.addEventListener("abort", abort, { once: true });
-    worker.onmessage = (event: MessageEvent<WorkerReply>) => {
-      const reply = event.data;
-      if (reply?.ok && reply.result) finish(reply.result);
-      else finish(undefined, reply?.code ?? "INTERNAL_ERROR");
-    };
-    worker.onerror = () => finish(undefined, "INTERNAL_ERROR");
-    worker.postMessage({ input: text, direction, alphabet });
+  return runToolWorker<
+    { input: string; direction: Base64Direction; alphabet: Base64Alphabet },
+    WorkerReply,
+    Base64Result
+  >({
+    createWorker: () =>
+      new Worker(new URL("../../workers/base64.worker.ts", import.meta.url), {
+        type: "module",
+        name: "army-knife-base64",
+      }),
+    request: { input: text, direction, alphabet },
+    signal,
+    timeoutMs: 5_000,
+    parseReply: (reply) =>
+      reply?.ok && reply.result
+        ? { ok: true, value: reply.result }
+        : { ok: false, code: reply?.code ?? "INTERNAL_ERROR" },
   });
 }
 

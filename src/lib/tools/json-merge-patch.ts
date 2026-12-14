@@ -1,5 +1,5 @@
-import { assertInputSize, ToolError } from "./errors";
-import { parseJsonSafely, type JsonValue } from "./json";
+import { assertInputSize, exceedsUtf8Bytes, ToolError } from "./errors";
+import { isJsonObject, parseJsonSafely, type JsonObject, type JsonValue } from "./json";
 
 export const MERGE_PATCH_LIMITS = {
   inputBytes: 16 * 1024, depth: 32, inputNodes: 2000,
@@ -10,10 +10,6 @@ export interface MergePatchPreview {
   document: JsonValue;
   json: string;
   mode: "merge" | "replace";
-}
-
-function isObject(value: JsonValue | undefined): value is Record<string, JsonValue> {
-  return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
 function checkStructure(value: JsonValue, maximumNodes: number): void {
@@ -37,9 +33,9 @@ export function previewJsonMergePatch(targetInput: string, patchInput: string): 
   checkStructure(patch, MERGE_PATCH_LIMITS.inputNodes);
 
   function merge(before: JsonValue | undefined, changes: JsonValue): JsonValue {
-    if (!isObject(changes)) return changes;
-    const output = Object.create(null) as Record<string, JsonValue>;
-    if (isObject(before)) for (const key of Object.keys(before)) output[key] = before[key]!;
+    if (!isJsonObject(changes)) return changes;
+    const output = Object.create(null) as JsonObject;
+    if (isJsonObject(before)) for (const key of Object.keys(before)) output[key] = before[key]!;
     for (const key of Object.keys(changes)) {
       const value = changes[key]!;
       if (value === null) delete output[key];
@@ -51,8 +47,8 @@ export function previewJsonMergePatch(targetInput: string, patchInput: string): 
   const document = merge(target, patch);
   checkStructure(document, MERGE_PATCH_LIMITS.resultNodes);
   const json = JSON.stringify(document, null, 2);
-  if (new TextEncoder().encode(json).byteLength > MERGE_PATCH_LIMITS.outputBytes) {
+  if (exceedsUtf8Bytes(json, MERGE_PATCH_LIMITS.outputBytes)) {
     throw new ToolError("MERGE_PATCH_OUTPUT");
   }
-  return { document, json, mode: isObject(patch) ? "merge" : "replace" };
+  return { document, json, mode: isJsonObject(patch) ? "merge" : "replace" };
 }

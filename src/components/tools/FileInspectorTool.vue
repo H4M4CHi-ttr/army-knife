@@ -7,7 +7,9 @@ import EmptyResult from "@/components/EmptyResult.vue";
 import OutputActions from "@/components/OutputActions.vue";
 import { useToolExecution } from "@/composables/useToolExecution";
 import { useAppI18n } from "@/i18n/useAppI18n";
+import { downloadBlob } from "@/lib/io";
 import { ToolError } from "@/lib/tools/errors";
+import { runToolWorker } from "@/lib/worker-task";
 import {
   FILE_INSPECTOR_LIMITS, parseHexBytes,
   type EncodingReport, type MagicReport, type SriAlgorithm, type SriReport,
@@ -32,29 +34,20 @@ interface Request {
 }
 
 function inWorker<T>(request: Request, signal: AbortSignal): Promise<T> {
-  return new Promise((resolve, reject) => {
-    if (signal.aborted) return reject(new ToolError("CANCELLED"));
-    const worker = new Worker(new URL("../../workers/file-inspector.worker.ts", import.meta.url), { type: "module" });
-    let ended = false;
-    let timeout = 0;
-    const abort = () => finish(undefined, "CANCELLED");
-    function finish(value?: T, code?: string) {
-      if (ended) return;
-      ended = true;
-      window.clearTimeout(timeout);
-      signal.removeEventListener("abort", abort);
-      worker.terminate();
-      if (code) reject(new ToolError(code));
-      else resolve(value as T);
-    }
-    timeout = window.setTimeout(() => finish(undefined, "TIMEOUT"), 15000);
-    signal.addEventListener("abort", abort, { once: true });
-    worker.onerror = () => finish(undefined, "INTERNAL_ERROR");
-    worker.onmessage = (event: MessageEvent<WorkerReply>) => {
-      if (event.data?.ok) finish(event.data.result as T);
-      else finish(undefined, event.data?.code ?? "INTERNAL_ERROR");
-    };
-    worker.postMessage(request, [request.bytes]);
+  return runToolWorker<Request, WorkerReply, T>({
+    createWorker: () =>
+      new Worker(new URL("../../workers/file-inspector.worker.ts", import.meta.url), {
+        type: "module",
+        name: "army-knife-file-inspector",
+      }),
+    request,
+    transfer: [request.bytes],
+    signal,
+    timeoutMs: 15_000,
+    parseReply: (reply) =>
+      reply?.ok
+        ? { ok: true, value: reply.result as T }
+        : { ok: false, code: reply?.code ?? "INTERNAL_ERROR" },
   });
 }
 
@@ -152,13 +145,10 @@ async function downloadConverted() {
       { action: "convert", bytes: buffer, lineEnding: ending.value }, controller.signal,
     );
     if (controller.signal.aborted || file.value !== chosen) return;
-    const blob = new Blob([data], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = chosen.name.replace(/[\\/]/g, "_") + ".utf8.txt";
-    anchor.click();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    downloadBlob(
+      new Blob([data], { type: "text/plain;charset=utf-8" }),
+      chosen.name.replace(/[/\\]/g, "_") + ".utf8.txt",
+    );
   } catch (failure) {
     if (!controller.signal.aborted)
       fileError.value = failure instanceof ToolError ? failure.code : "INTERNAL_ERROR";

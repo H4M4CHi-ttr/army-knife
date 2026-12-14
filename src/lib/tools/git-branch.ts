@@ -1,4 +1,4 @@
-import { assertInputSize, ToolError } from "./errors";
+import { assertInputSize, assertWellFormedUnicode, ToolError } from "./errors";
 
 export const GIT_BRANCH_LIMITS = {
   inputBytes: 8192, names: 128, nameBytes: 512, outputBytes: 131072,
@@ -20,20 +20,10 @@ export interface GitBranchesReport {
   invalidCount: number;
 }
 
-function scalarText(text: string): void {
-  for (let i = 0; i < text.length; i++) {
-    const unit = text.charCodeAt(i);
-    if (unit >= 0xd800 && unit <= 0xdbff) {
-      const next = text.charCodeAt(++i);
-      if (!(next >= 0xdc00 && next <= 0xdfff)) throw new ToolError("GIT_BRANCH_UNICODE");
-    } else if (unit >= 0xdc00 && unit <= 0xdfff) throw new ToolError("GIT_BRANCH_UNICODE");
-  }
-}
-
 /** Literal UTF-8 branch syntax only. Never expands a revision or reads a repository. */
 export function inspectGitBranches(input: string): GitBranchesReport {
   assertInputSize(input, GIT_BRANCH_LIMITS.inputBytes);
-  scalarText(input);
+  assertWellFormedUnicode(input, "GIT_BRANCH_UNICODE");
   let values: unknown;
   try { values = JSON.parse(input); }
   catch { throw new ToolError("GIT_BRANCH_JSON"); }
@@ -41,7 +31,7 @@ export function inspectGitBranches(input: string): GitBranchesReport {
   if (values.length < 1 || values.length > GIT_BRANCH_LIMITS.names) throw new ToolError("GIT_BRANCH_COUNT");
   const encoder = new TextEncoder();
   const branches = (values as string[]).map((name): GitBranchRow => {
-    scalarText(name);
+    assertWellFormedUnicode(name, "GIT_BRANCH_UNICODE");
     const nameBytes = encoder.encode(name).length;
     if (nameBytes > GIT_BRANCH_LIMITS.nameBytes) throw new ToolError("GIT_BRANCH_NAME_LIMIT");
     const components = name.split("/");

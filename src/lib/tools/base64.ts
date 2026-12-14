@@ -1,4 +1,4 @@
-import { ToolError } from "./errors";
+import { ToolError, assertWellFormedUnicode } from "./errors";
 
 export type Base64Direction = "encode" | "decode";
 export type Base64Alphabet = "standard" | "url";
@@ -16,15 +16,7 @@ export const BASE64_LIMITS = {
 function encodedUtf8(input: string): Uint8Array {
   // TextEncoder normally replaces lone UTF-16 surrogates with U+FFFD.
   // Refuse that lossy conversion rather than silently changing user input.
-  for (let i = 0; i < input.length; i++) {
-    const unit = input.charCodeAt(i);
-    if (unit >= 0xd800 && unit <= 0xdbff) {
-      const next = input.charCodeAt(++i);
-      if (!(next >= 0xdc00 && next <= 0xdfff)) throw new ToolError("BASE64_INVALID_TEXT");
-    } else if (unit >= 0xdc00 && unit <= 0xdfff) {
-      throw new ToolError("BASE64_INVALID_TEXT");
-    }
-  }
+  assertWellFormedUnicode(input, "BASE64_INVALID_TEXT");
   const bytes = new TextEncoder().encode(input);
   if (bytes.length > BASE64_LIMITS.inputBytes) throw new ToolError("INPUT_TOO_LARGE");
   return bytes;

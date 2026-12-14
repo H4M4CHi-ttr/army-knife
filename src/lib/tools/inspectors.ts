@@ -1,4 +1,4 @@
-import { assertInputSize, ToolError } from "./errors";
+import { assertInputSize, hasAsciiControl, ToolError } from "./errors";
 
 export const INSPECTOR_LIMITS = {
   conflictBytes: 256 * 1024,
@@ -98,7 +98,7 @@ const entries: Record<ReferenceKind, ReferenceEntry[]> = {
 
 /** A bundled, intentionally bounded offline reference; not a live IANA registry. */
 export function lookupReference(query: string, kind: ReferenceKind) {
-  if (query.length > INSPECTOR_LIMITS.referenceQueryChars || /[\u0000-\u001f\u007f]/.test(query))
+  if (query.length > INSPECTOR_LIMITS.referenceQueryChars || hasAsciiControl(query))
     throw new ToolError("INSPECT_INVALID_QUERY");
   const needle = (kind === "mime" ? query.split(";")[0]! : query).trim().toLowerCase().replace(/^\./, "");
   const matches = entries[kind].filter((entry) =>

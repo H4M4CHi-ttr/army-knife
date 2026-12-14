@@ -1,3 +1,4 @@
+import { runWorkerTask } from "../worker-task";
 import { ENGINE_LIMITS } from "./types";
 import type { EngineErrorCode, EngineRequest, ResultFor, WorkerResponse } from "./types";
 
@@ -53,73 +54,40 @@ export function runEngine<T extends EngineRequest>(
     return Promise.reject(error);
   }
 
-  return new Promise((resolve, reject) => {
-    let worker: Worker | undefined;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    let settled = false;
-    const signal = options.signal;
-    const requestedTimeout = options.timeoutMs ?? ENGINE_LIMITS.timeoutMs;
-    const timeoutMs = Number.isFinite(requestedTimeout)
-      ? Math.max(1, Math.min(requestedTimeout, ENGINE_LIMITS.timeoutMs))
-      : ENGINE_LIMITS.timeoutMs;
+  const requestedTimeout = options.timeoutMs ?? ENGINE_LIMITS.timeoutMs;
+  const timeoutMs = Number.isFinite(requestedTimeout)
+    ? Math.max(1, Math.min(requestedTimeout, ENGINE_LIMITS.timeoutMs))
+    : ENGINE_LIMITS.timeoutMs;
 
-    const cleanup = () => {
-      if (timer !== undefined) clearTimeout(timer);
-      signal?.removeEventListener("abort", onAbort);
-      if (worker) {
-        worker.onmessage = null;
-        worker.onerror = null;
-        worker.onmessageerror = null;
-        worker.terminate();
-      }
-    };
-    const fail = (error: EngineError) => {
-      if (settled) return;
-      settled = true;
-      cleanup();
-      reject(error);
-    };
-    const onAbort = () => fail(new EngineError("CANCELLED"));
-
-    signal?.addEventListener("abort", onAbort, { once: true });
-    if (signal?.aborted) {
-      onAbort();
-      return;
-    }
-    timer = setTimeout(() => fail(new EngineError("TIMEOUT")), timeoutMs);
-
-    try {
-      worker = new Worker(new URL("../../workers/engine.worker.ts", import.meta.url), {
+  return runWorkerTask<{ id: number; request: T }, WorkerResponse, ResultFor<T>, EngineError>({
+    createWorker: () =>
+      new Worker(new URL("../../workers/engine.worker.ts", import.meta.url), {
         type: "module",
         name: "army-knife-local-engine",
-      });
-      worker.onmessage = (event: MessageEvent<WorkerResponse>) => {
-        if (settled || event.data.id !== 1) return;
-        const response = event.data.response;
-        if (!response.ok) {
-          fail(new EngineError(response.error.code, response.error.message));
-          return;
-        }
-        if (response.result.operation !== request.operation) {
-          fail(new EngineError("INTERNAL_ERROR", "Unexpected engine response."));
-          return;
-        }
-        settled = true;
-        cleanup();
-        resolve(response.result as ResultFor<T>);
-      };
-      worker.onerror = (event) => {
-        event.preventDefault();
-        fail(
-          new EngineError("WASM_UNAVAILABLE", "The local WASM worker could not start or finish."),
-        );
-      };
-      worker.onmessageerror = () => {
-        fail(new EngineError("INTERNAL_ERROR", "The local worker response could not be read."));
-      };
-      worker.postMessage({ id: 1, request });
-    } catch {
-      fail(new EngineError("WASM_UNAVAILABLE", "Web Workers or WebAssembly are unavailable."));
-    }
+      }),
+    request: { id: 1, request },
+    signal: options.signal,
+    timeoutMs,
+    onAbort: () => new EngineError("CANCELLED"),
+    onTimeout: () => new EngineError("TIMEOUT"),
+    onWorkerError: () =>
+      new EngineError("WASM_UNAVAILABLE", "The local WASM worker could not start or finish."),
+    onMessageError: () =>
+      new EngineError("INTERNAL_ERROR", "The local worker response could not be read."),
+    onInitError: () =>
+      new EngineError("WASM_UNAVAILABLE", "Web Workers or WebAssembly are unavailable."),
+    onMessage(data, settle) {
+      if (data.id !== 1) return;
+      const response = data.response;
+      if (!response.ok) {
+        settle.reject(new EngineError(response.error.code, response.error.message));
+        return;
+      }
+      if (response.result.operation !== request.operation) {
+        settle.reject(new EngineError("INTERNAL_ERROR", "Unexpected engine response."));
+        return;
+      }
+      settle.resolve(response.result as ResultFor<T>);
+    },
   });
 }

@@ -1,4 +1,4 @@
-import { assertInputSize, ToolError } from "./errors";
+import { assertInputSize, assertWellFormedUnicode, ToolError } from "./errors";
 
 export const TEXT_ADVANCED_LIMITS = {
   statsBytes: 128 * 1024,
@@ -12,15 +12,7 @@ export type LiteralFormat = "json" | "js" | "c" | "xml" | "csv" | "sql";
 export type LiteralDirection = "encode" | "decode";
 
 function scalarText(input: string): void {
-  for (let i = 0; i < input.length; i++) {
-    const value = input.charCodeAt(i);
-    if (value >= 0xd800 && value <= 0xdbff) {
-      const next = input.charCodeAt(++i);
-      if (!(next >= 0xdc00 && next <= 0xdfff)) throw new ToolError("INSPECT_INVALID_UNICODE");
-    } else if (value >= 0xdc00 && value <= 0xdfff) {
-      throw new ToolError("INSPECT_INVALID_UNICODE");
-    }
-  }
+  assertWellFormedUnicode(input, "INSPECT_INVALID_UNICODE");
 }
 
 function checkResult(text: string): string {

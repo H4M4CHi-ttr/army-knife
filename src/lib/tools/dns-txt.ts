@@ -1,4 +1,4 @@
-import { assertInputSize, ToolError } from "./errors";
+import { assertInputSize, assertWellFormedUnicode, ToolError } from "./errors";
 
 export const DNS_TXT_LIMITS = {
   textBytes: 8192, rdataBytes: 65536, segments: 64, segmentBytes: 255, deferredCharacters: 2048,
@@ -35,13 +35,7 @@ function report(text: string, chunks: Uint8Array[]): DnsTxtReport {
 /** UTF-8 text only; TXT itself also permits binary data outside this codec. */
 export function splitDnsTxt(text: string): DnsTxtReport {
   assertInputSize(text, DNS_TXT_LIMITS.textBytes);
-  for (let i = 0; i < text.length; i++) {
-    const unit = text.charCodeAt(i);
-    if (unit >= 0xd800 && unit <= 0xdbff) {
-      const next = text.charCodeAt(++i);
-      if (!(next >= 0xdc00 && next <= 0xdfff)) throw new ToolError("DNS_TXT_UNICODE");
-    } else if (unit >= 0xdc00 && unit <= 0xdfff) throw new ToolError("DNS_TXT_UNICODE");
-  }
+  assertWellFormedUnicode(text, "DNS_TXT_UNICODE");
   const bytes = new TextEncoder().encode(text);
   const chunks: Uint8Array[] = [];
   for (let i = 0; i < bytes.length; i += DNS_TXT_LIMITS.segmentBytes) chunks.push(bytes.slice(i, i + DNS_TXT_LIMITS.segmentBytes));

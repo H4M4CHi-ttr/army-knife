@@ -199,7 +199,9 @@ export function decodeJsonPointer(value: string): string[] | null {
   return value.slice(1).split("/").map(token => token.replaceAll("~1", "/").replaceAll("~0", "~"));
 }
 
-function isObject(value: JsonValue): value is { [key: string]: JsonValue } {
+export type JsonObject = { [key: string]: JsonValue };
+
+export function isJsonObject(value: JsonValue | undefined): value is JsonObject {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
@@ -239,7 +241,7 @@ export function compareJson(leftInput: string, rightInput: string): JsonDiffResu
       }
       return;
     }
-    if (isObject(before) && isObject(after)) {
+    if (isJsonObject(before) && isJsonObject(after)) {
       const keys = [...new Set([...Object.keys(before), ...Object.keys(after)])].sort();
       for (const key of keys) {
         if (truncated) break;

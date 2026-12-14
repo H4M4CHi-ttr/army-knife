@@ -1,4 +1,4 @@
-import { ToolError, assertInputSize } from "./errors";
+import { ToolError, assertInputSize, hasAsciiControl } from "./errors";
 export type PathCase="keep"|"lower"|"upper";
 export interface PathOptions {
   prefix:string; suffix:string; caseMode:PathCase; separator:"/"|"\\";
@@ -10,7 +10,7 @@ export interface PathRow {
 }
 export interface PathResult { rows:PathRow[]; csv:string; conflicts:number; warnings:number }
 const RESERVED=/^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\..*)?$/i;
-const unsafe=(leaf:string)=>RESERVED.test(leaf)||/[<>:"|?*\u0000-\u001f]/.test(leaf)||/[. ]$/.test(leaf);
+const unsafe=(leaf:string)=>RESERVED.test(leaf)||/[<>:"|?*]/.test(leaf)||hasAsciiControl(leaf,false)||/[. ]$/.test(leaf);
 function csvField(s:string):string {
   // Do not let a path entered by the user become an executable spreadsheet formula.
   const safe=/^\s*[=+@-]/.test(s)?"'"+s:s;
@@ -21,13 +21,13 @@ export function transformPaths(input:string,o:PathOptions):PathResult {
   if(!["keep","lower","upper"].includes(o.caseMode)||!["/","\\"].includes(o.separator)||
     !Number.isInteger(o.start)||o.start<0||o.start>99999||
     !Number.isInteger(o.pad)||o.pad<0||o.pad>6||
-    /[\/\\\u0000-\u001f]/.test(o.prefix+o.suffix)) throw new ToolError("PATH_INVALID_VALUE");
+    /[/\\]/.test(o.prefix+o.suffix)||hasAsciiControl(o.prefix+o.suffix,false)) throw new ToolError("PATH_INVALID_VALUE");
   const entries=input.split(/\r\n|\r|\n/).filter(Boolean);
   if(entries.length>500) throw new ToolError("INPUT_TOO_LARGE");
   const seen=new Set<string>();let conflicts=0,warnings=0;
   const rows=entries.map((before,i)=>{
-    if(before.length>1024||/[\u0000-\u001f]/.test(before)) throw new ToolError("PATH_INVALID_VALUE");
-    const segments=before.split(/[\/\\]/),base=segments.pop()!;
+    if(before.length>1024||hasAsciiControl(before,false)) throw new ToolError("PATH_INVALID_VALUE");
+    const segments=before.split(/[/\\]/),base=segments.pop()!;
     if(!base||base==="."||base==="..") throw new ToolError("PATH_INVALID_VALUE");
     const dot=base.lastIndexOf("."), ext=dot>0?base.slice(dot+1):"";
     const stem=ext?base.slice(0,-ext.length-1):base;

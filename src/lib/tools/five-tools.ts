@@ -1,4 +1,4 @@
-import { ToolError, assertInputSize } from "./errors";
+import { ToolError, assertInputSize, hasAsciiControl } from "./errors";
 
 export type DateInputKind = "iso" | "seconds" | "milliseconds";
 export interface TimestampInfo {
@@ -297,7 +297,7 @@ export interface OgFields {
 }
 
 function safeUrl(raw: string): string {
-  if (!raw || raw.length > 2048 || /[\u0000-\u001f\u007f]/.test(raw)) invalid();
+  if (!raw || raw.length > 2048 || hasAsciiControl(raw)) invalid();
   try {
     const value = new URL(raw);
     if (!["https:", "http:"].includes(value.protocol) || !value.hostname ||

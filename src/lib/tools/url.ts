@@ -1,4 +1,4 @@
-import { assertInputSize, ToolError } from "./errors";
+import { assertInputSize, assertWellFormedUnicode, hasAsciiControl, ToolError } from "./errors";
 
 export const URL_LIMITS = { inputBytes: 16 * 1024, queryItems: 200 } as const;
 
@@ -26,13 +26,7 @@ export interface UrlReport {
 
 function assertWellFormed(value: string): void {
   // URL and URLSearchParams otherwise replace lone UTF-16 surrogates with U+FFFD.
-  for (let index = 0; index < value.length; index++) {
-    const unit = value.charCodeAt(index);
-    if (unit >= 0xd800 && unit <= 0xdbff) {
-      const next = value.charCodeAt(++index);
-      if (!(next >= 0xdc00 && next <= 0xdfff)) throw new ToolError("URL_INVALID_UNICODE");
-    } else if (unit >= 0xdc00 && unit <= 0xdfff) throw new ToolError("URL_INVALID_UNICODE");
-  }
+  assertWellFormedUnicode(value, "URL_INVALID_UNICODE");
 }
 
 function parseUrl(input: string): URL {
@@ -41,7 +35,7 @@ function parseUrl(input: string): URL {
   const source = input.trim();
   // Reject control-character recovery, relative / opaque URLs, and empty hosts.
   // Standard URL construction is purely local: no fetch, resolution, or navigation.
-  if (!/^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(source) || /[\u0000-\u001F\u007F]/.test(source)) {
+  if (!/^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(source) || hasAsciiControl(source)) {
     throw new ToolError("URL_INVALID");
   }
   try {
