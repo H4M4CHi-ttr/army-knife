@@ -1,5 +1,12 @@
 # DevToys overlap policy
 
+## Git .mailmap preview (2026-12-15 JST)
+
+The [bundled DevToys catalog](https://devtoys.app/) has no Git author alias
+preview. Army Knife's gitignore tool matches paths. This tool matches
+commit authors and identifies the rules that determine their displayed
+names and addresses. It defaults **on**. [Examples and limits](git-mailmap.md).
+
 ## LSP position converter (2026-12-14 JST)
 
 This tool defaults **on**. The [bundled DevToys catalog](https://devtoys.app/)

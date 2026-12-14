@@ -438,6 +438,23 @@ describe("App integration with real local tools", () => {
     expect(columns()).toEqual([]);
   });
 
+  it("updates Git mailmap results and invalidates unsupported edits on the Vapor route", async () => {
+    const wrapper = await mountPage(toolPath("en", "git-mailmap"));
+    await expectElement(wrapper, "#git-mailmap-input");
+    await wrapper.get('[data-testid="mailmap-sample"]').trigger("click");
+    const rows = () => wrapper.findAll('[data-testid="mailmap-after"]').map(cell => cell.text());
+    expect(rows()).toEqual(["Ren Ito <ren@example.test>", "Mira Chen <mira@example.test>", "Alex <alex@example.test>"]);
+    await wrapper.get("#git-mailmap-input").setValue("bad rule");
+    expect(rows()).toEqual([]);
+    expect(wrapper.get('[role="alert"]').text()).toContain(".mailmap line 1");
+    await wrapper.get("#git-mailmap-input").setValue("Team <team@example.test>");
+    expect(rows()[0]).toBe("Team <TEAM@example.test>");
+    await wrapper.get("#git-mailmap-contacts").setValue("Example <team@example.test>");
+    expect(rows()).toEqual(["Team <team@example.test>"]);
+    await wrapper.get('[data-testid="mailmap-clear"]').trigger("click");
+    expect(rows()).toEqual([]);
+  });
+
   it("checks WebVTT timing through the Vapor route and clears invalidated ranges", async () => {
     const wrapper = await mountPage(toolPath("en", "webvtt"));
     await expectElement(wrapper, "#webvtt-input");
