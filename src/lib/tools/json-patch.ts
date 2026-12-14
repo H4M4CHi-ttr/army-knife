@@ -1,5 +1,5 @@
 import { assertInputSize, ToolError } from "./errors";
-import { decodeJsonPointer, parseJsonSafely, type JsonValue } from "./json";
+import { decodeJsonPointer, isJsonObject, parseJsonSafely, type JsonObject, type JsonValue } from "./json";
 
 export const JSON_PATCH_LIMITS = {
   inputBytes: 16 * 1024,
@@ -35,7 +35,6 @@ export type JsonPatchPreview =
   | (Trace & { status: "operation-error"; failure: TraceRow & { code: string } })
   | { status: "input-error"; field: keyof JsonPatchInput; code: string };
 
-type JsonObject = Record<string, JsonValue>;
 type Location =
   | { kind: "root"; existing: JsonValue }
   | { kind: "array"; parent: JsonValue[]; index: number; existing?: JsonValue }
@@ -58,10 +57,6 @@ export function isInstantJsonPatch(input: JsonPatchInput): boolean {
     if (character === "}" && ++braces > limits.instantClosingBraces) return false;
   }
   return true;
-}
-
-function isObject(value: JsonValue | undefined): value is JsonObject {
-  return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
 function own(object: JsonObject, key: string): JsonValue | undefined {
@@ -93,7 +88,7 @@ function measure(value: JsonValue): Size {
 
 function cloneValue(value: JsonValue): JsonValue {
   if (Array.isArray(value)) return value.map(cloneValue);
-  if (!isObject(value)) return value;
+  if (!isJsonObject(value)) return value;
   const clone: JsonObject = Object.create(null);
   for (const key of Object.keys(value)) clone[key] = cloneValue(value[key]!);
   return clone;
@@ -105,7 +100,7 @@ function equal(left: JsonValue, right: JsonValue): boolean {
     return Array.isArray(right) && left.length === right.length &&
       left.every((value, index) => equal(value, right[index]!));
   }
-  if (!isObject(left) || !isObject(right)) return false;
+  if (!isJsonObject(left) || !isJsonObject(right)) return false;
   const keys = Object.keys(left);
   return keys.length === Object.keys(right).length &&
     keys.every(key => Object.hasOwn(right, key) && equal(left[key]!, right[key]!));
@@ -130,7 +125,7 @@ function locateChild(parent: JsonValue, token: string, inserting: boolean): Loca
     const existing = Object.hasOwn(parent, index) ? parent[index] : undefined;
     return { kind: "array", parent, index, existing };
   }
-  if (isObject(parent)) return { kind: "object", parent, key: token, existing: own(parent, token) };
+  if (isJsonObject(parent)) return { kind: "object", parent, key: token, existing: own(parent, token) };
   throw new ToolError("JSON_PATCH_PARENT");
 }
 
@@ -204,15 +199,15 @@ function applyOperations(document: JsonValue, initial: Size, operations: JsonVal
   }
 
   for (const [index, operation] of operations.entries()) {
-    const op = isObject(operation) ? own(operation, "op") : undefined;
-    const pathText = isObject(operation) ? own(operation, "path") : undefined;
+    const op = isJsonObject(operation) ? own(operation, "op") : undefined;
+    const pathText = isJsonObject(operation) ? own(operation, "path") : undefined;
     const row: TraceRow = {
       index: index + 1,
       op: typeof op === "string" ? op : null,
       path: typeof pathText === "string" ? pathText : null,
     };
     try {
-      if (!isObject(operation) || typeof op !== "string") throw new ToolError("JSON_PATCH_OPERATION");
+      if (!isJsonObject(operation) || typeof op !== "string") throw new ToolError("JSON_PATCH_OPERATION");
       const path = pointer(pathText);
       switch (op) {
         case "add":

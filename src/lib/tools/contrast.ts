@@ -18,7 +18,7 @@ function parseHexColor(input: string): { normalized: string; channels: number[] 
   if (!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(value)) throw new ToolError("COLOR_INVALID");
   const hex =
     value.length === 4
-      ? [...value.slice(1)].map((digit) => digit + digit).join("")
+      ? Array.from(value.slice(1), (digit) => digit + digit).join("")
       : value.slice(1);
   return {
     normalized: `#${hex.toUpperCase()}`,

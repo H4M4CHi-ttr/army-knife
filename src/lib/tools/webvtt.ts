@@ -1,3 +1,5 @@
+import { exceedsUtf8Bytes } from "./errors.ts";
+
 export const WEBVTT_LIMITS = { bytes: 32 * 1024, cues: 200 } as const;
 export const WEBVTT_SAMPLE = `WEBVTT
 
@@ -54,7 +56,7 @@ function overlappingRanges(cues: Cue[]): Overlap[] {
 }
 
 export function inspectWebVtt(input: string): Inspection {
-  if (input.length > WEBVTT_LIMITS.bytes || new TextEncoder().encode(input).byteLength > WEBVTT_LIMITS.bytes) {
+  if (exceedsUtf8Bytes(input, WEBVTT_LIMITS.bytes)) {
     return { kind: "size" };
   }
   const lines = input.split(/\r\n|\r|\n/u);

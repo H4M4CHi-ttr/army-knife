@@ -1,5 +1,5 @@
-import { ToolError } from "./errors";
-import { parseJsonSafely, type JsonValue } from "./json";
+import { exceedsUtf8Bytes, ToolError } from "./errors";
+import { isJsonObject, parseJsonSafely, type JsonObject, type JsonValue } from "./json";
 
 export const MCP_TOOLS_LIST_LIMITS = {
   inputBytes: 16_384,
@@ -35,29 +35,22 @@ export type McpToolsListInspection =
   | { error: RecordError }
   | { error: ToolFieldError; row: number };
 
-type JsonObject = { [key: string]: JsonValue };
-
-function isObject(value: JsonValue | undefined): value is JsonObject {
-  return value != null && typeof value === "object" && !Array.isArray(value);
-}
-
 function readResult(value: JsonValue): JsonObject | undefined {
-  if (!isObject(value) || Object.hasOwn(value, "error") ||
+  if (!isJsonObject(value) || Object.hasOwn(value, "error") ||
       Object.hasOwn(value, "method") || Object.hasOwn(value, "params")) return;
 
   if (Object.hasOwn(value, "result") || Object.hasOwn(value, "jsonrpc")) {
     if (value.jsonrpc === "2.0" &&
         (typeof value.id === "string" || typeof value.id === "number") &&
         !Object.hasOwn(value, "tools") && !Object.hasOwn(value, "nextCursor") &&
-        isObject(value.result)) return value.result;
+        isJsonObject(value.result)) return value.result;
     return;
   }
   return value;
 }
 
 export function exceedsMcpToolsListBytes(text: string): boolean {
-  const { inputBytes } = MCP_TOOLS_LIST_LIMITS;
-  return text.length > inputBytes || new TextEncoder().encode(text).byteLength > inputBytes;
+  return exceedsUtf8Bytes(text, MCP_TOOLS_LIST_LIMITS.inputBytes);
 }
 
 export function inspectMcpToolsList(text: string): McpToolsListInspection {
@@ -91,13 +84,13 @@ export function inspectMcpToolsList(text: string): McpToolsListInspection {
   const seen = new Set<string>();
   for (const value of result.tools) {
     const row = tools.length + 1;
-    if (!isObject(value) || typeof value.name !== "string" || value.name.length === 0 ||
+    if (!isJsonObject(value) || typeof value.name !== "string" || value.name.length === 0 ||
         /[\uD800-\uDFFF]/u.test(value.name)) return { error: "name", row };
     if (seen.has(value.name)) return { error: "duplicateName", row };
     seen.add(value.name);
 
     const schema = value.inputSchema;
-    if (!isObject(schema) || schema.type !== "object") return { error: "schema", row };
+    if (!isJsonObject(schema) || schema.type !== "object") return { error: "schema", row };
     let required: string[] | null = null;
     if (Object.hasOwn(schema, "required")) {
       if (!Array.isArray(schema.required) || schema.required.length > MCP_TOOLS_LIST_LIMITS.required) {

@@ -1,4 +1,4 @@
-import { assertInputSize, ToolError } from "./errors";
+import { assertInputSize, assertWellFormedUnicode, ToolError } from "./errors";
 
 export const REDIS_SLOTS_LIMITS = {
   inputBytes: 8192, keys: 128, keyBytes: 1024, outputBytes: 65536,
@@ -18,20 +18,10 @@ export interface RedisSlotsReport {
   sameSlot: boolean;
 }
 
-function scalarText(text: string): void {
-  for (let i = 0; i < text.length; i++) {
-    const c = text.charCodeAt(i);
-    if (c >= 0xd800 && c <= 0xdbff) {
-      const next = text.charCodeAt(++i);
-      if (!(next >= 0xdc00 && next <= 0xdfff)) throw new ToolError("REDIS_SLOTS_UNICODE");
-    } else if (c >= 0xdc00 && c <= 0xdfff) throw new ToolError("REDIS_SLOTS_UNICODE");
-  }
-}
-
 /** UTF-8 keys only; no connection, topology lookup or command execution. */
 export function inspectRedisSlots(input: string): RedisSlotsReport {
   assertInputSize(input, REDIS_SLOTS_LIMITS.inputBytes);
-  scalarText(input);
+  assertWellFormedUnicode(input, "REDIS_SLOTS_UNICODE");
   let values: unknown;
   try { values = JSON.parse(input); }
   catch { throw new ToolError("REDIS_SLOTS_JSON"); }
@@ -39,7 +29,7 @@ export function inspectRedisSlots(input: string): RedisSlotsReport {
   if (values.length === 0 || values.length > REDIS_SLOTS_LIMITS.keys) throw new ToolError("REDIS_SLOTS_COUNT");
   const encoder = new TextEncoder();
   const keys = (values as string[]).map(key => {
-    scalarText(key);
+    assertWellFormedUnicode(key, "REDIS_SLOTS_UNICODE");
     const keyBytes = encoder.encode(key).length;
     if (keyBytes > REDIS_SLOTS_LIMITS.keyBytes) throw new ToolError("REDIS_SLOTS_KEY_LIMIT");
     const open = key.indexOf("{"), close = open < 0 ? -1 : key.indexOf("}", open + 1);

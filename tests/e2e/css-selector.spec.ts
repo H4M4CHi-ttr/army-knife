@@ -151,10 +151,12 @@ test("terminates a running worker and applies the next fragment", async ({ page 
   await page.addInitScript(() => {
     const post = Worker.prototype.postMessage;
     const terminate = Worker.prototype.terminate;
-    let held: Worker | undefined;
+    const held = new WeakSet<Worker>();
+    let captured = false;
     Worker.prototype.postMessage = function (...args: unknown[]) {
-      if ((args[0] as { kind?: string } | undefined)?.kind === "css-selector" && !held) {
-        held = this;
+      if ((args[0] as { kind?: string } | undefined)?.kind === "css-selector" && !captured) {
+        captured = true;
+        held.add(this);
         document.documentElement.dataset.selectorWorker = "running";
         return;
       }
@@ -162,7 +164,7 @@ test("terminates a running worker and applies the next fragment", async ({ page 
     };
     Worker.prototype.terminate = function () {
       terminate.call(this);
-      if (this === held) document.documentElement.dataset.selectorWorker = "terminated";
+      if (held.has(this)) document.documentElement.dataset.selectorWorker = "terminated";
     };
   });
   await page.goto("./en/tools/css-selector/");

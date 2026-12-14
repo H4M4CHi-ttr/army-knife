@@ -27,7 +27,7 @@ export function inspectUserAgent(input: string): UserAgentReport {
     if (found && evidence.length < 8) evidence.push(found);
     return found;
   }
-  const bot = match(/\b(?:Googlebot|Bingbot|DuckDuckBot|Slurp|YandexBot|(?:\w+)?crawler|(?:\w+)?spider|HeadlessChrome)[/\w.\-]*/i);
+  const bot = match(/\b(?:Googlebot|Bingbot|DuckDuckBot|Slurp|YandexBot|(?:\w+)?crawler|(?:\w+)?spider|HeadlessChrome)[/\w.-]*/i);
   const ios = /iPhone|iPad|iPod/i.test(ua);
   const browser = match(/\bEdg(?:A|iOS)?\/[\d.]+/i) ??
     match(/\bOPR\/[\d.]+/i) ??
