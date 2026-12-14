@@ -451,21 +451,9 @@ The font source archives and generated output are cached together under a key th
 
 ## Quality gate
 
-The quality job has a **60-minute timeout** for the 1,284-case suite including
-the Redis Cluster slot addition. In [PR #175's first final-head run](https://github.com/H4M4CHi-ttr/army-knife/actions/runs/44412898381),
-the build gates took 2m13s and browser/system-dependency preparation took 16m19s,
-including long Ubuntu mirror transfers. The former 40-minute job cap cancelled
-E2E after 21m40s and 1,015 passing cases; no assertion-failure lines were recorded,
-but the remaining cases and report upload were unverified. The same head's full
-local four-project run completed all 1,284 cases in 33.7 minutes. These observed
-durations total about 52 minutes before report/cache upload, so a finite
-60-minute job budget includes that preparation and the complete new workload.
+The workflow splits verification into a `build` job, eight parallel `e2e` browser shards (four Chromium shards and four Firefox shards, each running both desktop and 390 px viewports against the exact verified `dist` artifact), and a final `quality` job that merges all shard blob reports into one `browser-report-<run ID>-<attempt>` HTML report and enforces that every shard passed before uploading the GitHub Pages artifact on `main`. Each verification job (`build`, `e2e`, `quality`, `verify-public`, and `verify-public-report`) has a **180-minute (3-hour) timeout** as headroom against upstream mirror or runner slowdowns, while parallel browser sharding, per-browser Playwright binary caching, adaptive CI workers (`2`–`4` based on `os.availableParallelism()`), and in-memory static file caching in `scripts/serve-dist.mjs` keep normal wall-clock runs fast.
 
-The per-test 45-second timeout, two CI workers, retries, all four browser projects,
-every quality gate and artifact/deployment dependencies retain their existing
-settings. There are no additional runners or permission/billing-setting changes.
-The earlier 2026-11-06 Link addition had likewise expanded the job from 30 to
-40 minutes for its then-924-case suite. The current job performs these steps in order:
+The per-test 45-second timeout, CI retry policy, all four browser projects, every quality gate, and read-only PR permissions remain intact. Earlier runs had expanded the single-job budget from 30 → 40 → 60 minutes as the E2E suite grew past 2,000 cases (with PR #200 and #199 hitting the 60-minute limit on a single runner). The current pipeline performs these steps in order:
 
 1. Install locked JavaScript dependencies and the pinned Python font dependencies.
 2. Build fonts and run `python scripts/build-fonts.py --check` against the resulting assets.
@@ -643,16 +631,9 @@ GitHub Actions is the reference environment for the full browser gate. Its uploa
 
 The workflow's default token permission is `contents: read`. Pull request code runs under that read-only job; it receives no Pages write or identity-token permission. The checkout does not persist Git credentials.
 
-The separate deployment job depends on the entire quality job, runs only for `main`, and has a five-minute timeout. It uses the `github-pages` environment, `pages: write`, and `id-token: write` to deploy the tested Pages artifact. Concurrent Pages deployments are serialized.
+The separate deployment job depends on the entire quality job, runs only for `main`, and has a 15-minute timeout. It uses the `github-pages` environment, `pages: write`, and `id-token: write` to deploy the tested Pages artifact. Concurrent Pages deployments are serialized.
 
-The subsequent public-verification job has a **30-minute timeout** for all
-140 cases, including the Redis slot addition's 20 cases. The preceding main
-[run 44202003638](https://github.com/H4M4CHi-ttr/army-knife/actions/runs/44202003638)
-used 9m50s of its former ten-minute budget with 120 cases (6m10s preparing
-browsers, 3m14s testing). The observed 16m19s preparation during PR #175 plus the
-expanded live suite and report upload needs a larger finite allowance. The
-same Chromium/Firefox desktop/small projects, assertions and read-only token
-permissions are retained. The five-minute deployment allowance is unchanged.
+The subsequent public-verification stage runs Chromium and Firefox in parallel (`verify-public`, 2 workers per browser job with cached browser binaries) and merges both results into `public-browser-report-<run ID>-<attempt>` in `verify-public-report`, each with a **180-minute (3-hour) timeout**. The same Chromium/Firefox desktop/small projects, assertions, and read-only token permissions are retained.
 
 In the repository's **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**. The pinned [`configure-pages` action](https://github.com/actions/configure-pages/blob/v5.0.0/action.yml) has `enablement: false`; the workflow does not use an administrator token or attempt to enable Pages through an alternate path. A repository that has not enabled Pages will fail at configuration, leaving the quality report available for review. Once Pages is configured, rerun the workflow on `main`.
 
