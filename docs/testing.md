@@ -1,5 +1,15 @@
 # Testing and deployment
 
+## Git .mailmap preview (2026-12-15 JST)
+
+Unit tests cover all four rule forms, field updates, priority, duplicate
+contacts, ASCII case folding, CRLF, ambiguous comments and input limits.
+The Vapor integration test edits and clears the sample. Chromium and
+Firefox cover five locales, keyboard activation, desktop light and mobile
+dark layouts, home search, file import, paste rejection, copy, requests and
+reload. The Pages test opens the tool from the Japanese home page and
+removes a specific rule to check the fallback. [Git comparison](git-mailmap.md).
+
 ## LSP position converter (2026-12-14 JST)
 
 Unit tests check UTF-8, UTF-16 and UTF-32 boundaries, line terminators,
