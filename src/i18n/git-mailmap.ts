@@ -1,3 +1,5 @@
+export const MAILMAP_COMMAND = "git log --format='%an <%ae>'";
+
 export const gitMailmapMessages = {
   en: {
     "tool.git-mailmap.name": "Git .mailmap preview",
@@ -6,7 +8,7 @@ export const gitMailmapMessages = {
     "mailmap.rules": ".mailmap rules",
     "mailmap.contacts": "Commit authors",
     "mailmap.rulesHint": "Paste or open a .mailmap file. A name and email match takes priority over email alone.",
-    "mailmap.contactsHint": "Enter one author per line, for example the output of git log --format='%an <%ae>'.",
+    "mailmap.contactsHint": "Enter one author per line, for example the output of {command}.",
     "mailmap.intro": "Preview author aliases before merging contributor statistics. Test shared addresses with multiple names.",
     "mailmap.example": "Rule 2 maps R. ITO to Ren Ito. Rule 1 maps M. Chen to Mira Chen. Alex stays unchanged.",
     "mailmap.limit": "Each input accepts up to 16 KiB of UTF-8 and 100 entries. Each line can contain up to 512 bytes.",
@@ -29,7 +31,7 @@ export const gitMailmapMessages = {
     "mailmap.rules": ".mailmap のルール",
     "mailmap.contacts": "コミットの作者",
     "mailmap.rulesHint": ".mailmap を貼り付けるか開きます。名前とメールの両方が一致するルールが優先されます。",
-    "mailmap.contactsHint": "1行に1人ずつ入力します。git log --format='%an <%ae>' の出力を使えます。",
+    "mailmap.contactsHint": "1行に1人ずつ入力します。{command} の出力を使えます。",
     "mailmap.intro": "貢献者を集計する前に、別名がどの作者にまとまるかを確認できます。同じメールアドレスを複数人が使う場合も試せます。",
     "mailmap.example": "R. ITO には2行目が適用されて Ren Ito に、M. Chen には1行目が適用されて Mira Chen になります。Alex は変わりません。",
     "mailmap.limit": "各欄は UTF-8 で 16 KiB、100件まで。1行は 512 バイトまでです。",
@@ -52,7 +54,7 @@ export const gitMailmapMessages = {
     "mailmap.rules": ".mailmap 规则",
     "mailmap.contacts": "提交作者",
     "mailmap.rulesHint": "粘贴或打开 .mailmap。姓名和邮箱都匹配的规则优先。",
-    "mailmap.contactsHint": "每行一位作者，可使用 git log --format='%an <%ae>' 的输出。",
+    "mailmap.contactsHint": "每行一位作者，可使用 {command} 的输出。",
     "mailmap.intro": "统计贡献者前检查作者别名的合并结果，也可以测试多人共用的邮箱。",
     "mailmap.example": "第 2 行将 R. ITO 映射到 Ren Ito，第 1 行将 M. Chen 映射到 Mira Chen。Alex 保持不变。",
     "mailmap.limit": "每栏最多 16 KiB 的 UTF-8 文本、100 条记录，每行最多 512 字节。",
@@ -75,7 +77,7 @@ export const gitMailmapMessages = {
     "mailmap.rules": ".mailmap 規則",
     "mailmap.contacts": "提交作者",
     "mailmap.rulesHint": "貼上或開啟 .mailmap。姓名和信箱都符合的規則優先。",
-    "mailmap.contactsHint": "每行一位作者，可使用 git log --format='%an <%ae>' 的輸出。",
+    "mailmap.contactsHint": "每行一位作者，可使用 {command} 的輸出。",
     "mailmap.intro": "統計貢獻者前可確認作者別名的合併結果，也能測試多人共用的信箱。",
     "mailmap.example": "第 2 行將 R. ITO 對應至 Ren Ito，第 1 行將 M. Chen 對應至 Mira Chen。Alex 維持原樣。",
     "mailmap.limit": "每欄最多 16 KiB 的 UTF-8 文字、100 筆資料，每行最多 512 位元組。",
@@ -98,7 +100,7 @@ export const gitMailmapMessages = {
     "mailmap.rules": ".mailmap 규칙",
     "mailmap.contacts": "커밋 작성자",
     "mailmap.rulesHint": ".mailmap을 붙여 넣거나 여세요. 이름과 이메일이 모두 일치하는 규칙이 우선합니다.",
-    "mailmap.contactsHint": "한 줄에 한 명씩 입력하세요. git log --format='%an <%ae>' 결과를 사용할 수 있습니다.",
+    "mailmap.contactsHint": "한 줄에 한 명씩 입력하세요. {command} 결과를 사용할 수 있습니다.",
     "mailmap.intro": "기여자 통계를 내기 전에 작성자 별칭이 어떻게 합쳐지는지 확인하세요. 여러 사람이 공유하는 주소도 테스트할 수 있습니다.",
     "mailmap.example": "2번째 규칙으로 R. ITO는 Ren Ito가 되고 1번째 규칙으로 M. Chen은 Mira Chen이 됩니다. Alex는 그대로입니다.",
     "mailmap.limit": "각 입력란은 UTF-8 기준 16 KiB, 100개 항목까지 지원합니다. 한 줄은 최대 512바이트입니다.",

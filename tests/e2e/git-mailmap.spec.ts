@@ -14,6 +14,9 @@ test("Git mailmap sample, rule precedence and editing in five locales", async ({
     expect((await page.goto("./" + locale + "/tools/git-mailmap/"))?.status()).toBe(200);
     await expect(page.locator("h1")).toHaveText(m["tool.git-mailmap.name"]);
     await expect(page.locator("#page-guide")).toContainText(m["mailmap.example"]);
+    const command = "git log --format='%an <%ae>'";
+    await expect(page.locator("#page-guide")).toContainText(command);
+    await expect(page.locator("#git-mailmap-contacts-hint")).toContainText(command);
     await page.getByTestId("mailmap-sample").press("Enter");
     const rows = page.getByTestId("mailmap-after");
     await expect(rows).toHaveText(expected);

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import CodeInput from "@/components/CodeInput.vue";
 import EmptyResult from "@/components/EmptyResult.vue";
 import OutputActions from "@/components/OutputActions.vue";
+import { MAILMAP_COMMAND } from "@/i18n/git-mailmap";
 import { useAppI18n } from "@/i18n/useAppI18n";
 import { inspectMailmap, MAILMAP_LIMITS, MAILMAP_SAMPLE } from "@/lib/tools/git-mailmap";
 
@@ -59,7 +60,7 @@ function replace(sample: boolean) {
         :model-value="inputs[field]"
         :label="t('mailmap.' + field)"
         :input-id="field === 'rules' ? 'git-mailmap-input' : 'git-mailmap-contacts'"
-        :input-hint="t('mailmap.' + field + 'Hint')"
+        :input-hint="field === 'rules' ? t('mailmap.rulesHint') : t('mailmap.contactsHint', { command: MAILMAP_COMMAND })"
         :rows="6"
         :accept="field === 'rules' ? '.mailmap,.txt,text/plain' : '.txt,.log,text/plain'"
         preserve-bom
