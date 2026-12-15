@@ -1,5 +1,12 @@
 # DevToys overlap policy
 
+## Frame and timecode converter (2026-12-16 JST)
+
+The [default DevToys catalog](https://devtoys.app/) lists date and number-base
+converters, but no dedicated video timecode converter. Army Knife's WebVTT
+checker inspects subtitle intervals, not frame labels. This tool defaults
+**on**. [Frame indexing and drop-frame limits](frame-timecode.md).
+
 ## Git .mailmap preview (2026-12-15 JST)
 
 The [bundled DevToys catalog](https://devtoys.app/) has no Git author alias

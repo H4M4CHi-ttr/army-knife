@@ -1,5 +1,15 @@
 # Testing and deployment
 
+## Frame and timecode converter (2026-12-16 JST)
+
+The unit suite checks both directions, exact-rate elapsed time, the first
+and last frame of each minute of both DF cycles, skipped labels and day
+limits. The Vapor route covers sample, navigation, error recovery and rate
+changes. Browser tests cover five locales, keyboard stepping, desktop light
+and mobile dark layouts, search, rejected pastes, explicit copy, local
+requests and reload. The Pages test checks the transition from index 1799
+to 1800 and rejects a skipped label. [Reference examples](frame-timecode.md).
+
 ## Git .mailmap preview (2026-12-15 JST)
 
 Unit tests cover all four rule forms, field updates, priority, duplicate
