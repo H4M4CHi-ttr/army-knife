@@ -312,6 +312,8 @@ jobs:
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      pages_artifact: ${{ steps.pages-meta.outputs.artifact_name }}
     steps:
       - name: Require build, all E2E shards, and unified report to succeed
         run: |
@@ -333,11 +335,18 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: tar -xf dist.tar && rm -f dist.tar
 
+      - name: Record Pages artifact metadata
+        id: pages-meta
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: echo "artifact_name=github-pages-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+
       - name: Upload the tested production build for GitHub Pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4.0.0
         with:
+          name: ${{ steps.pages-meta.outputs.artifact_name }}
           path: dist
+          retention-days: 3
 
   deploy:
     name: Deploy the verified build to GitHub Pages
@@ -367,6 +376,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4.0.5
         with:
+          artifact_name: ${{ needs.quality.outputs.pages_artifact }}
           timeout: "240000"
 
       - name: Record deployment attempt metadata
