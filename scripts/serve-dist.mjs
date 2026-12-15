@@ -30,6 +30,35 @@ const port = Number(option("--port", "4173"));
 if (!host || !Number.isInteger(port) || port < 1 || port > 65535)
   throw new Error("Expected --host <hostname> and --port <1..65535>");
 
+// dist is immutable during E2E runs; caching resolved entries avoids repeated
+// stat/readFile syscalls while preserving identical HTTP responses and headers.
+const MAX_CACHE_BYTES = 64 * 1024 * 1024;
+const entryCache = new Map();
+let cachedBytes = 0;
+
+async function readStaticEntry(filename) {
+  const cached = entryCache.get(filename);
+  if (cached) return cached;
+  const info = await stat(filename);
+  if (info.isDirectory()) {
+    const entry = { kind: "dir" };
+    entryCache.set(filename, entry);
+    return entry;
+  }
+  if (!info.isFile()) return null;
+  const body = await readFile(filename);
+  const entry = {
+    kind: "file",
+    body,
+    contentType: mimeTypes[extname(filename)] ?? "application/octet-stream",
+  };
+  if (cachedBytes + body.length <= MAX_CACHE_BYTES) {
+    entryCache.set(filename, entry);
+    cachedBytes += body.length;
+  }
+  return entry;
+}
+
 // Serve only files in dist. Unlike a development/SPA preview, missing URLs
 // cannot silently receive the app's index.html and a misleading HTTP 200.
 const server = createServer(async (request, response) => {
@@ -66,26 +95,31 @@ const server = createServer(async (request, response) => {
     return;
   }
   try {
-    const info = await stat(filename);
-    if (info.isDirectory()) {
+    let entry = await readStaticEntry(filename);
+    if (!entry) {
+      send(404, "Not found");
+      return;
+    }
+    if (entry.kind === "dir") {
       if (!pathname.endsWith("/")) {
         response.writeHead(308, { Location: `${url.pathname}/${url.search}` });
         response.end();
         return;
       }
       filename = resolve(filename, "index.html");
-    } else if (!info.isFile()) {
-      send(404, "Not found");
-      return;
+      entry = await readStaticEntry(filename);
+      if (!entry || entry.kind !== "file") {
+        send(404, "Not found");
+        return;
+      }
     }
-    const body = await readFile(filename);
     response.writeHead(200, {
-      "Content-Type": mimeTypes[extname(filename)] ?? "application/octet-stream",
-      "Content-Length": body.length,
+      "Content-Type": entry.contentType,
+      "Content-Length": entry.body.length,
       "Cache-Control": "no-store",
       "X-Content-Type-Options": "nosniff",
     });
-    response.end(request.method === "HEAD" ? undefined : body);
+    response.end(request.method === "HEAD" ? undefined : entry.body);
   } catch (error) {
     if (error.code === "ENOENT" || error.code === "ENOTDIR" || error.code === "EISDIR")
       send(404, "Not found");

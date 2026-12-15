@@ -49,35 +49,38 @@ async function privateState(page: Page) {
   expect(await page.evaluate(() => JSON.stringify({ url: location.href, local: { ...localStorage }, session: { ...sessionStorage } }))).not.toContain(PRIVATE);
 }
 
+const toolGroups = [tools.slice(0, 5), tools.slice(5)] as const;
 for (const locale of ["ja", "en", "zh-CN", "zh-TW", "ko"] as const) {
-  test("ten offline inspector workflows in " + locale, async ({ page }, testInfo) => {
-    for (const tool of tools) {
-      await openTool(page, locale, tool);
-      await expect(page.locator("#" + tool + "-input")).toHaveValue("");
-      await expect(page.locator("#page-guide")).toHaveAttribute("data-locale", locale);
-      await expect(page.locator("#page-guide")).toContainText(backlogCopy[locale][tool][1]);
-      await page.getByTestId("backlog-sample").focus(); await page.keyboard.press("Enter");
-      const result = page.getByTestId("backlog-results");
-      await expect(result).toBeVisible();
-      await expect(result.locator("table").first()).toBeVisible();
-      if (tool === "iso-duration") await expect(result).toContainText("2024-02-29T12:00:00.000Z");
-      if (tool === "robots") await expect(result).toContainText("NO");
-      if (tool === "pg-dsn") await expect(result).toContainText("<redacted>");
-      for (const theme of ["light", "dark"] as const) {
-        await page.getByTestId("settings-button").click();
-        await page.getByTestId(`theme-${theme}`).click();
-        await page.getByTestId("settings-close").click();
-        const geo = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, body: document.documentElement.scrollWidth }));
-        expect(geo.body).toBeLessThanOrEqual(geo.viewport + 1);
-        if ((locale === "en" && theme === "light") || (locale === "ja" && theme === "dark")) {
-          const selected = ["pg-dsn", "json-pointer", "robots", "iso-duration"].includes(tool);
-          const capture = process.env.ARMY_KNIFE_CAPTURE_SCREENSHOTS === "1" && selected && testInfo.project.name.startsWith("chromium-");
-          const path = capture ? `docs/screenshots/backlog-${tool}-${locale}-${theme}-${testInfo.project.name.endsWith("small") ? "small" : "desktop"}.png` : undefined;
-          await testInfo.attach(`${tool}-${locale}-${theme}`, { body: await page.screenshot({ fullPage: true, path }), contentType: "image/png" });
+  for (const [groupIndex, group] of toolGroups.entries()) {
+    test(`ten offline inspector workflows in ${locale} (${groupIndex + 1}/2)`, async ({ page }, testInfo) => {
+      for (const tool of group) {
+        await openTool(page, locale, tool);
+        await expect(page.locator("#" + tool + "-input")).toHaveValue("");
+        await expect(page.locator("#page-guide")).toHaveAttribute("data-locale", locale);
+        await expect(page.locator("#page-guide")).toContainText(backlogCopy[locale][tool][1]);
+        await page.getByTestId("backlog-sample").focus(); await page.keyboard.press("Enter");
+        const result = page.getByTestId("backlog-results");
+        await expect(result).toBeVisible();
+        await expect(result.locator("table").first()).toBeVisible();
+        if (tool === "iso-duration") await expect(result).toContainText("2024-02-29T12:00:00.000Z");
+        if (tool === "robots") await expect(result).toContainText("NO");
+        if (tool === "pg-dsn") await expect(result).toContainText("<redacted>");
+        for (const theme of ["light", "dark"] as const) {
+          await page.getByTestId("settings-button").click();
+          await page.getByTestId(`theme-${theme}`).click();
+          await page.getByTestId("settings-close").click();
+          const geo = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, body: document.documentElement.scrollWidth }));
+          expect(geo.body).toBeLessThanOrEqual(geo.viewport + 1);
+          if ((locale === "en" && theme === "light") || (locale === "ja" && theme === "dark")) {
+            const selected = ["pg-dsn", "json-pointer", "robots", "iso-duration"].includes(tool);
+            const capture = process.env.ARMY_KNIFE_CAPTURE_SCREENSHOTS === "1" && selected && testInfo.project.name.startsWith("chromium-");
+            const path = capture ? `docs/screenshots/backlog-${tool}-${locale}-${theme}-${testInfo.project.name.endsWith("small") ? "small" : "desktop"}.png` : undefined;
+            await testInfo.attach(`${tool}-${locale}-${theme}`, { body: await page.screenshot({ fullPage: true, path }), contentType: "image/png" });
+          }
         }
       }
-    }
-  });
+    });
+  }
 }
 
 test("DSN and stack exports omit secret fields and input stays in memory", async ({ page }) => {

@@ -14,10 +14,13 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  quality:
-    name: Test, build, and inspect the static app
+  build:
+    name: Build, verify, and test app & WASM
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 180
+    outputs:
+      dist_artifact: ${{ steps.dist-meta.outputs.artifact_name }}
+      build_attempt: ${{ steps.dist-meta.outputs.build_attempt }}
     env:
       CI: "true"
       RUSTUP_TOOLCHAIN: "1.99.0"
@@ -110,8 +113,8 @@ jobs:
       - name: Verify production Vapor compilation and VDOM interoperability
         run: pnpm verify:vapor
 
-      - name: Test production verification and license collection failure cases
-        run: node --test scripts/verify-dist.test.mjs scripts/build-rust-notices.test.mjs scripts/verify-static-pages.test.mjs
+      - name: Test production verification, shard selection, and license collection failure cases
+        run: node --test scripts/verify-dist.test.mjs scripts/build-rust-notices.test.mjs scripts/verify-static-pages.test.mjs scripts/select-shard-reports.test.mjs
 
       - name: Lint the application and static page generator
         run: pnpm exec vp lint
@@ -122,18 +125,178 @@ jobs:
       - name: Verify the complete deployable asset graph
         run: pnpm verify:dist
 
-      - name: Install Chromium, Firefox, and their system dependencies
-        run: pnpm exec playwright install --with-deps chromium firefox
-
       - name: Validate public browser test collection without contacting the site
-        run: pnpm exec playwright test --config playwright.public.config.ts --list
+        run: |
+          pnpm exec playwright test --config playwright.public.config.ts --list
+          pnpm exec playwright test --config playwright.public.config.ts --project=chromium-desktop --project=chromium-small --list
+          pnpm exec playwright test --config playwright.public.config.ts --project=firefox-desktop --project=firefox-small --list
 
-      - name: Test the production app in both browsers and both viewport sizes
+      - name: Archive the verified production build for browser shards
+        run: tar -cf dist.tar dist
+
+      - name: Record verified build metadata
+        id: dist-meta
+        run: |
+          echo "artifact_name=tested-dist-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+          echo "build_attempt=${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+
+      - name: Share the verified production build across browser shards
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ${{ steps.dist-meta.outputs.artifact_name }}
+          path: dist.tar
+          if-no-files-found: error
+          retention-days: 3
+
+  e2e:
+    name: Browser E2E (${{ matrix.browser }} ${{ matrix.shard }}/${{ matrix.shards }})
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      CI: "true"
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+        shard: [1, 2, 3, 4, 5, 6]
+        shards: [6]
+    steps:
+      - name: Check out the tested revision
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Vite+, Node, and the pinned package manager
+        uses: voidzero-dev/setup-vp@v1.21.2
+        with:
+          version: "1.1.0"
+          node-version: "24.19.0"
+          run-install: false
+          cache: true
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install the exact JavaScript dependency graph
+        run: vp install --frozen-lockfile
+
+      - name: Download the verified production build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ needs.build.outputs.dist_artifact }}
+
+      - name: Extract the verified production build
+        run: tar -xf dist.tar && rm -f dist.tar
+
+      - name: Restore the cached ${{ matrix.browser }} browser binary
+        id: playwright-cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-${{ runner.arch }}-playwright-${{ matrix.browser }}-${{ hashFiles('pnpm-lock.yaml') }}
+
+      - name: Install ${{ matrix.browser }} and its system dependencies
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Install system dependencies for cached ${{ matrix.browser }}
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps ${{ matrix.browser }}
+
+      - name: Test the production app in ${{ matrix.browser }} (shard ${{ matrix.shard }}/${{ matrix.shards }})
         id: browser-tests
-        run: pnpm test:e2e
+        env:
+          PLAYWRIGHT_BLOB_OUTPUT_NAME: report-${{ matrix.browser }}-${{ matrix.shard }}-of-${{ matrix.shards }}.zip
+        run: >-
+          pnpm exec playwright test
+          --project=${{ matrix.browser }}-desktop
+          --project=${{ matrix.browser }}-small
+          --shard=${{ matrix.shard }}/${{ matrix.shards }}
+
+      - name: Upload shard blob report
+        if: ${{ !cancelled() && (steps.browser-tests.outcome == 'success' || steps.browser-tests.outcome == 'failure') }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: blob-report-${{ github.run_id }}-b${{ needs.build.outputs.build_attempt }}-${{ matrix.browser }}-${{ matrix.shard }}-of-${{ matrix.shards }}-a${{ github.run_attempt }}
+          path: blob-report
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Upload shard failure traces and screenshots
+        if: ${{ !cancelled() && (steps.browser-tests.outcome == 'success' || steps.browser-tests.outcome == 'failure') }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: test-results-${{ github.run_id }}-b${{ needs.build.outputs.build_attempt }}-${{ matrix.browser }}-${{ matrix.shard }}-of-${{ matrix.shards }}-a${{ github.run_attempt }}
+          path: test-results
+          if-no-files-found: ignore
+          retention-days: 3
+
+  browser-report:
+    name: Merge browser E2E report
+    needs: [build, e2e]
+    if: ${{ always() && !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      CI: "true"
+    steps:
+      - name: Check out the tested revision
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Vite+, Node, and the pinned package manager
+        uses: voidzero-dev/setup-vp@v1.21.2
+        with:
+          version: "1.1.0"
+          node-version: "24.19.0"
+          run-install: false
+          cache: true
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install the exact JavaScript dependency graph
+        run: vp install --frozen-lockfile
+
+      - name: Download shard blob reports for this build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: blob-report-${{ github.run_id }}-b${{ needs.build.outputs.build_attempt }}-*
+          path: downloaded-blobs
+          merge-multiple: false
+
+      - name: Download shard failure traces and screenshots for this build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: test-results-${{ github.run_id }}-b${{ needs.build.outputs.build_attempt }}-*
+          path: downloaded-test-results
+          merge-multiple: false
+
+      - name: Select the latest report for each E2E shard and verify completeness
+        id: select-reports
+        run: |
+          node scripts/select-shard-reports.mjs \
+            --blob-source downloaded-blobs \
+            --results-source downloaded-test-results \
+            --blob-dest selected-blobs \
+            --results-dest test-results \
+            --blob-prefix "blob-report-${{ github.run_id }}-b${{ needs.build.outputs.build_attempt }}-" \
+            --results-prefix "test-results-${{ github.run_id }}-b${{ needs.build.outputs.build_attempt }}-" \
+            --expected "chromium-1-of-6,chromium-2-of-6,chromium-3-of-6,chromium-4-of-6,chromium-5-of-6,chromium-6-of-6,firefox-1-of-6,firefox-2-of-6,firefox-3-of-6,firefox-4-of-6,firefox-5-of-6,firefox-6-of-6" \
+            --max-attempt "${{ github.run_attempt }}" \
+            --require-complete "${{ needs.e2e.result == 'success' }}"
+          shopt -s nullglob
+          blobs=(selected-blobs/*.zip)
+          if (( ${#blobs[@]} > 0 )); then
+            echo "has_report=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_report=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Merge shard reports into a unified HTML report
+        if: steps.select-reports.outputs.has_report == 'true'
+        run: pnpm exec playwright merge-reports --config=playwright.config.ts ./selected-blobs
 
       - name: Preserve the browser report, screenshots, and failure traces
-        if: ${{ !cancelled() && (steps.browser-tests.outcome == 'success' || steps.browser-tests.outcome == 'failure') }}
+        if: ${{ !cancelled() && steps.select-reports.outputs.has_report == 'true' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: browser-report-${{ github.run_id }}-${{ github.run_attempt }}
@@ -143,18 +306,56 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  quality:
+    name: Test, build, and inspect the static app
+    needs: [build, e2e, browser-report]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      pages_artifact: ${{ steps.pages-meta.outputs.artifact_name }}
+    steps:
+      - name: Require build, all E2E shards, and unified report to succeed
+        run: |
+          echo "build=${{ needs.build.result }}"
+          echo "e2e=${{ needs.e2e.result }}"
+          echo "browser-report=${{ needs.browser-report.result }}"
+          if [[ "${{ needs.build.result }}" != "success" || "${{ needs.e2e.result }}" != "success" || "${{ needs.browser-report.result }}" != "success" ]]; then
+            echo "Quality gate failed." >&2
+            exit 1
+          fi
+
+      - name: Download the verified production build for GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ needs.build.outputs.dist_artifact }}
+
+      - name: Extract the verified production build for GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: tar -xf dist.tar && rm -f dist.tar
+
+      - name: Record Pages artifact metadata
+        id: pages-meta
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: echo "artifact_name=github-pages-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+
       - name: Upload the tested production build for GitHub Pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4.0.0
         with:
+          name: ${{ steps.pages-meta.outputs.artifact_name }}
           path: dist
+          retention-days: 3
 
   deploy:
     name: Deploy the verified build to GitHub Pages
     needs: quality
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
+    outputs:
+      deploy_attempt: ${{ steps.deploy-meta.outputs.deploy_attempt }}
     permissions:
       contents: read
       pages: write
@@ -175,14 +376,92 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4.0.5
         with:
+          artifact_name: ${{ needs.quality.outputs.pages_artifact }}
           timeout: "240000"
 
+      - name: Record deployment attempt metadata
+        id: deploy-meta
+        run: echo "deploy_attempt=${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+
   verify-public:
-    name: Verify the published Forwarded tool
+    name: Verify published Pages (${{ matrix.browser }})
     needs: deploy
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 180
+    env:
+      CI: "true"
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    steps:
+      - name: Check out the deployed revision
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up the pinned browser test tools
+        uses: voidzero-dev/setup-vp@v1.21.2
+        with:
+          version: "1.1.0"
+          node-version: "24.19.0"
+          run-install: false
+          cache: true
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install the exact JavaScript dependency graph
+        run: vp install --frozen-lockfile
+
+      - name: Restore the cached ${{ matrix.browser }} browser binary
+        id: playwright-cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-${{ runner.arch }}-playwright-${{ matrix.browser }}-${{ hashFiles('pnpm-lock.yaml') }}
+
+      - name: Install ${{ matrix.browser }} and its system dependencies
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Install system dependencies for cached ${{ matrix.browser }}
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps ${{ matrix.browser }}
+
+      - name: Exercise the existing public Pages destination in ${{ matrix.browser }}
+        id: public-tests
+        env:
+          PLAYWRIGHT_BLOB_OUTPUT_NAME: public-${{ matrix.browser }}.zip
+        run: >-
+          pnpm exec playwright test
+          --config playwright.public.config.ts
+          --project=${{ matrix.browser }}-desktop
+          --project=${{ matrix.browser }}-small
+
+      - name: Upload public shard blob report
+        if: ${{ !cancelled() && (steps.public-tests.outcome == 'success' || steps.public-tests.outcome == 'failure') }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: public-blob-report-${{ github.run_id }}-d${{ needs.deploy.outputs.deploy_attempt }}-${{ matrix.browser }}-a${{ github.run_attempt }}
+          path: public-blob-report
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Upload public shard failure traces and screenshots
+        if: ${{ !cancelled() && (steps.public-tests.outcome == 'success' || steps.public-tests.outcome == 'failure') }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: public-test-results-${{ github.run_id }}-d${{ needs.deploy.outputs.deploy_attempt }}-${{ matrix.browser }}-a${{ github.run_attempt }}
+          path: public-test-results
+          if-no-files-found: ignore
+          retention-days: 3
+
+  verify-public-report:
+    name: Verify the published Forwarded tool
+    needs: [deploy, verify-public]
+    if: ${{ always() && needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
     env:
       CI: "true"
     steps:
@@ -203,14 +482,47 @@ jobs:
       - name: Install the exact JavaScript dependency graph
         run: vp install --frozen-lockfile
 
-      - name: Install the specified browsers
-        run: pnpm exec playwright install --with-deps chromium firefox
+      - name: Download public shard blob reports for this deployment
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: public-blob-report-${{ github.run_id }}-d${{ needs.deploy.outputs.deploy_attempt }}-*
+          path: downloaded-public-blobs
+          merge-multiple: false
 
-      - name: Exercise the existing public Pages destination
-        run: pnpm exec playwright test --config playwright.public.config.ts
+      - name: Download public shard failure traces and screenshots for this deployment
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: public-test-results-${{ github.run_id }}-d${{ needs.deploy.outputs.deploy_attempt }}-*
+          path: downloaded-public-test-results
+          merge-multiple: false
+
+      - name: Select the latest report for each public browser suite and verify completeness
+        id: select-public-reports
+        run: |
+          node scripts/select-shard-reports.mjs \
+            --blob-source downloaded-public-blobs \
+            --results-source downloaded-public-test-results \
+            --blob-dest selected-public-blobs \
+            --results-dest public-test-results \
+            --blob-prefix "public-blob-report-${{ github.run_id }}-d${{ needs.deploy.outputs.deploy_attempt }}-" \
+            --results-prefix "public-test-results-${{ github.run_id }}-d${{ needs.deploy.outputs.deploy_attempt }}-" \
+            --expected "chromium,firefox" \
+            --max-attempt "${{ github.run_attempt }}" \
+            --require-complete "${{ needs.verify-public.result == 'success' }}"
+          shopt -s nullglob
+          blobs=(selected-public-blobs/*.zip)
+          if (( ${#blobs[@]} > 0 )); then
+            echo "has_report=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_report=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Merge public reports into a unified HTML report
+        if: steps.select-public-reports.outputs.has_report == 'true'
+        run: pnpm exec playwright merge-reports --config=playwright.public.config.ts ./selected-public-blobs
 
       - name: Preserve public operation screenshots and traces
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.select-public-reports.outputs.has_report == 'true' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: public-browser-report-${{ github.run_id }}-${{ github.run_attempt }}
@@ -219,3 +531,9 @@ jobs:
             public-test-results
           if-no-files-found: error
           retention-days: 14
+
+      - name: Require both public browser suites to pass
+        if: ${{ needs.verify-public.result != 'success' }}
+        run: |
+          echo "One or more public verification browser suites failed (result: ${{ needs.verify-public.result }})." >&2
+          exit 1

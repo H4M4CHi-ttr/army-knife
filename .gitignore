@@ -12,6 +12,10 @@ target/
 crates/*/target/
 playwright-report/
 test-results/
+blob-report/
+public-playwright-report/
+public-test-results/
+public-blob-report/
 coverage/
 .DS_Store
 __pycache__/

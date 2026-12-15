@@ -1,18 +1,24 @@
+import { availableParallelism } from "node:os";
 import { defineConfig } from "@playwright/test";
+
+const ciWorkers = Math.max(2, Math.min(4, availableParallelism()));
+const blobReportName = process.env.PLAYWRIGHT_BLOB_OUTPUT_NAME;
 
 export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
-  workers: process.env.CI ? 2 : undefined,
+  workers: process.env.CI ? ciWorkers : undefined,
   timeout: 45_000,
   expect: { timeout: 10_000 },
-  reporter: [
-    ["list"],
-    ["html", { outputFolder: "playwright-report", open: "never" }],
-    ...(process.env.CI ? [["github"] as const] : []),
-  ],
+  reporter: blobReportName
+    ? [["list"], ["blob", { outputDir: "blob-report", fileName: blobReportName }]]
+    : [
+        ["list"],
+        ["html", { outputFolder: "playwright-report", open: "never" }],
+        ...(process.env.CI ? [["github"] as const] : []),
+      ],
   use: {
     baseURL: "http://127.0.0.1:4173/army-knife/",
     locale: "en-US",
