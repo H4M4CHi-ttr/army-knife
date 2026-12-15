@@ -455,6 +455,33 @@ describe("App integration with real local tools", () => {
     expect(rows()).toEqual([]);
   });
 
+  it("steps across a drop-frame boundary and rejects skipped labels on the Vapor route", async () => {
+    const wrapper = await mountPage(toolPath("en", "frame-timecode"));
+    await expectElement(wrapper, "#frame-timecode-input");
+    const position = wrapper.get<HTMLInputElement>("#frame-timecode-input");
+    const output = () => wrapper.get('[data-testid="frame-output"]').text();
+    await position.setValue("671");
+    expect(output()).toBe("00:00:27:23");
+    expect(wrapper.get('[data-testid="frame-ordinal"]').text()).toBe("672");
+    await wrapper.get('[data-testid="frame-sample"]').trigger("click");
+    expect(output()).toBe("00:00:59;29");
+    await wrapper.get('[data-testid="frame-next"]').trigger("click");
+    expect(output()).toBe("00:01:00;02");
+    await position.setValue("00:01:00;00");
+    expect(wrapper.find('[data-testid="frame-result"]').exists()).toBe(false);
+    expect(wrapper.get('[role="alert"]').text()).toContain("skipped");
+    await position.setValue("00:01:00;02");
+    expect(output()).toBe("1800");
+    await wrapper.get('[data-testid="frame-previous"]').trigger("click");
+    expect(position.element.value).toBe("00:00:59;29");
+    expect(output()).toBe("1799");
+    await wrapper.get("#frame-rate").setValue("29.97 NDF");
+    expect(wrapper.get('[role="alert"]').text()).toContain("HH:MM:SS:FF");
+    await wrapper.get('[data-testid="frame-clear"]').trigger("click");
+    expect(position.element.value).toBe("");
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+  });
+
   it("checks WebVTT timing through the Vapor route and clears invalidated ranges", async () => {
     const wrapper = await mountPage(toolPath("en", "webvtt"));
     await expectElement(wrapper, "#webvtt-input");

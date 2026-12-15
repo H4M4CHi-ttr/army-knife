@@ -22,6 +22,7 @@ import { mcpToolsListGuide } from "./mcp-tools-list-guide.ts";
 import { pgBindGuide } from "./pg-bind-guide.ts";
 import { lspPositionGuide } from "./lsp-position-guide.ts";
 import { gitMailmapGuide } from "./git-mailmap-guide.ts";
+import { frameTimecodeGuide } from "./frame-timecode-guide.ts";
 import { webVttGuide } from "./webvtt-guide.ts";
 import { pgSequenceGuide } from "./pg-sequence-guide.ts";
 import { pgLsnGuide } from "./pg-lsn-guide.ts";
@@ -225,6 +226,7 @@ export const toolGuides = {
   "pg-bind": pgBindGuide,
   "lsp-position": lspPositionGuide,
   "git-mailmap": gitMailmapGuide,
+  "frame-timecode": frameTimecodeGuide,
   webvtt: webVttGuide,
   "pg-sequence": pgSequenceGuide,
   "pg-lsn": pgLsnGuide,

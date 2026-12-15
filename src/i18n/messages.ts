@@ -22,6 +22,7 @@ import { mcpToolsListMessages } from "./mcp-tools-list.ts";
 import { pgBindMessages } from "./pg-bind.ts";
 import { lspPositionMessages } from "./lsp-position.ts";
 import { gitMailmapMessages } from "./git-mailmap.ts";
+import { frameTimecodeMessages } from "./frame-timecode.ts";
 import { webVttMessages } from "./webvtt.ts";
 import { pgSequenceMessages } from "./pg-sequence.ts";
 import { pgLsnMessages } from "./pg-lsn.ts";
@@ -101,6 +102,7 @@ export const messages = {
     ...pgBindMessages.en,
     ...lspPositionMessages.en,
     ...gitMailmapMessages.en,
+    ...frameTimecodeMessages.en,
     ...webVttMessages.en,
     ...pgSequenceMessages.en,
     ...pgLsnMessages.en,
@@ -173,6 +175,7 @@ export const messages = {
     ...pgBindMessages.ja,
     ...lspPositionMessages.ja,
     ...gitMailmapMessages.ja,
+    ...frameTimecodeMessages.ja,
     ...webVttMessages.ja,
     ...pgSequenceMessages.ja,
     ...pgLsnMessages.ja,
@@ -245,6 +248,7 @@ export const messages = {
     ...pgBindMessages["zh-CN"],
     ...lspPositionMessages["zh-CN"],
     ...gitMailmapMessages["zh-CN"],
+    ...frameTimecodeMessages["zh-CN"],
     ...webVttMessages["zh-CN"],
     ...pgSequenceMessages["zh-CN"],
     ...pgLsnMessages["zh-CN"],
@@ -317,6 +321,7 @@ export const messages = {
     ...pgBindMessages["zh-TW"],
     ...lspPositionMessages["zh-TW"],
     ...gitMailmapMessages["zh-TW"],
+    ...frameTimecodeMessages["zh-TW"],
     ...webVttMessages["zh-TW"],
     ...pgSequenceMessages["zh-TW"],
     ...pgLsnMessages["zh-TW"],
@@ -389,6 +394,7 @@ export const messages = {
     ...pgBindMessages.ko,
     ...lspPositionMessages.ko,
     ...gitMailmapMessages.ko,
+    ...frameTimecodeMessages.ko,
     ...webVttMessages.ko,
     ...pgSequenceMessages.ko,
     ...pgLsnMessages.ko,
