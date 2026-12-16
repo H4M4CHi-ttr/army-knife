@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.hreflang.name": "HTML hreflang pair inspector",
@@ -241,4 +241,4 @@ const ko: Messages = {
   "errors.HREFLANG_ATTRIBUTE_LIMIT": "디코딩된 속성이 바이트 제한을 넘었습니다. 보고서를 생성하지 않았습니다.",
 };
 
-export const hreflangMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const hreflangMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

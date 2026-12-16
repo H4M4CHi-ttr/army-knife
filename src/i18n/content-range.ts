@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.content-range.name": "HTTP Content-Range inspector",
@@ -116,4 +116,4 @@ const ko: Messages = {
   "errors.CONTENT_RANGE_DIGITS": "각 십진수는 선행 0을 포함해 ASCII 숫자 40자리 이하여야 합니다.",
   "errors.CONTENT_RANGE_BOUNDS": "마지막 오프셋은 첫 오프셋 이상이어야 합니다. 알려진 전체 길이는 마지막 오프셋보다 커야 합니다.",
 };
-export const contentRangeMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const contentRangeMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

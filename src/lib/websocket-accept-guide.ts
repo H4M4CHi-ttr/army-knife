@@ -1,9 +1,9 @@
-import type { ToolGuide } from "./tool-guides";
-import type { Locale } from "./preferences";
+import type { ToolGuide } from "./guide-schema.ts";
+import type { CoreLocale } from "./locales.ts";
 import { websocketAcceptMessages } from "../i18n/websocket-accept.ts";
 import { WEBSOCKET_ACCEPT_SAMPLE } from "./tools/websocket-accept-sample.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = websocketAcceptMessages[locale];
   return {
     introduction: m["tool.websocket-accept.description"],
@@ -15,4 +15,4 @@ function guide(locale: Locale): ToolGuide {
 }
 export const websocketAcceptGuide = {
   en: guide("en"), ja: guide("ja"), "zh-CN": guide("zh-CN"), "zh-TW": guide("zh-TW"), ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

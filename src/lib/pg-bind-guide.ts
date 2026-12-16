@@ -1,9 +1,9 @@
 import { pgBindMessages } from "../i18n/pg-bind.ts";
-import type { Locale } from "./preferences";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 import { PG_BIND_SAMPLE } from "./tools/pg-bind.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = pgBindMessages[locale];
   return {
     introduction: m["tool.pg-bind.description"],
@@ -16,4 +16,4 @@ function guide(locale: Locale): ToolGuide {
 
 export const pgBindGuide = {
   en: guide("en"), ja: guide("ja"), "zh-CN": guide("zh-CN"), "zh-TW": guide("zh-TW"), ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

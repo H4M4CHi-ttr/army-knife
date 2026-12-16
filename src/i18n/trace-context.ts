@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.trace-context.name": "W3C Trace Context inspector",
@@ -161,4 +161,4 @@ const ko: Messages = {
   "errors.TRACE_STATE_SYNTAX": "고유한 소문자 키와 비어 있지 않은 출력 가능한 ASCII 값 (각각 256자 이하)을 확인하세요. 잘못된 테넌트 키, 값 안의 등호/쉼표/탭 또는 등호 앞 공백은 지원하지 않습니다. 부분 보고서는 반환하지 않습니다.",
   "errors.TRACE_STATE_MEMBERS": "빈 항목을 포함하여 쉼표로 구분된 32칸까지만 허용됩니다. 잘라내거나 부분 보고서를 표시하지 않습니다.",
 };
-export const traceContextMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const traceContextMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

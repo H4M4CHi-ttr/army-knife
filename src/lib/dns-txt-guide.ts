@@ -1,9 +1,9 @@
-import type { ToolGuide } from "./tool-guides";
-import type { Locale } from "./preferences";
+import type { ToolGuide } from "./guide-schema.ts";
+import type { CoreLocale } from "./locales.ts";
 import { dnsTxtMessages } from "../i18n/dns-txt.ts";
 import { DNS_TXT_SAMPLE_TEXT } from "./tools/dns-txt-sample.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = dnsTxtMessages[locale];
   return {
     introduction: m["tool.dns-txt.description"],
@@ -15,4 +15,4 @@ function guide(locale: Locale): ToolGuide {
 }
 export const dnsTxtGuide = {
   en: guide("en"), ja: guide("ja"), "zh-CN": guide("zh-CN"), "zh-TW": guide("zh-TW"), ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

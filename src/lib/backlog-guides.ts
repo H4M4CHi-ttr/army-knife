@@ -1,5 +1,5 @@
-import type { Locale } from "./locales";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 import { backlogCopy } from "../i18n/backlog.ts";
 import type { BacklogKind } from "./tools/backlog-core";
 
@@ -16,7 +16,7 @@ const exampleInput: Record<BacklogKind, string> = {
   "pg-dsn": "postgresql://user:example@localhost:5432/app?sslmode=require",
 };
 
-const instructions: Record<Locale, readonly [string, string]> = {
+const instructions: Record<CoreLocale, readonly [string, string]> = {
   en: ["Paste the synthetic example or enter a file; adjust tool-specific options if available.",
     "Inspect counts, row previews, warnings, and explicitly copy or download the generated report. No API requests occur."],
   ja: ["例を読み込むかテキスト・ファイルを入力し、必要なら各ツールのオプションを変更します。",
@@ -29,12 +29,12 @@ const instructions: Record<Locale, readonly [string, string]> = {
     "집계, 행 미리 보기, 주의 사항을 확인한 뒤 결과를 직접 복사하거나 저장합니다. API를 호출하지 않습니다."],
 };
 
-export const backlogGuides: Record<BacklogKind, Record<Locale, ToolGuide>> =
+export const backlogGuides: Record<BacklogKind, Record<CoreLocale, ToolGuide>> =
   Object.fromEntries(
     (Object.keys(exampleInput) as BacklogKind[]).map(id => [
       id,
       Object.fromEntries(
-        (Object.keys(instructions) as Locale[]).map(locale => {
+        (Object.keys(instructions) as CoreLocale[]).map(locale => {
           const [name, description, hint] = backlogCopy[locale][id];
           return [locale, {
             introduction: description,
@@ -57,4 +57,4 @@ export const backlogGuides: Record<BacklogKind, Record<Locale, ToolGuide>> =
         }),
       ),
     ]),
-  ) as unknown as Record<BacklogKind, Record<Locale, ToolGuide>>;
+  ) as unknown as Record<BacklogKind, Record<CoreLocale, ToolGuide>>;

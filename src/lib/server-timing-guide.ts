@@ -1,8 +1,8 @@
-import type { ToolGuide } from "./tool-guides";
-import type { Locale } from "./preferences";
+import type { ToolGuide } from "./guide-schema.ts";
+import type { CoreLocale } from "./locales.ts";
 import { serverTimingMessages } from "../i18n/server-timing.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const messages = serverTimingMessages[locale];
   return {
     introduction: messages["tool.server-timing.description"],
@@ -15,4 +15,4 @@ function guide(locale: Locale): ToolGuide {
 export const serverTimingGuide = {
   en: guide("en"), ja: guide("ja"), "zh-CN": guide("zh-CN"),
   "zh-TW": guide("zh-TW"), ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

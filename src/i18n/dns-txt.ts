@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.dns-txt.name": "DNS TXT split / restore",
@@ -126,4 +126,4 @@ const ko: Messages = {
   "errors.DNS_TXT_COUNT_LIMIT": "빈 조각을 포함해 64개 이하로 입력하세요.",
   "errors.DNS_TXT_DATA_LIMIT": "연결 데이터가 도구의 8 KiB 한도를 초과합니다.",
 };
-export const dnsTxtMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const dnsTxtMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

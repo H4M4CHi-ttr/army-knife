@@ -1,9 +1,9 @@
 import { objectFitMessages } from "../i18n/object-fit.ts";
-import type { Locale } from "./preferences";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 import { sample } from "./tools/object-fit.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = objectFitMessages[locale];
   const { width, height, boxWidth, boxHeight } = sample;
   return {
@@ -17,4 +17,4 @@ function guide(locale: Locale): ToolGuide {
 
 export const objectFitGuide = {
   en: guide("en"), ja: guide("ja"), "zh-CN": guide("zh-CN"), "zh-TW": guide("zh-TW"), ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

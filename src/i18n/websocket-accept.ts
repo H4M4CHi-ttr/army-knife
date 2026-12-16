@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.websocket-accept.name": "WebSocket Accept calculator",
@@ -131,4 +131,4 @@ const ko: Messages = {
   "errors.WS_ACCEPT_CRYPTO": "네이티브 SHA-1을 사용할 수 없거나 실패했습니다. 보안 컨텍스트의 지원 브라우저에서 다시 시도하세요.",
   "errors.WS_ACCEPT_TIMEOUT": "로컬 계산이 5초 안에 끝나지 않아 늦은 결과를 버렸습니다. 다시 시도하면 새로 계산합니다.",
 };
-export const websocketAcceptMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const websocketAcceptMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

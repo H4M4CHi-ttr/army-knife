@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.etag.name": "ETag precondition inspector",
@@ -258,4 +258,4 @@ export const etagMessages = {
     "errors.ETAG_LIMIT": "ETag 한도 초과: 조건당 태그64개, 빈 요소64개 또는 태그당 UTF-8 512바이트입니다.",
     "errors.ETAG_METHOD": "GET, HEAD, POST, PUT, PATCH, DELETE만 모델링합니다."
   },
-} satisfies Record<Locale, Record<keyof typeof en, string>>;
+} satisfies Record<CoreLocale, Record<keyof typeof en, string>>;

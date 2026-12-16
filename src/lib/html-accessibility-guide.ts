@@ -1,5 +1,5 @@
-import type { Locale } from "./locales";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 
 const sample = `<main>
   <h1>Profile</h1>
@@ -80,4 +80,4 @@ export const htmlAccessibilityGuide = {
       "입력은 64 KiB로 제한되며 최대 요소 10,000개를 스캔하고 결과 500개를 반환합니다. 상한에 도달하면 불완전한 결과로 표시합니다. 입력은 메모리에만 있으며 전송·저장·실행하거나 URL에 넣지 않습니다.",
     ],
   },
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

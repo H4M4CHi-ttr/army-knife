@@ -1,5 +1,5 @@
-import type { ToolGuide } from "./tool-guides";
-import type { Locale } from "./preferences";
+import type { ToolGuide } from "./guide-schema.ts";
+import type { CoreLocale } from "./locales.ts";
 import { pkceMessages } from "../i18n/pkce.ts";
 
 const exampleInput = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk";
@@ -70,4 +70,4 @@ export const pkceGuide = {
       pkceMessages.ko["pkce.security"], pkceMessages.ko["pkce.sampleNote"],
     ],
   },
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

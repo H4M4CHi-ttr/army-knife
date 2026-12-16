@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.git-branch.name": "Git branch name checker",
@@ -135,4 +135,4 @@ const ko: Messages = {
   "errors.GIT_BRANCH_COUNT": "이름 1–128개를 입력하세요. 빈 이름은 JSON 빈 문자열로 표시합니다.", "errors.GIT_BRANCH_UNICODE": "올바른 Unicode 스칼라 텍스트를 사용하세요. 고립 UTF-16 서로게이트는 UTF-8 이름을 나타낼 수 없습니다.",
   "errors.GIT_BRANCH_NAME_LIMIT": "디코딩한 이름당 UTF-8 512바이트 이하여야 합니다.", "errors.GIT_BRANCH_OUTPUT_LIMIT": "전체 JSON이 128 KiB를 초과합니다. 입력을 줄이세요.",
 };
-export const gitBranchMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const gitBranchMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

@@ -1,5 +1,5 @@
-import type { ToolGuide } from "./tool-guides";
-import type { Locale } from "./preferences";
+import type { ToolGuide } from "./guide-schema.ts";
+import type { CoreLocale } from "./locales.ts";
 import { jsonPatchMessages } from "../i18n/json-patch.ts";
 import {
   JSON_PATCH_EXAMPLE_RESULT,
@@ -7,7 +7,7 @@ import {
   JSON_PATCH_TARGET_SAMPLE,
 } from "./tools/json-patch-sample.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = jsonPatchMessages[locale];
   return {
     introduction: m["jsonPatch.introduction"],
@@ -24,4 +24,4 @@ export const jsonPatchGuide = {
   "zh-CN": guide("zh-CN"),
   "zh-TW": guide("zh-TW"),
   ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

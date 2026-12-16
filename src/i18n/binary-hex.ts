@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.binary-hex.name": "Hex dump / binary viewer",
@@ -206,4 +206,4 @@ const ko: Messages = {
   "errors.BINARY_HEX_READ": "바이트 범위를 읽을 수 없습니다. 파일을 다시 선택하거나 오프셋으로 다시 이동하세요.",
 };
 
-export const binaryHexMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const binaryHexMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

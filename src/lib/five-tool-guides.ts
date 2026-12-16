@@ -1,5 +1,5 @@
-import type { Locale } from "./locales";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 
 type FiveToolId = "timestamp" | "jwt" | "ids" | "password" | "og-tags";
 type GuideCopy = { introduction: string; steps: [string, string]; exampleResult: string; limits: string };
@@ -10,7 +10,7 @@ const examples: Record<FiveToolId, string> = {
   password: "Length: 24 / Count: 5 / a-z + A-Z + 0-9",
   "og-tags": "Title: Example & Demo\nURL: https://example.com/\nDescription: A local preview",
 };
-const copy: Record<Locale, Record<FiveToolId, GuideCopy>> = {
+const copy: Record<CoreLocale, Record<FiveToolId, GuideCopy>> = {
   en: {
     timestamp: {
       introduction: "Convert RFC 3339 instants, signed Unix epoch seconds and Unix milliseconds without making network requests.",
@@ -177,7 +177,7 @@ export const fiveToolGuides = Object.fromEntries(
   (Object.keys(examples) as FiveToolId[]).map((id) => [
     id,
     Object.fromEntries(
-      (Object.keys(copy) as Locale[]).map((locale) => {
+      (Object.keys(copy) as CoreLocale[]).map((locale) => {
         const details = copy[locale][id];
         const guide: ToolGuide = {
           introduction: details.introduction,
@@ -188,6 +188,6 @@ export const fiveToolGuides = Object.fromEntries(
         };
         return [locale, guide];
       }),
-    ) as Record<Locale, ToolGuide>,
+    ) as Record<CoreLocale, ToolGuide>,
   ]),
-) as Record<FiveToolId, Record<Locale, ToolGuide>>;
+) as Record<FiveToolId, Record<CoreLocale, ToolGuide>>;
