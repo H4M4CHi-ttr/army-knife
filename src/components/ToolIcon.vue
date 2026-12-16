@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+  Calculator,
   TableProperties,
   Logs,
   Combine,
@@ -63,6 +64,7 @@ const icons = {
   "pg-identifier": CaseSensitive,
   "mcp-tools-list": TableProperties,
   "pg-bind": CaseSensitive,
+  "pg-numeric": Calculator,
   "pg-sequence": Ruler,
   "pg-lsn": GitCompareArrows,
   forwarded: Workflow,

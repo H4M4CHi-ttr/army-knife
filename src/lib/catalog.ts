@@ -24,6 +24,7 @@ export type ToolId =
   | "dns-txt"
   | "mcp-tools-list"
   | "pg-bind"
+  | "pg-numeric"
   | "pg-sequence"
   | "pg-identifier"
   | "pg-lsn"
@@ -168,6 +169,8 @@ export const tools: readonly ToolDefinition[] = [
     keywords: "mcp model context protocol tools/list jsonrpc snapshot tool list schema required compare ツール一覧 工具列表 工具清單 도구 목록", color: "green" },
   { id: "pg-bind", category: "data", wasm: false, devtoys: false,
     keywords: "postgres postgresql sql bind prepared statement positional placeholder バインド 绑定 繫結 바인드", color: "green" },
+  { id: "pg-numeric", category: "data", wasm: false, devtoys: false,
+    keywords: "postgres postgresql numeric decimal precision scale rounding overflow 桁あふれ 精度 丸め スケール 舍入 溢出 捨入 溢位 정밀도 반올림 오버플로", color: "green" },
   { id: "pg-sequence", category: "data", wasm: false, devtoys: false,
     keywords: "pg_sequences sequence headroom exhaustion nextval identity serial increment cycle last_value シーケンス 残量 枯渇 序列 余量 餘量 시퀀스 잔여량", color: "green" },
   { id: "pg-identifier", category: "data", wasm: false, devtoys: false,
