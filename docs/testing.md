@@ -1,5 +1,15 @@
 # Testing and deployment
 
+## PostgreSQL NUMERIC preview (2026-12-17 JST)
+
+Unit tests cover exact decimal arithmetic, both signs, ties, carries,
+negative scales, scales above precision, extreme limits and invalid input.
+The Vapor route checks that edits update the copy action and remove stale
+results. Browser checks cover five languages, both themes, narrow and wide
+layouts, keyboard input, paste rejection, search, copy, reload and local
+requests. The Pages smoke test checks overflow and recovery by increasing
+precision. [Examples and limits](pg-numeric.md).
+
 ## Frame and timecode converter (2026-12-16 JST)
 
 The unit suite checks both directions, exact-rate elapsed time, the first

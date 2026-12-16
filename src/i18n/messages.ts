@@ -24,6 +24,7 @@ import { lspPositionMessages } from "./lsp-position.ts";
 import { gitMailmapMessages } from "./git-mailmap.ts";
 import { frameTimecodeMessages } from "./frame-timecode.ts";
 import { webVttMessages } from "./webvtt.ts";
+import { pgNumericMessages } from "./pg-numeric.ts";
 import { pgSequenceMessages } from "./pg-sequence.ts";
 import { pgLsnMessages } from "./pg-lsn.ts";
 import { forwardedMessages } from "./forwarded.ts";
@@ -104,6 +105,7 @@ export const messages = {
     ...gitMailmapMessages.en,
     ...frameTimecodeMessages.en,
     ...webVttMessages.en,
+    ...pgNumericMessages.en,
     ...pgSequenceMessages.en,
     ...pgLsnMessages.en,
     ...chromeTraceMessages.en,
@@ -177,6 +179,7 @@ export const messages = {
     ...gitMailmapMessages.ja,
     ...frameTimecodeMessages.ja,
     ...webVttMessages.ja,
+    ...pgNumericMessages.ja,
     ...pgSequenceMessages.ja,
     ...pgLsnMessages.ja,
     ...chromeTraceMessages.ja,
@@ -250,6 +253,7 @@ export const messages = {
     ...gitMailmapMessages["zh-CN"],
     ...frameTimecodeMessages["zh-CN"],
     ...webVttMessages["zh-CN"],
+    ...pgNumericMessages["zh-CN"],
     ...pgSequenceMessages["zh-CN"],
     ...pgLsnMessages["zh-CN"],
     ...chromeTraceMessages["zh-CN"],
@@ -323,6 +327,7 @@ export const messages = {
     ...gitMailmapMessages["zh-TW"],
     ...frameTimecodeMessages["zh-TW"],
     ...webVttMessages["zh-TW"],
+    ...pgNumericMessages["zh-TW"],
     ...pgSequenceMessages["zh-TW"],
     ...pgLsnMessages["zh-TW"],
     ...chromeTraceMessages["zh-TW"],
@@ -396,6 +401,7 @@ export const messages = {
     ...gitMailmapMessages.ko,
     ...frameTimecodeMessages.ko,
     ...webVttMessages.ko,
+    ...pgNumericMessages.ko,
     ...pgSequenceMessages.ko,
     ...pgLsnMessages.ko,
     ...chromeTraceMessages.ko,

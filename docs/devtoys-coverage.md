@@ -1,5 +1,12 @@
 # DevToys overlap policy
 
+## PostgreSQL NUMERIC preview (2026-12-17 JST)
+
+The [bundled DevToys tools](https://devtoys.app/) do not include a preview
+of PostgreSQL decimal rounding and overflow. Army Knife's existing PostgreSQL
+tools handle other tasks such as binding parameters and estimating sequence
+capacity. This tool defaults **on**. [Examples and limits](pg-numeric.md).
+
 ## Frame and timecode converter (2026-12-16 JST)
 
 The [default DevToys catalog](https://devtoys.app/) lists date and number-base

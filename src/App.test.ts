@@ -455,6 +455,34 @@ describe("App integration with real local tools", () => {
     expect(rows()).toEqual([]);
   });
 
+  it("recomputes NUMERIC after precision, scale and value changes on the Vapor route", async () => {
+    const wrapper = await mountPage(toolPath("en", "pg-numeric"));
+    await expectElement(wrapper, "#pg-numeric-value");
+    const value = wrapper.get<HTMLInputElement>("#pg-numeric-value");
+    const precision = wrapper.get<HTMLInputElement>("#pg-numeric-precision");
+    const scale = wrapper.get<HTMLInputElement>("#pg-numeric-scale");
+    const output = () => wrapper.get('[data-testid="pg-numeric-output"]').text();
+    const hasCopy = () => wrapper.find('[data-testid="pg-numeric-result"] button').exists();
+    await wrapper.get('[data-testid="pg-numeric-sample"]').trigger("click");
+    expect(output()).toBe("1000.00");
+    expect(hasCopy()).toBe(false);
+    await precision.setValue("6");
+    expect(hasCopy()).toBe(true);
+    await scale.setValue("-3");
+    await value.setValue("-98500");
+    expect(output()).toBe("-99000");
+    await scale.setValue("1001");
+    expect(wrapper.get('[role="alert"]').text()).toContain("−1000");
+    expect(wrapper.find('[data-testid="pg-numeric-result"]').exists()).toBe(false);
+    await scale.setValue("0");
+    expect(output()).toBe("-98500");
+    await wrapper.get('[data-testid="pg-numeric-clear"]').trigger("click");
+    expect(value.element.value).toBe("");
+    expect(precision.element.value).toBe("5");
+    expect(scale.element.value).toBe("2");
+    expect(wrapper.find('[data-testid="pg-numeric-result"]').exists()).toBe(false);
+  });
+
   it("steps across a drop-frame boundary and rejects skipped labels on the Vapor route", async () => {
     const wrapper = await mountPage(toolPath("en", "frame-timecode"));
     await expectElement(wrapper, "#frame-timecode-input");
