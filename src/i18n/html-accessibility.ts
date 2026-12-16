@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/locales";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.html-accessibility.name": "HTML accessibility checker",
@@ -170,4 +170,4 @@ const ko: Record<keyof typeof en, string> = {
   "htmlA11y.rule.heading-level-skip": "제목 수준이 {detail}처럼 건너뜁니다. 문서 개요를 검토하세요.",
 };
 
-export const htmlAccessibilityMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Record<keyof typeof en, string>>;
+export const htmlAccessibilityMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Record<keyof typeof en, string>>;

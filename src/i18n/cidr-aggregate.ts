@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 const en = {
   "tool.cidr-aggregate.name": "CIDR aggregation",
   "tool.cidr-aggregate.description": "Collapse a recorded prefix list into the smallest equivalent set without widening its address coverage.",
@@ -99,4 +99,4 @@ const ko: Messages = {
   "errors.CIDR_AGGREGATE_CIDR": "명시적인 십진 프리픽스가 있는 올바른 IPv4 또는 IPv6 CIDR을 ASCII 64자 이내로 입력하세요. 공백, zone, 대괄호, 넷마스크나 원시 구간은 제외하세요.",
   "errors.CIDR_AGGREGATE_HOST_BITS": "이 항목에 호스트 비트가 설정되어 있습니다. 네트워크 주소를 사용하세요. 자동 마스킹이나 부분 결과를 제공하지 않습니다.", "errors.CIDR_AGGREGATE_MIXED": "목록에 IPv4 또는 IPv6만 사용하세요. 매핑 IPv6도 IPv6이며 부분 결과는 출력하지 않습니다.", "errors.CIDR_AGGREGATE_OUTPUT_LIMIT": "전체 결과가 프리픽스 128개, JSON 128 KiB 또는 텍스트 8 KiB를 초과합니다. 부분 결과는 출력하지 않습니다.",
 };
-export const cidrAggregateMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const cidrAggregateMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

@@ -1,9 +1,9 @@
-import type { ToolGuide } from "./tool-guides";
-import type { Locale } from "./preferences";
+import type { ToolGuide } from "./guide-schema.ts";
+import type { CoreLocale } from "./locales.ts";
 import { pgLsnMessages } from "../i18n/pg-lsn.ts";
 import { PG_LSN_SAMPLE } from "./tools/pg-lsn-sample.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = pgLsnMessages[locale];
   return {
     introduction: m["tool.pg-lsn.description"],
@@ -15,4 +15,4 @@ function guide(locale: Locale): ToolGuide {
 }
 export const pgLsnGuide = {
   en: guide("en"), ja: guide("ja"), "zh-CN": guide("zh-CN"), "zh-TW": guide("zh-TW"), ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

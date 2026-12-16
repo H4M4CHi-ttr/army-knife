@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "pgIdentifier.guide": "Compare names from a migration plan for tables, indexes or constraints. A difference near the end of a long name can disappear when PostgreSQL clips it.",
@@ -177,4 +177,4 @@ const ko: Messages = {
   "pgIdentifier.privacy": "이름과 결과는 브라우저 메모리에만 남습니다. 페이지를 나가거나 새로 고치면 사라집니다.",
 };
 
-export const pgIdentifierMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const pgIdentifierMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

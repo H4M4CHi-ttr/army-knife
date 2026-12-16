@@ -1,4 +1,5 @@
 import { tools, type ToolDefinition } from "../catalog";
+import { LOCALES, type Locale } from "../locales";
 import { messages } from "../../i18n/messages";
 import { searchIntents, type SearchIntentMap } from "./intents";
 
@@ -36,7 +37,17 @@ const WORDS = /[\p{Script=Latin}\p{N}]+|[\p{Script=Han}\p{Script=Hiragana}\p{Scr
 const NON_LATIN = /[^\p{Script=Latin}\p{N}]/u;
 
 function normalize(text: string): string {
-  return text.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
+  return text
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\p{Script=Latin}\p{M}]+/gu, (segment) =>
+      // Fold Latin diacritics, Vietnamese đ, and German ß without affecting Japanese voicing marks.
+      /^\p{Script=Latin}/u.test(segment)
+        ? segment.normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d").replace(/ß/g, "ss")
+        : segment,
+    )
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
+    .trim();
 }
 
 function terms(text: string): Set<string> {
@@ -162,9 +173,9 @@ export function createToolSearch(
 
 export const searchTools = createToolSearch(
   tools,
-  Object.entries(searchIntents).map(([language, intents]) => ({
+  LOCALES.map((language) => ({
     language,
-    intents,
-    labels: messages[language as keyof typeof messages] as Readonly<Record<string, unknown>>,
+    intents: (searchIntents as Partial<Record<Locale, SearchIntentMap>>)[language] ?? {},
+    labels: messages[language] as Readonly<Record<string, unknown>>,
   })),
 );

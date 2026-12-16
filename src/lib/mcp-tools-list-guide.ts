@@ -1,9 +1,9 @@
 import { mcpToolsListMessages } from "../i18n/mcp-tools-list.ts";
-import type { Locale } from "./preferences";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 import { MCP_TOOLS_LIST_SAMPLES } from "./tools/mcp-tools-list-sample.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = mcpToolsListMessages[locale];
   return {
     introduction: m["mcpToolsList.privacy"],
@@ -16,4 +16,4 @@ function guide(locale: Locale): ToolGuide {
 
 export const mcpToolsListGuide = {
   en: guide("en"), ja: guide("ja"), "zh-CN": guide("zh-CN"), "zh-TW": guide("zh-TW"), ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

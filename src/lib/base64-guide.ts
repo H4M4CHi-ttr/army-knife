@@ -1,5 +1,5 @@
-import type { Locale } from "./locales";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 
 export const base64Guide = {
   ja: {
@@ -77,4 +77,4 @@ export const base64Guide = {
       "짝이 없는 UTF-16 서로게이트는 거부합니다. 긴 입력은 취소 가능한 Worker에서 최대 5초 처리합니다. 입력을 저장하거나 전송하지 않습니다.",
     ],
   },
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

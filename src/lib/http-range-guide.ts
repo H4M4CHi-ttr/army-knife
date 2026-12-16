@@ -1,9 +1,9 @@
-import type { ToolGuide } from "./tool-guides";
-import type { Locale } from "./preferences";
+import type { ToolGuide } from "./guide-schema.ts";
+import type { CoreLocale } from "./locales.ts";
 import { httpRangeMessages } from "../i18n/http-range.ts";
 import { HTTP_RANGE_SAMPLE } from "./tools/http-range.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = httpRangeMessages[locale];
   return {
     introduction: m["tool.http-range.description"],
@@ -15,4 +15,4 @@ function guide(locale: Locale): ToolGuide {
 }
 export const httpRangeGuide = {
   en: guide("en"), ja: guide("ja"), "zh-CN": guide("zh-CN"), "zh-TW": guide("zh-TW"), ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

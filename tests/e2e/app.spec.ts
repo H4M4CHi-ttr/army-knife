@@ -147,7 +147,17 @@ async function screenshot(page: Page, testInfo: TestInfo, name: string): Promise
     for (const table of document.querySelectorAll(".table-scroll")) table.scrollLeft = 0;
   });
   const path = testInfo.outputPath(`${name}.png`);
-  await page.screenshot({ path, fullPage: true, animations: "disabled" });
+  // Firefox rejects full-page screenshots larger than 32,767 device pixels;
+  // fall back to a viewport capture when the full catalog exceeds that ceiling.
+  const fullPage =
+    !testInfo.project.name.startsWith("firefox-") ||
+    (await page.evaluate(() => {
+      const dpr = window.devicePixelRatio || 1;
+      const height = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      const width = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
+      return height * dpr <= 32_000 && width * dpr <= 32_000;
+    }));
+  await page.screenshot({ path, fullPage, animations: "disabled" });
   await testInfo.attach(name, { path, contentType: "image/png" });
 }
 

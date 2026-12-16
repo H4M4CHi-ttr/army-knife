@@ -6,16 +6,24 @@ import { pages, pageTitle, pageDescription, BASE_PATH, SITE_ORIGIN } from "./sta
 import { LOCALES } from "../src/lib/locales.ts";
 import { toolPath, localeHomePath } from "../src/lib/routes.ts";
 
-export function verifyStaticPages(directory = "dist") {
+const WINDOW_SETTINGS = {
+  settings: {
+    disableJavaScriptEvaluation: true,
+    disableJavaScriptFileLoading: true,
+    disableCSSFileLoading: true,
+  },
+};
+
+export async function verifyStaticPages(directory = "dist") {
   const root = resolve(directory);
   const errors = [];
-  const window = new Window({
-    settings: {
-      disableJavaScriptEvaluation: true,
-      disableJavaScriptFileLoading: true,
-      disableCSSFileLoading: true,
-    },
-  });
+  let window = new Window(WINDOW_SETTINGS);
+  let parser = new window.DOMParser();
+  const resetWindow = async () => {
+    await window.happyDOM.close();
+    window = new Window(WINDOW_SETTINGS);
+    parser = new window.DOMParser();
+  };
   const check = (condition, message) => {
     if (!condition) errors.push(message);
   };
@@ -23,7 +31,7 @@ export function verifyStaticPages(directory = "dist") {
     `${SITE_ORIGIN}${page.tool ? toolPath(tag, page.tool) : localeHomePath(tag)}`;
   const pathFile = (path) => join(root, path.slice(BASE_PATH.length), "index.html");
   try {
-    const sitemap = new window.DOMParser().parseFromString(
+    const sitemap = parser.parseFromString(
       readFileSync(join(root, "sitemap.xml"), "utf8"),
       "application/xml",
     );
@@ -31,7 +39,25 @@ export function verifyStaticPages(directory = "dist") {
       sitemap.documentElement.getAttribute("xmlns:xhtml") === "http://www.w3.org/1999/xhtml",
       "Sitemap must declare the XHTML alternate-link namespace.",
     );
-    const locations = [...sitemap.querySelectorAll("loc")].map((element) => element.textContent);
+    const sitemapLinksByLoc = new Map();
+    const locations = [];
+    for (const entry of sitemap.querySelectorAll("url")) {
+      const loc = entry.querySelector("loc")?.textContent;
+      if (loc !== undefined) locations.push(loc);
+      // Inspect namespace-resolved children directly: qualified XML tags are
+      // not reliably returned by Happy DOM's getElementsByTagNameNS lookup.
+      const links = [...entry.children]
+        .filter(
+          (element) =>
+            element.localName === "link" &&
+            element.namespaceURI === "http://www.w3.org/1999/xhtml",
+        )
+        .map((link) => ({
+          hreflang: link.getAttribute("hreflang"),
+          href: link.getAttribute("href"),
+        }));
+      if (loc && !sitemapLinksByLoc.has(loc)) sitemapLinksByLoc.set(loc, links);
+    }
     check(
       locations.length === pages.length && new Set(locations).size === pages.length,
       "Sitemap must list each canonical URL exactly once.",
@@ -41,8 +67,9 @@ export function verifyStaticPages(directory = "dist") {
         JSON.stringify(pages.map((page) => SITE_ORIGIN + page.path).sort()),
       "Sitemap differs from the registered tools and languages.",
     );
+    await resetWindow();
     const inspect = (page, file) => {
-      const document = new window.DOMParser().parseFromString(
+      const document = parser.parseFromString(
         readFileSync(file, "utf8"),
         "text/html",
       );
@@ -66,6 +93,7 @@ export function verifyStaticPages(directory = "dist") {
         alternates.length === LOCALES.length + 1,
         `${page.path}: missing or duplicate language alternatives.`,
       );
+      const sitemapLinks = sitemapLinksByLoc.get(SITE_ORIGIN + page.path) ?? [];
       for (const tag of [...LOCALES, "x-default"]) {
         const target = expectedHref(page, tag === "x-default" ? "en" : tag);
         check(
@@ -78,22 +106,8 @@ export function verifyStaticPages(directory = "dist") {
           existsSync(pathFile(new URL(target).pathname)),
           `${page.path}: language alternative is not a real file.`,
         );
-        const entry = [...sitemap.querySelectorAll("url")].find(
-          (element) => element.querySelector("loc")?.textContent === SITE_ORIGIN + page.path,
-        );
-        // Inspect namespace-resolved children directly: qualified XML tags are
-        // not reliably returned by Happy DOM's getElementsByTagNameNS lookup.
-        const links = entry
-          ? [...entry.children].filter(
-              (element) =>
-                element.localName === "link" &&
-                element.namespaceURI === "http://www.w3.org/1999/xhtml",
-            )
-          : [];
         check(
-          links.filter(
-            (link) => link.getAttribute("hreflang") === tag && link.getAttribute("href") === target,
-          ).length === 1,
+          sitemapLinks.filter((link) => link.hreflang === tag && link.href === target).length === 1,
           `${page.path}: sitemap hreflang ${tag} differs from HTML.`,
         );
       }
@@ -131,7 +145,9 @@ export function verifyStaticPages(directory = "dist") {
         );
       }
     };
-    for (const page of pages) {
+    for (let index = 0; index < pages.length; index++) {
+      if (index > 0 && index % 150 === 0) await resetWindow();
+      const page = pages[index];
       try {
         inspect(page, pathFile(page.path));
       } catch (error) {
@@ -149,12 +165,12 @@ export function verifyStaticPages(directory = "dist") {
   } catch (error) {
     errors.push(error.message);
   } finally {
-    window.close();
+    await window.happyDOM.close();
   }
   return { ok: errors.length === 0, errors, pages: pages.length };
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const result = verifyStaticPages(process.argv[2]);
+  const result = await verifyStaticPages(process.argv[2]);
   if (!result.ok) {
     console.error(result.errors.join("\n"));
     process.exitCode = 1;

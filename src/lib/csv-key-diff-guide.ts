@@ -1,9 +1,9 @@
 import { csvKeyDiffMessages } from "../i18n/csv-key-diff.ts";
-import type { Locale } from "./preferences";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 import { CSV_KEY_DIFF_SAMPLE } from "./tools/csv-key-diff-sample.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = csvKeyDiffMessages[locale];
   const { before, after } = CSV_KEY_DIFF_SAMPLE;
   return {
@@ -17,4 +17,4 @@ function guide(locale: Locale): ToolGuide {
 
 export const csvKeyDiffGuide = {
   en: guide("en"), ja: guide("ja"), "zh-CN": guide("zh-CN"), "zh-TW": guide("zh-TW"), ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

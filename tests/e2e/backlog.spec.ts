@@ -49,10 +49,16 @@ async function privateState(page: Page) {
   expect(await page.evaluate(() => JSON.stringify({ url: location.href, local: { ...localStorage }, session: { ...sessionStorage } }))).not.toContain(PRIVATE);
 }
 
-const toolGroups = [tools.slice(0, 5), tools.slice(5)] as const;
+const toolGroups = [
+  tools.slice(0, 2),
+  tools.slice(2, 4),
+  tools.slice(4, 6),
+  tools.slice(6, 8),
+  tools.slice(8),
+] as const;
 for (const locale of ["ja", "en", "zh-CN", "zh-TW", "ko"] as const) {
   for (const [groupIndex, group] of toolGroups.entries()) {
-    test(`ten offline inspector workflows in ${locale} (${groupIndex + 1}/2)`, async ({ page }, testInfo) => {
+    test(`ten offline inspector workflows in ${locale} (${groupIndex + 1}/${toolGroups.length})`, async ({ page }, testInfo) => {
       for (const tool of group) {
         await openTool(page, locale, tool);
         await expect(page.locator("#" + tool + "-input")).toHaveValue("");

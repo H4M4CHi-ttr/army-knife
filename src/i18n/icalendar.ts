@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.icalendar.name": "iCalendar inspector",
@@ -202,4 +202,4 @@ const ko: Messages = {
   "errors.ICALENDAR_OUTPUT_LIMIT": "보고서가 1 MiB를 초과했습니다. 입력을 줄이세요.",
 };
 
-export const iCalendarMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const iCalendarMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;
