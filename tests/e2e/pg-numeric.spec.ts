@@ -58,7 +58,7 @@ test("local search, bounded decimal input, explicit copy and no value persistenc
       writeText: async (value: string) => { document.documentElement.dataset.copied = value; },
     } });
   });
-  const input = page.locator("#pg-numeric-value");
+  const input = page.locator("#pg-numeric-input");
   const precision = page.locator("#pg-numeric-precision");
   const scale = page.locator("#pg-numeric-scale");
   const result = page.getByTestId("pg-numeric-result");

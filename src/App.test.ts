@@ -457,8 +457,8 @@ describe("App integration with real local tools", () => {
 
   it("recomputes NUMERIC after precision, scale and value changes on the Vapor route", async () => {
     const wrapper = await mountPage(toolPath("en", "pg-numeric"));
-    await expectElement(wrapper, "#pg-numeric-value");
-    const value = wrapper.get<HTMLInputElement>("#pg-numeric-value");
+    await expectElement(wrapper, "#pg-numeric-input");
+    const value = wrapper.get<HTMLInputElement>("#pg-numeric-input");
     const precision = wrapper.get<HTMLInputElement>("#pg-numeric-precision");
     const scale = wrapper.get<HTMLInputElement>("#pg-numeric-scale");
     const output = () => wrapper.get('[data-testid="pg-numeric-output"]').text();

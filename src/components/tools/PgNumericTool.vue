@@ -59,7 +59,7 @@ function paste(field: Field, event: ClipboardEvent) {
     <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
       <label v-for="field in fields" :key="field" class="grid min-w-0 gap-1" :class="{ 'col-span-2': field === 'value' }">
         <span class="field-label">{{ t("pgNumeric." + field) }}</span>
-        <input :id="'pg-numeric-' + field" class="native-select w-full min-w-0 font-mono" type="text" autocomplete="off"
+        <input :id="field === 'value' ? 'pg-numeric-input' : 'pg-numeric-' + field" class="native-select w-full min-w-0 font-mono" type="text" autocomplete="off"
           :spellcheck="false" :value="input[field]" :placeholder="PG_NUMERIC_SAMPLE[field]" :aria-invalid="errorField === field"
           :aria-describedby="errorField === field ? 'pg-numeric-format pg-numeric-error' : 'pg-numeric-format'"
           @input="update(field, $event)" @paste="paste(field, $event)" @drop.prevent />

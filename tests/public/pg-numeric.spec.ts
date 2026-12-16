@@ -19,7 +19,7 @@ test("published PostgreSQL preview checks overflow after rounding", async ({ pag
   await page.locator("#pg-numeric-precision").fill("6");
   await expect(result).toContainText(pgNumericMessages.ja["pgNumeric.rounded"]);
   await expect(page.getByTestId("pg-numeric-output")).toHaveText("1000.00");
-  await page.locator("#pg-numeric-value").fill("1e3");
+  await page.locator("#pg-numeric-input").fill("1e3");
   await expect(page.getByRole("alert")).toBeVisible();
   await expect(result).toHaveCount(0);
   for (const url of requests) {
