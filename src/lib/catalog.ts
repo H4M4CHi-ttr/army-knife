@@ -171,7 +171,7 @@ export const tools: readonly ToolDefinition[] = [
   { id: "pg-bind", category: "data", wasm: false, devtoys: false,
     keywords: "postgres postgresql sql bind prepared statement positional placeholder バインド 绑定 繫結 바인드", color: "green" },
   { id: "dns-serial", category: "network", wasm: false, devtoys: false,
-    keywords: "dns soa serial rfc 1982 zone version wraparound シリアル ゾーン 序列号 序號 일련번호", color: "blue" },
+    keywords: "dns soa serial rfc 1982 zone text version wraparound シリアル ゾーン 序列号 序號 일련번호", color: "blue" },
   { id: "pg-numeric", category: "data", wasm: false, devtoys: false,
     keywords: "postgres postgresql numeric decimal precision scale rounding overflow 桁あふれ 精度 丸め スケール 舍入 溢出 捨入 溢位 정밀도 반올림 오버플로", color: "green" },
   { id: "pg-sequence", category: "data", wasm: false, devtoys: false,
