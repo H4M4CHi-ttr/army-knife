@@ -64,6 +64,7 @@ const icons = {
   "pg-identifier": CaseSensitive,
   "mcp-tools-list": TableProperties,
   "pg-bind": CaseSensitive,
+  "dns-serial": Network,
   "pg-numeric": Calculator,
   "pg-sequence": Ruler,
   "pg-lsn": GitCompareArrows,

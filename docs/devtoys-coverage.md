@@ -1,5 +1,12 @@
 # DevToys overlap policy
 
+## DNS SOA serial comparison (2026-12-19 JST)
+
+The [DevToys catalog](https://devtoys.app/) has no DNS SOA serial comparison.
+Army Knife’s DNS TXT tool handles text records. This tool compares two zone
+versions using RFC 1982 and defaults **on**.
+[Examples and limits](dns-serial.md).
+
 ## PostgreSQL NUMERIC preview (2026-12-17 JST)
 
 The [bundled DevToys tools](https://devtoys.app/) do not include a preview

@@ -1,5 +1,14 @@
 # Testing and deployment
 
+## DNS SOA serial comparison (2026-12-19 JST)
+
+Unit tests cover both directions across zero, equality, half-cycle boundaries,
+valid ranges and invalid input. The Vapor integration test checks recovery.
+Chromium and Firefox cover home search, five languages, desktop and mobile,
+keyboard input, invalid pastes, both invalid fields, requests and reload.
+The Pages test checks wraparound and undefined order from the Japanese home.
+[Examples and limits](dns-serial.md).
+
 ## PostgreSQL NUMERIC preview (2026-12-17 JST)
 
 Unit tests cover exact decimal arithmetic, both signs, ties, carries,
