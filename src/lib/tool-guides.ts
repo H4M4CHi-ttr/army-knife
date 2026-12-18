@@ -24,6 +24,7 @@ import { lspPositionGuide } from "./lsp-position-guide.ts";
 import { gitMailmapGuide } from "./git-mailmap-guide.ts";
 import { frameTimecodeGuide } from "./frame-timecode-guide.ts";
 import { webVttGuide } from "./webvtt-guide.ts";
+import { dnsSerialGuide } from "./dns-serial-guide.ts";
 import { pgNumericGuide } from "./pg-numeric-guide.ts";
 import { pgSequenceGuide } from "./pg-sequence-guide.ts";
 import { pgLsnGuide } from "./pg-lsn-guide.ts";
@@ -229,6 +230,7 @@ export const toolGuides = {
   "git-mailmap": gitMailmapGuide,
   "frame-timecode": frameTimecodeGuide,
   webvtt: webVttGuide,
+  "dns-serial": dnsSerialGuide,
   "pg-numeric": pgNumericGuide,
   "pg-sequence": pgSequenceGuide,
   "pg-lsn": pgLsnGuide,

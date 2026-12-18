@@ -455,6 +455,22 @@ describe("App integration with real local tools", () => {
     expect(rows()).toEqual([]);
   });
 
+  it("checks SOA wraparound and removes stale comparisons", async () => {
+    const wrapper = await mountPage(toolPath("en", "dns-serial"));
+    await expectElement(wrapper, "#dns-serial-input");
+    await wrapper.get('[data-testid="dns-serial-sample"]').trigger("click");
+    const result = () => wrapper.find('[data-testid="dns-serial-result"]');
+    expect(result().text()).toContain("newer");
+    await wrapper.get("#dns-serial-candidate").setValue("2147483646");
+    expect(result().text()).toContain("undefined");
+    await wrapper.get("#dns-serial-input").setValue("-1");
+    expect(result().exists()).toBe(false);
+    await wrapper.get("#dns-serial-input").setValue("2147483646");
+    expect(result().text()).toContain("equal");
+    await wrapper.get('[data-testid="dns-serial-clear"]').trigger("click");
+    expect(result().exists()).toBe(false);
+  });
+
   it("recomputes NUMERIC after precision, scale and value changes on the Vapor route", async () => {
     const wrapper = await mountPage(toolPath("en", "pg-numeric"));
     await expectElement(wrapper, "#pg-numeric-input");
