@@ -1,9 +1,9 @@
 import { lspPositionMessages } from "../i18n/lsp-position.ts";
-import type { Locale } from "./preferences";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 import { LSP_SAMPLE } from "./tools/lsp-position.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = lspPositionMessages[locale];
   return {
     introduction: m["lsp.intro"],
@@ -16,4 +16,4 @@ function guide(locale: Locale): ToolGuide {
 
 export const lspPositionGuide = {
   en: guide("en"), ja: guide("ja"), "zh-CN": guide("zh-CN"), "zh-TW": guide("zh-TW"), ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

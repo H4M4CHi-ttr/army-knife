@@ -1,5 +1,5 @@
-import type { ToolGuide } from "./tool-guides";
-import type { Locale } from "./preferences";
+import type { ToolGuide } from "./guide-schema.ts";
+import type { CoreLocale } from "./locales.ts";
 import { cacheControlMessages as messages } from "../i18n/cache-control.ts";
 
 const exampleInput = 'Cache-Control: public, max-age=60\nCache-Control: max-age=120, x-cache="edge, local"';
@@ -69,4 +69,4 @@ export const cacheControlGuide = {
       "알 수 없는 확장과 잘못된 인수를 명시합니다. 구문·크기 오류 시 부분 보고서를 반환하지 않습니다. 입력과 결과는 메모리에만 있으며 URL·저장소·로그·요청에 넣지 않고 페이지 이동·새로고침 시 지웁니다. 의존성이나 외부 리소스를 추가하지 않습니다.",
     ],
   },
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

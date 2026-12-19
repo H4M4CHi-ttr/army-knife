@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 const en = {
   "tool.http-accept.name": "HTTP Accept negotiation preview",
   "tool.http-accept.description": "Compare recorded Accept ranges with offered Content-Types: exact q weights, wildcard precedence and exclusions, without requests.",
@@ -180,4 +180,4 @@ const ko: Messages = {
   "errors.ACCEPT_OFFERS": "한 줄에 하나씩 구체적인 후보 Content-Type을 최소 하나 입력하세요.",
   "errors.ACCEPT_AMBIGUOUS": "같은 구체성으로 후보에 일치하는 범위의 q가 다릅니다. 모호성을 해결하세요. 도구는 우선순위를 추측하지 않습니다.",
 };
-export const acceptMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const acceptMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

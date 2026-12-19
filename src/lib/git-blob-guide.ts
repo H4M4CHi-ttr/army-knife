@@ -1,8 +1,8 @@
 import { gitBlobMessages } from "../i18n/git-blob.ts";
-import type { Locale } from "./preferences";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const text = gitBlobMessages[locale];
   return {
     introduction: text["tool.git-blob.description"],
@@ -19,4 +19,4 @@ export const gitBlobGuide = {
   "zh-CN": guide("zh-CN"),
   "zh-TW": guide("zh-TW"),
   ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

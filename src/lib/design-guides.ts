@@ -1,7 +1,7 @@
-import { LOCALES, type Locale } from "./locales.ts";
-import type { ToolGuide } from "./tool-guides.ts";
+import { CORE_LOCALES, type CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 import { designToolMessages } from "../i18n/design-tool-messages.ts";
-const help:Record<Locale,readonly [string,string]> = {
+const help:Record<CoreLocale,readonly [string,string]> = {
   ja:["設定や入力値を編集します。計算はブラウザー内だけで行います。","結果を確認し、必要なときだけコピーまたは保存します。"],
   en:["Edit the controls or paste your input. Processing stays inside this browser.","Review the result, then explicitly copy or download it if needed."],
   "zh-CN":["编辑设置或粘贴输入。处理仅在浏览器内进行。","检查结果，需要时主动复制或下载。"],
@@ -18,7 +18,7 @@ const examples = {
 type Id=keyof typeof examples;
 export const designGuides=Object.fromEntries(Object.entries(examples).map(([id,example])=>[
   id,
-  Object.fromEntries(LOCALES.map(locale=>[
+  Object.fromEntries(CORE_LOCALES.map(locale=>[
     locale,
     {
       introduction:designToolMessages[locale]["tool."+id+".description" as keyof typeof designToolMessages[typeof locale]],
@@ -27,5 +27,5 @@ export const designGuides=Object.fromEntries(Object.entries(examples).map(([id,e
       exampleResult:example.result,
       limitations:[designToolMessages[locale]["tool."+id+".hint" as keyof typeof designToolMessages[typeof locale]]],
     },
-  ])) as unknown as Record<Locale,ToolGuide>,
-])) as Record<Id,Record<Locale,ToolGuide>>;
+  ])) as unknown as Record<CoreLocale,ToolGuide>,
+])) as Record<Id,Record<CoreLocale,ToolGuide>>;

@@ -1,5 +1,5 @@
-import type { Locale } from "./locales.ts";
-import type { ToolGuide } from "./tool-guides.ts";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 
 /** Static, localized public guides. Examples never contain user data. */
 export const utilityGuides = {
@@ -313,4 +313,4 @@ export const utilityGuides = {
       ]
     }
   }
-} satisfies Record<"html-entities" | "url-encode" | "dummy-text" | "css-specificity" | "fluid-type", Record<Locale,ToolGuide>>;
+} satisfies Record<"html-entities" | "url-encode" | "dummy-text" | "css-specificity" | "fluid-type", Record<CoreLocale,ToolGuide>>;

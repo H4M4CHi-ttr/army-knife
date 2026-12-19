@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.image-reference.name": "Docker image reference inspector",
@@ -201,4 +201,4 @@ const ko: Messages = {
   "errors.IMAGE_REFERENCE_ALGORITHM": "이 도구는 해당 digest 알고리즘을 지원하지 않습니다. 소문자 sha256과 sha512만 검사하며 다른 알고리즘은 다른 환경에서 유효할 수 있습니다.",
   "errors.IMAGE_REFERENCE_ID": "단독 이미지 ID나 digest에는 저장소 이름이 없습니다. alpine{'@'}sha256:… 같은 이름 있는 참조를 입력하세요.",
 };
-export const imageReferenceMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const imageReferenceMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

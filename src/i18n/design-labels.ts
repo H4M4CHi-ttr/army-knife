@@ -1,6 +1,6 @@
-import type { Locale } from "../lib/locales.ts";
+import type { CoreLocale } from "../lib/locales.ts";
 const keys=["design.controls","design.duration","design.curve","design.preview","design.bezierNote","design.addStop","design.remove","design.gradientKind","design.linear","design.radial","design.angle","design.stop","design.position","design.color","design.gradientNote","design.width","design.height","design.alignment","design.top","design.center","design.bottom","design.label","design.savePng","design.placeholderNote","design.paths","design.prefix","design.suffix","design.case","design.keep","design.lower","design.upper","design.separator","design.start","design.pad","design.numbering","design.nfc","design.pathSummary","design.before","design.after","design.stem","design.ext","design.warning","design.duplicate","design.unsafe","design.pathTruncated","design.baseColor","design.count","design.harmony","design.analogous","design.complementary","design.triadic","design.hueOffset","design.paletteNote"] as const;
-const translations:Record<Locale,readonly string[]>={
+const translations:Record<CoreLocale,readonly string[]>={
   "en": [
     "Options",
     "Duration (ms)",
@@ -277,4 +277,4 @@ const translations:Record<Locale,readonly string[]>={
     "HSL 색상 간격은 지각적 균일성을 보장하지 않습니다. 대비를 별도 확인하세요."
   ]
 };
-export const designLabels=Object.fromEntries(Object.entries(translations).map(([locale,values])=>[locale,Object.fromEntries(keys.map((key,i)=>[key,values[i]]))])) as Record<Locale,Record<(typeof keys)[number],string>>;
+export const designLabels=Object.fromEntries(Object.entries(translations).map(([locale,values])=>[locale,Object.fromEntries(keys.map((key,i)=>[key,values[i]]))])) as Record<CoreLocale,Record<(typeof keys)[number],string>>;

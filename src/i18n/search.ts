@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 type Key =
   | "app.search" | "app.searchLabel"
@@ -68,4 +68,4 @@ export const searchMessages = {
     "search.status.ready": "실험용 로컬 분류기 사용 중",
     "search.status.error": "모델을 사용할 수 없어 기본 검색을 사용합니다. 기본 모드로 돌아간 뒤 다시 시도할 수 있습니다.",
   },
-} satisfies Record<Locale, Record<Key, string>>;
+} satisfies Record<CoreLocale, Record<Key, string>>;

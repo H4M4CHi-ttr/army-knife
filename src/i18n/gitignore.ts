@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.gitignore.name": ".gitignore rule tester",
@@ -156,4 +156,4 @@ const ko: Messages = {
   "errors.GITIGNORE_WORK_LIMIT": "연산 한도를 초과했습니다. 같은 규칙을 사용해 후보 경로를 나누어 검사하세요.",
 };
 
-export const gitignoreMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const gitignoreMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

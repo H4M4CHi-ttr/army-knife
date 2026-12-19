@@ -1,9 +1,9 @@
 import { gitMailmapMessages, MAILMAP_COMMAND } from "../i18n/git-mailmap.ts";
-import type { Locale } from "./preferences";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 import { MAILMAP_SAMPLE } from "./tools/git-mailmap.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = gitMailmapMessages[locale];
   return {
     introduction: m["mailmap.intro"],
@@ -16,4 +16,4 @@ function guide(locale: Locale): ToolGuide {
 
 export const gitMailmapGuide = {
   en: guide("en"), ja: guide("ja"), "zh-CN": guide("zh-CN"), "zh-TW": guide("zh-TW"), ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

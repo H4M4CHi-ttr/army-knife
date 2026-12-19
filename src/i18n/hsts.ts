@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.hsts.name": "HSTS header inspector",
@@ -186,4 +186,4 @@ const ko: Messages = {
   "errors.HSTS_SUBDOMAINS": "includeSubDomains에는 따옴표 빈 값도 포함하여 값을 지정할 수 없습니다.",
   "errors.HSTS_LIMIT": "지시문 32개, 빈 항목 포함 세미콜론 64칸까지 사용하세요. 잘라내거나 부분 보고서를 표시하지 않습니다.",
 };
-export const hstsMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const hstsMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

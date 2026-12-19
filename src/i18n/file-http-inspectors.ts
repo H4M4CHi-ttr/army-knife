@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/locales";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.sri.name": "SRI integrity generator",
@@ -90,7 +90,7 @@ const en = {
 type Key = keyof typeof en;
 const localize = (overrides: Partial<Record<Key, string>>) => ({ ...en, ...overrides });
 
-export const fileHttpInspectorMessages: Record<Locale, Record<Key, string>> = {
+export const fileHttpInspectorMessages: Record<CoreLocale, Record<Key, string>> = {
   en,
   ja: localize({
     "tool.sri.name": "SRI integrity生成",

@@ -1,9 +1,9 @@
 import { cssSelectorMessages } from "../i18n/css-selector.ts";
-import type { Locale } from "./preferences";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 import { CSS_SELECTOR_SAMPLE } from "./tools/css-selector-input.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = cssSelectorMessages[locale];
   return {
     introduction: m["cssSelector.guide"],
@@ -20,4 +20,4 @@ export const cssSelectorGuide = {
   "zh-CN": guide("zh-CN"),
   "zh-TW": guide("zh-TW"),
   ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

@@ -1,9 +1,9 @@
 import { pgNumericMessages } from "../i18n/pg-numeric.ts";
-import type { Locale } from "./preferences";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 import { PG_NUMERIC_SAMPLE } from "./tools/pg-numeric.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = pgNumericMessages[locale];
   const { precision, scale, value } = PG_NUMERIC_SAMPLE;
   return {
@@ -17,4 +17,4 @@ function guide(locale: Locale): ToolGuide {
 
 export const pgNumericGuide = {
   en: guide("en"), ja: guide("ja"), "zh-CN": guide("zh-CN"), "zh-TW": guide("zh-TW"), ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.json-merge-patch.name": "JSON Merge Patch preview",
@@ -106,4 +106,4 @@ const ko: Messages = {
   "errors.MERGE_PATCH_NODES": "컨테이너를 포함해 각 입력 JSON 값 2,000개, 결과 4,000개까지 사용하세요. 부분 결과는 반환하지 않습니다.",
   "errors.MERGE_PATCH_OUTPUT": "두 칸 들여쓰기로 서식을 지정한 결과가 UTF-8 128 KiB를 초과합니다. 문서를 줄이세요. 부분 출력이나 내보내기는 제공하지 않습니다.",
 };
-export const mergePatchMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const mergePatchMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

@@ -139,7 +139,7 @@ export const zhTW: Messages = {
   "csv.comma": "逗號 (,)",
   "csv.tab": "定位字元（Tab）",
   "csv.semicolon": "分號 (;)",
-  "csv.pipe": "豎線 (|)",
+  "csv.pipe": "豎線 ({'|'})",
   "csv.ragged": "欄數不一致的資料列",
   "csv.duplicates": "重複欄位名稱：{names}",
   "csv.previewHint":

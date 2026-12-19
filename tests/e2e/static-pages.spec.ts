@@ -94,10 +94,10 @@ async function allowedStaticPaths(directory: string, prefix = SITE_BASE): Promis
   return paths;
 }
 
-test("every language and tool URL serves its own generated initial HTML with HTTP 200", async ({
-  request,
-}) => {
-  for (const locale of LOCALES) {
+for (const locale of LOCALES) {
+  test(`${locale}: every language and tool URL serves its own generated initial HTML with HTTP 200`, async ({
+    request,
+  }) => {
     const titles = new Set<string>();
     const paths = [localeHomePath(locale), ...tools.map((tool) => toolPath(locale, tool.id))];
     for (const path of paths) {
@@ -135,8 +135,8 @@ test("every language and tool URL serves its own generated initial HTML with HTT
         }
       }
     }
-  }
-});
+  });
+}
 
 test("root is a real Japanese document and unknown paths return 404 without an app fallback", async ({
   request,

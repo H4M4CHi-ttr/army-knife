@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.forwarded.name": "Forwarded proxy record inspector",
@@ -146,4 +146,4 @@ const ko: Messages = {
   "errors.FORWARDED_EMPTY": "name=value 매개변수를 하나 이상 포함하세요. 빈 필드나 구분자만 있는 필드는 이 도구의 지원 범위 밖입니다.",
   "errors.FORWARDED_LIMIT": "비어 있지 않은 요소 32개 / 빈 항목 포함 쉼표 위치 64개, 요소당 매개변수 16개 / 빈 항목 포함 세미콜론 위치 32개까지. 잘라내거나 부분 보고서를 표시하지 않습니다."
 };
-export const forwardedMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const forwardedMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

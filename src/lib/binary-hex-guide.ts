@@ -1,9 +1,9 @@
 import { binaryHexMessages } from "../i18n/binary-hex.ts";
-import type { Locale } from "./preferences";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 import { BINARY_HEX_SAMPLE } from "./tools/binary-hex-sample.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = binaryHexMessages[locale];
   return {
     introduction: m["binaryHex.guide"],
@@ -19,4 +19,4 @@ function guide(locale: Locale): ToolGuide {
 
 export const binaryHexGuide = {
   en: guide("en"), ja: guide("ja"), "zh-CN": guide("zh-CN"), "zh-TW": guide("zh-TW"), ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;
