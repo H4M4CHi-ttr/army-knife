@@ -1,5 +1,14 @@
 # Testing and deployment
 
+## CSS object-fit preview (2026-12-20 JST)
+
+Unit tests cover five sizing modes, positive and negative free space, invalid
+dimensions and extreme aspect ratios. The Vapor route checks stale output.
+Chromium and Firefox exercise five languages, both themes, keyboard alignment,
+SVG geometry, search, copy, invalid paste, reload and network privacy.
+The public smoke test switches from cover to contain and checks invalidation.
+[Examples and limits](object-fit.md).
+
 ## DNS SOA serial comparison (2026-12-19 JST)
 
 Unit tests cover both directions across zero, equality, half-cycle boundaries,

@@ -1,5 +1,13 @@
 # DevToys overlap policy
 
+## CSS object-fit preview (2026-12-20 JST)
+
+The [DevToys catalog](https://devtoys.app/) lists image conversion. This tool
+defaults **on** and previews the five CSS object-fit modes with two percentage
+offsets. The existing SVG viewBox tool works with SVG user coordinates and
+preserveAspectRatio alignments.
+[Examples and limits](object-fit.md).
+
 ## DNS SOA serial comparison (2026-12-19 JST)
 
 The [DevToys catalog](https://devtoys.app/) has no DNS SOA serial comparison.
