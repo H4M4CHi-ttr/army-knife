@@ -455,6 +455,20 @@ describe("App integration with real local tools", () => {
     expect(rows()).toEqual([]);
   });
 
+  it("updates the image crop and removes stale CSS on invalid edits", async () => {
+    const wrapper = await mountPage(toolPath("en", "object-fit"));
+    await expectElement(wrapper, "#object-fit-input");
+    await wrapper.get('[data-testid="object-fit-sample"]').trigger("click");
+    const crop = () => wrapper.get('[data-testid="fit-crop"]').text();
+    expect(crop()).toBe("350, 0 · 900 × 900 px");
+    await wrapper.get("#object-fit-mode").setValue("contain");
+    expect(crop()).toBe("0, 0 · 1600 × 900 px");
+    await wrapper.get("#object-fit-height").setValue("0");
+    expect(wrapper.find('[data-testid="fit-css"]').exists()).toBe(false);
+    await wrapper.get("#object-fit-height").setValue("900");
+    expect(crop()).toBe("0, 0 · 1600 × 900 px");
+  });
+
   it("checks SOA wraparound and removes stale comparisons", async () => {
     const wrapper = await mountPage(toolPath("en", "dns-serial"));
     await expectElement(wrapper, "#dns-serial-input");

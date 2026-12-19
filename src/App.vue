@@ -69,6 +69,7 @@ const LspPositionTool = defineAsyncComponent(() => import("@/components/tools/Ls
 const GitMailmapTool = defineAsyncComponent(() => import("@/components/tools/GitMailmapTool.vue"));
 const FrameTimecodeTool = defineAsyncComponent(() => import("@/components/tools/FrameTimecodeTool.vue"));
 const WebVttTool = defineAsyncComponent(() => import("@/components/tools/WebVttTool.vue"));
+const ObjectFitTool = defineAsyncComponent(() => import("@/components/tools/ObjectFitTool.vue"));
 const DnsSerialTool = defineAsyncComponent(() => import("@/components/tools/DnsSerialTool.vue"));
 const PgNumericTool = defineAsyncComponent(() => import("@/components/tools/PgNumericTool.vue"));
 const PgSequenceTool = defineAsyncComponent(() => import("@/components/tools/PgSequenceTool.vue"));
@@ -927,6 +928,7 @@ onBeforeUnmount(() => {
             <GitMailmapTool v-else-if="selectedTool.id === 'git-mailmap'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <FrameTimecodeTool v-else-if="selectedTool.id === 'frame-timecode'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <WebVttTool v-else-if="selectedTool.id === 'webvtt'" :key="`${selectedTool.id}:${preferences.locale}`" />
+            <ObjectFitTool v-else-if="selectedTool.id === 'object-fit'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <DnsSerialTool v-else-if="selectedTool.id === 'dns-serial'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <PgNumericTool v-else-if="selectedTool.id === 'pg-numeric'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <PgSequenceTool v-else-if="selectedTool.id === 'pg-sequence'" :key="`${selectedTool.id}:${preferences.locale}`" />

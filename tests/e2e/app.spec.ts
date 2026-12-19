@@ -146,9 +146,23 @@ async function screenshot(page: Page, testInfo: TestInfo, name: string): Promise
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     for (const table of document.querySelectorAll(".table-scroll")) table.scrollLeft = 0;
   });
-  const path = testInfo.outputPath(`${name}.png`);
-  await page.screenshot({ path, fullPage: true, animations: "disabled" });
-  await testInfo.attach(name, { path, contentType: "image/png" });
+  // Firefox caps a single image at 32,767 pixels. Capture the entire
+  // growing mobile catalog in contiguous parts when it exceeds one image.
+  const { width, height, scale } = await page.evaluate(() => ({
+    width: document.documentElement.scrollWidth,
+    height: document.documentElement.scrollHeight,
+    scale: window.devicePixelRatio,
+  }));
+  const parts = Math.ceil(height * scale / 30000);
+  const step = Math.ceil(height / parts);
+  for (let i = 0; i < parts; i++) {
+    const label = parts === 1 ? name : `${name}-${i + 1}-of-${parts}`;
+    const path = testInfo.outputPath(`${label}.png`);
+    const y = i * step;
+    const clip = parts === 1 ? undefined : { x: 0, y, width, height: Math.min(step, height - y) };
+    await page.screenshot({ path, fullPage: true, clip, animations: "disabled" });
+    await testInfo.attach(label, { path, contentType: "image/png" });
+  }
 }
 
 test("DevToys tools start off and deliberate settings survive reload", async ({ page }) => {
