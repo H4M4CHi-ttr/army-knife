@@ -139,3 +139,18 @@ test("bounded input, stale-result removal, and memory-only lifecycle", async ({ 
   await expect(at).toHaveValue("");
   await expect(current).toHaveCount(0);
 });
+
+test("displays and announces locale decimal separators in Indonesian", async ({ page }) => {
+  await page.goto("./id/tools/cache-age/");
+  await page.getByTestId("cache-age-sample").click();
+  await expect(page.getByTestId("cache-age-current")).toHaveText("24,625 s");
+  await expect(page.getByTestId("cache-age-result").locator("dd")).toHaveText([
+    "12,500 s",
+    "1,250 s",
+    "16,250 s",
+    "16,250 s",
+    "8,375 s",
+  ]);
+  await expect(page.getByTestId("cache-age-announcement")).toContainText("24,625 s");
+  await expect(page.locator("#page-guide")).toContainText("24,625 s");
+});

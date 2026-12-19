@@ -8,7 +8,7 @@ import { useToolExecution } from "@/composables/useToolExecution";
 import { CACHE_AGE_LIMITS, calculateCacheAge, type CacheAgeInput } from "@/lib/tools/cache-age";
 import { CACHE_AGE_SAMPLE, CACHE_AGE_TIMES } from "@/lib/tools/cache-age-sample";
 
-const { t } = useAppI18n();
+const { t, locale } = useAppI18n();
 const blank: CacheAgeInput = { headers: "", request: "", response: "", evaluation: "" };
 const source = shallowRef({ input: blank, rejected: new Set<keyof CacheAgeInput>() });
 const revision = ref(0);
@@ -41,6 +41,18 @@ function ignoreFileDrop(event: DragEvent) {
   if (!event.dataTransfer?.files.length) return;
   event.preventDefault();
   event.stopPropagation();
+}
+
+const decimalSeparator = computed(
+  () =>
+    new Intl.NumberFormat(locale.value)
+      .formatToParts(1.1)
+      .find((part) => part.type === "decimal")?.value ?? ".",
+);
+
+function formatSeconds(value: string): string {
+  // Keep arbitrary-precision decimal strings out of IEEE 754 Number.
+  return value.replace(".", decimalSeparator.value);
 }
 
 const stages = ["apparentAge", "responseDelay", "correctedAgeValue", "correctedInitialAge", "residentTime"] as const;
@@ -93,11 +105,11 @@ const stages = ["apparentAge", "responseDelay", "correctedAgeValue", "correctedI
   <p v-else-if="error" class="error-panel" role="alert">{{ t("errors." + error) }}</p>
   <p v-else-if="incomplete" class="hint" data-testid="cache-age-incomplete">{{ t("cacheAge.incomplete") }}</p>
 
-  <p class="sr-only" role="status" aria-atomic="true" data-testid="cache-age-announcement">{{ result ? t("cacheAge.currentAge") + " " + result.currentAge + " s" : "" }}</p>
+  <p class="sr-only" role="status" aria-atomic="true" data-testid="cache-age-announcement">{{ result ? t("cacheAge.currentAge") + " " + formatSeconds(result.currentAge) + " s" : "" }}</p>
   <section v-if="result" class="result-panel" data-testid="cache-age-result">
     <div class="result-header">
       <h2>{{ t("cacheAge.currentAge") }}</h2>
-      <strong class="cache-age-number" data-testid="cache-age-current"><code>{{ result.currentAge }} s</code></strong>
+      <strong class="cache-age-number" data-testid="cache-age-current"><code>{{ formatSeconds(result.currentAge) }} s</code></strong>
     </div>
     <p class="hint">{{ t("cacheAge.estimate") }}</p>
     <p class="hint" v-if="result.ageHeaderSeconds === null">{{ t("cacheAge.ageAbsent") }}</p>
@@ -105,7 +117,7 @@ const stages = ["apparentAge", "responseDelay", "correctedAgeValue", "correctedI
     <dl class="cache-age-stages">
       <div v-for="stage in stages" :key="stage">
         <dt>{{ t("cacheAge." + stage) }}</dt>
-        <dd><code>{{ result[stage] }} s</code></dd>
+        <dd><code>{{ formatSeconds(result[stage]) }} s</code></dd>
       </div>
     </dl>
     <p class="hint">{{ t("cacheAge.maximum") }} {{ t("cacheAge.winner." + result.initialAgeSource) }}</p>

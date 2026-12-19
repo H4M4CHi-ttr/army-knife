@@ -84,4 +84,30 @@ describe("Cache Age Vapor view", () => {
     await input("request").setValue("2026-11-23T00:00:12Z");
     expect(result().get('[data-testid="cache-age-current"]').text()).toBe("23.875 s");
   });
+
+  it("formats displayed and announced decimal seconds for the active locale without losing 40-digit precision", async () => {
+    await button("sample").trigger("click");
+    for (const locale of ["es", "fr", "de", "pt-BR", "id", "vi"] as const) {
+      i18n.global.locale.value = locale;
+      await flushPromises();
+      expect(result().get('[data-testid="cache-age-current"]').text()).toBe("24,625 s");
+      expect(result().findAll("dd").map((item) => item.text())).toEqual([
+        "12,500 s",
+        "1,250 s",
+        "16,250 s",
+        "16,250 s",
+        "8,375 s",
+      ]);
+      expect(wrapper.get('[data-testid="cache-age-announcement"]').text()).toContain("24,625 s");
+    }
+
+    i18n.global.locale.value = "id";
+    await input("input").setValue("Date: Mon, 23 Nov 2026 00:00:00 GMT\nAge: " + "9".repeat(40));
+    expect(result().get('[data-testid="cache-age-current"]').text()).toBe(
+      `${BigInt("9".repeat(40)) + 9n},625 s`,
+    );
+    expect(wrapper.get('[data-testid="cache-age-announcement"]').text()).toContain(
+      `${BigInt("9".repeat(40)) + 9n},625 s`,
+    );
+  });
 });
