@@ -716,7 +716,7 @@ export const toolGuidesEs = {
       "El cálculo conservador usa el valor mayor entre la antigüedad aparente y Age corregido."
     ],
     "exampleInput": "Date: Mon, 23 Nov 2026 00:00:00 GMT\nAge: 15\nRequest sent (UTC): 2026-11-23T00:00:11.250Z\nResponse received (UTC): 2026-11-23T00:00:12.500Z\nEvaluation time (UTC): 2026-11-23T00:00:20.875Z",
-    "exampleResult": "El Age corregido es 16.250 s, superando la antigüedad aparente de 12.500 s. Sumar 8.375 s de tiempo de residencia da 24.625 s.",
+    "exampleResult": "El Age corregido es 16,250 s, superando la antigüedad aparente de 12,500 s. Sumar 8,375 s de tiempo de residencia da 24,625 s.",
     "limitations": [
       "Esta estimación cubre la antigüedad transcurrida. El tiempo de vida útil de vigencia, la reutilización en caché y el comportamiento real de la caché quedan fuera de su alcance.",
       "Usa una línea Date en formato IMF-fixdate y como máximo una línea Age con 1–40 dígitos. Usa marcas de tiempo UTC explícitas con hasta tres dígitos fraccionarios.",

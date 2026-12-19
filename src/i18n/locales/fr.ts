@@ -1738,7 +1738,7 @@ export const messagesFr = {
   "csv.comma": "Virgule (,)",
   "csv.tab": "Tabulation",
   "csv.semicolon": "Point-virgule (;)",
-  "csv.pipe": "Barre verticale (|)",
+  "csv.pipe": "Barre verticale ({'|'})",
   "csv.ragged": "Lignes de longueur inégale",
   "csv.duplicates": "En-têtes en double : {names}",
   "csv.previewHint": "12 premières lignes ; les cellules de l’aperçu sont limitées à 120 caractères. Les nombres de valeurs distinctes précédés de ≥ ont atteint la limite de suivi.",

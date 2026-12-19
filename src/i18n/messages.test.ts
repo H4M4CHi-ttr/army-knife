@@ -44,6 +44,7 @@ describe("the complete translated interface", () => {
         );
         expect(runtime.global.t(key, args), key).not.toBe(key);
       }
+      expect(runtime.global.t("csv.pipe")).toContain("(|)");
       expect(errors).not.toHaveBeenCalled();
       expect(warnings).not.toHaveBeenCalled();
       runtime.dispose();

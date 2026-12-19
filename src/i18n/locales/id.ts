@@ -1738,7 +1738,7 @@ export const messagesId = {
   "csv.comma": "Koma (,)",
   "csv.tab": "Tab",
   "csv.semicolon": "Titik koma (;)",
-  "csv.pipe": "Pipa (|)",
+  "csv.pipe": "Pipa ({'|'})",
   "csv.ragged": "Baris tidak seragam",
   "csv.duplicates": "Tajuk duplikat: {names}",
   "csv.previewHint": "12 baris pertama; sel pratinjau dibatasi hingga 120 karakter. Jumlah nilai unik bertanda ≥ telah mencapai batas pelacakan.",

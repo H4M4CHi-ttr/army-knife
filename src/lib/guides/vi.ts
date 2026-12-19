@@ -716,7 +716,7 @@ export const toolGuidesVi = {
       "Phép tính an toàn sử dụng giá trị lớn hơn giữa tuổi biểu kiến (apparent age) và Age đã hiệu chỉnh."
     ],
     "exampleInput": "Date: Mon, 23 Nov 2026 00:00:00 GMT\nAge: 15\nRequest sent (UTC): 2026-11-23T00:00:11.250Z\nResponse received (UTC): 2026-11-23T00:00:12.500Z\nEvaluation time (UTC): 2026-11-23T00:00:20.875Z",
-    "exampleResult": "Age đã hiệu chỉnh là 16.250 s, lớn hơn tuổi biểu kiến 12.500 s. Cộng thêm 8.375 s thời gian lưu trú sẽ cho kết quả 24.625 s.",
+    "exampleResult": "Age đã hiệu chỉnh là 16,250 s, lớn hơn tuổi biểu kiến 12,500 s. Cộng thêm 8,375 s thời gian lưu trú sẽ cho kết quả 24,625 s.",
     "limitations": [
       "Ước tính này chỉ tính thời gian tuổi đã trôi qua. Thời gian sống tươi mới, khả năng tái sử dụng bộ nhớ đệm và hành vi bộ nhớ đệm thực tế nằm ngoài phạm vi công cụ.",
       "Sử dụng một dòng Date theo định dạng IMF-fixdate và tối đa một dòng Age gồm 1–40 chữ số. Sử dụng dấu thời gian UTC tường minh với tối đa ba chữ số thập phân.",

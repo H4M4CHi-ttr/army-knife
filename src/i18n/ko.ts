@@ -145,7 +145,7 @@ export const ko: Messages = {
   "csv.comma": "쉼표 (,)",
   "csv.tab": "탭",
   "csv.semicolon": "세미콜론 (;)",
-  "csv.pipe": "파이프 (|)",
+  "csv.pipe": "파이프 ({'|'})",
   "csv.ragged": "열 수가 다른 행",
   "csv.duplicates": "중복 헤더: {names}",
   "csv.previewHint":

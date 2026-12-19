@@ -62,3 +62,15 @@ test("missing sitemap URL and mount-only explanation are rejected", () =>
     assert.match(result.errors.join("\n"), /Sitemap/);
     assert.match(result.errors.join("\n"), /survive Vue mounting/);
   }));
+test("duplicate <loc> within the same sitemap <url> is rejected", () =>
+  fixture(async (root) => {
+    const sitemap = join(root, "sitemap.xml");
+    writeFileSync(
+      sitemap,
+      readFileSync(sitemap, "utf8").replace(/<loc>([^<]+)<\/loc>/, "<loc>$1</loc><loc>$1</loc>"),
+    );
+    const result = await verifyStaticPages(root);
+    assert.equal(result.ok, false);
+    assert.match(result.errors.join("\n"), /exactly one <loc>/);
+    assert.match(result.errors.join("\n"), /canonical URL exactly once/);
+  }));

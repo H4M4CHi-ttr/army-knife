@@ -136,7 +136,7 @@ export const zhCN: Messages = {
   "csv.comma": "逗号 (,)",
   "csv.tab": "制表符",
   "csv.semicolon": "分号 (;)",
-  "csv.pipe": "竖线 (|)",
+  "csv.pipe": "竖线 ({'|'})",
   "csv.ragged": "列数不一致的行",
   "csv.duplicates": "重复列名：{names}",
   "csv.previewHint":
