@@ -1756,7 +1756,7 @@ export const messagesPtBR = {
   "csv.comma": "Vírgula (,)",
   "csv.tab": "Tabulação",
   "csv.semicolon": "Ponto e vírgula (;)",
-  "csv.pipe": "Barra vertical (|)",
+  "csv.pipe": "Barra vertical ({'|'})",
   "csv.ragged": "Linhas com tamanhos diferentes",
   "csv.duplicates": "Cabeçalhos duplicados: {names}",
   "csv.previewHint": "Primeiras 12 linhas; as células da prévia são limitadas a 120 caracteres. Contagens de valores distintos com ≥ atingiram o limite de acompanhamento.",

@@ -149,7 +149,7 @@ export const en = {
   "csv.comma": "Comma (,)",
   "csv.tab": "Tab",
   "csv.semicolon": "Semicolon (;)",
-  "csv.pipe": "Pipe (|)",
+  "csv.pipe": "Pipe ({'|'})",
   "csv.ragged": "Uneven rows",
   "csv.duplicates": "Duplicate headers: {names}",
   "csv.previewHint":

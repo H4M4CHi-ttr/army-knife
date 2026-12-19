@@ -1756,7 +1756,7 @@ export const messagesDe = {
   "csv.comma": "Komma (,)",
   "csv.tab": "Tabulator",
   "csv.semicolon": "Semikolon (;)",
-  "csv.pipe": "Senkrechter Strich (|)",
+  "csv.pipe": "Senkrechter Strich ({'|'})",
   "csv.ragged": "Zeilen mit abweichender Spaltenzahl",
   "csv.duplicates": "Doppelte Überschriften: {names}",
   "csv.previewHint": "Die ersten 12 Zeilen; Vorschauzellen sind auf 120 Zeichen begrenzt. Anzahlen unterschiedlicher Werte mit ≥ haben die Erfassungsgrenze erreicht.",

@@ -730,7 +730,7 @@ export const toolGuidesId = {
       "Perhitungan konservatif menggunakan nilai yang lebih besar antara usia tampak (apparent age) dan Age terkoreksi."
     ],
     "exampleInput": "Date: Mon, 23 Nov 2026 00:00:00 GMT\nAge: 15\nRequest sent (UTC): 2026-11-23T00:00:11.250Z\nResponse received (UTC): 2026-11-23T00:00:12.500Z\nEvaluation time (UTC): 2026-11-23T00:00:20.875Z",
-    "exampleResult": "Age terkoreksi adalah 16.250 s, melebihi apparent age sebesar 12.500 s. Menambahkan 8.375 s waktu tinggal menghasilkan 24.625 s.",
+    "exampleResult": "Age terkoreksi adalah 16,250 s, melebihi apparent age sebesar 12,500 s. Menambahkan 8,375 s waktu tinggal menghasilkan 24,625 s.",
     "limitations": [
       "Perkiraan ini mencakup usia yang telah berlalu. Masa berlaku kesegaran (freshness lifetime), penggunaan ulang cache, dan perilaku cache aktual berada di luar cakupannya.",
       "Gunakan satu baris Date IMF-fixdate dan maksimal satu baris Age dengan 1–40 digit. Gunakan stempel waktu UTC eksplisit dengan maksimal tiga digit pecahan.",

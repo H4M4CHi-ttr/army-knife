@@ -42,8 +42,10 @@ export async function verifyStaticPages(directory = "dist") {
     const sitemapLinksByLoc = new Map();
     const locations = [];
     for (const entry of sitemap.querySelectorAll("url")) {
-      const loc = entry.querySelector("loc")?.textContent;
-      if (loc !== undefined) locations.push(loc);
+      const locs = [...entry.children].filter((element) => element.localName === "loc");
+      check(locs.length === 1, "Each sitemap <url> must contain exactly one <loc>.");
+      for (const element of locs) locations.push(element.textContent);
+      const loc = locs[0]?.textContent;
       // Inspect namespace-resolved children directly: qualified XML tags are
       // not reliably returned by Happy DOM's getElementsByTagNameNS lookup.
       const links = [...entry.children]
@@ -58,6 +60,10 @@ export async function verifyStaticPages(directory = "dist") {
         }));
       if (loc && !sitemapLinksByLoc.has(loc)) sitemapLinksByLoc.set(loc, links);
     }
+    check(
+      sitemap.querySelectorAll("loc").length === locations.length,
+      "Each sitemap <loc> must be a direct child of <url>.",
+    );
     check(
       locations.length === pages.length && new Set(locations).size === pages.length,
       "Sitemap must list each canonical URL exactly once.",
