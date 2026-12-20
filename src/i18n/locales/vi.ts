@@ -1,6 +1,16 @@
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesVi = {
+  "tool.stacking-context.name": "Thứ tự xếp lớp CSS",
+  "tool.stacking-context.description": "Xem vì sao phần tử con có z-index 999 có thể nằm sau phần tử cùng cấp với cha.",
+  "tool.stacking-context.hint": "Chỉ mô phỏng ba hộp định vị tuyệt đối. Khi cùng mức trong một ngữ cảnh, thứ tự cây quyết định.",
+  "stack.tree": "A chứa B. C đứng sau và cùng cấp với A.",
+  "stack.format": "Nhập auto hoặc 1–4 chữ số, có thể thêm dấu trừ ở đầu.",
+  "stack.order": "Từ sau ra trước",
+  "stack.free": "Khi A là auto, B được so sánh trực tiếp với C. A ở mức 0.",
+  "stack.group": "A tạo ngữ cảnh xếp lớp. A và B được so sánh với C theo nhóm. B nằm trên nền của A.",
+  "stack.toggle": "Chuyển A giữa 0 và auto rồi so sánh phần chồng lên nhau.",
+  "stack.example": "C ở trước cùng. Đổi A thành auto sẽ đưa B lên trước.",
   "tool.object-fit.name": "Xem trước CSS object-fit",
   "tool.object-fit.description": "Xem trước phần cắt và khoảng trống của ảnh, sau đó sao chép CSS object-fit và object-position.",
   "tool.object-fit.hint": "Giá trị được làm tròn đến 3 chữ số thập phân. Các vùng rất mảnh có thể biến mất ở tỷ lệ xem trước.",

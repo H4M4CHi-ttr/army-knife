@@ -18,6 +18,19 @@ export const guideLabelsId = {
 } satisfies GuideLabels;
 
 export const toolGuidesId = {
+  "stacking-context": {
+    "introduction": "A membentuk konteks tumpukan. A dan B dibandingkan sebagai satu grup dengan C. B digambar di atas latar A.",
+    "steps": [
+      "A berisi B. C berada setelah A pada tingkat yang sama.",
+      "Masukkan auto atau 1–4 digit dengan tanda minus opsional.",
+      "Alihkan A antara 0 dan auto lalu bandingkan tumpang tindihnya."
+    ],
+    "exampleInput": "A: 0, B: 999, C: 1",
+    "exampleResult": "C paling depan. Jika A diubah ke auto, B menjadi paling depan.",
+    "limitations": [
+      "Hanya tiga kotak berposisi absolut ini yang dimodelkan. Tingkat yang sama dalam satu konteks mengikuti urutan pohon."
+    ]
+  },
   "object-fit": {
     "introduction": "Coba tata letak thumbnail dengan lanskap sintetis. Tidak memerlukan berkas gambar.",
     "steps": [

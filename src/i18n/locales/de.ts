@@ -1,6 +1,16 @@
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesDe = {
+  "tool.stacking-context.name": "CSS-Stapelreihenfolge",
+  "tool.stacking-context.description": "Prüfen Sie, warum ein Kind mit z-index 999 hinter einem Geschwisterelement seines Elternelements liegen kann.",
+  "tool.stacking-context.hint": "Nur diese drei absolut positionierten Boxen werden dargestellt. Bei gleichem Rang im selben Kontext gilt die Baumreihenfolge.",
+  "stack.tree": "B ist ein Kind von A. C folgt auf derselben Ebene wie A.",
+  "stack.format": "Geben Sie auto oder 1 bis 4 Ziffern mit optionalem Minuszeichen ein.",
+  "stack.order": "Von hinten nach vorne",
+  "stack.free": "Bei auto für A wird B direkt mit C verglichen. A selbst hat die Ebene 0.",
+  "stack.group": "A bildet einen Stapelkontext. A und B werden als Gruppe mit C verglichen. B liegt vor dem Hintergrund von A.",
+  "stack.toggle": "Wechseln Sie A zwischen 0 und auto und vergleichen Sie die Überlappung.",
+  "stack.example": "C liegt vorne. Bei auto für A rückt B nach vorne.",
   "tool.object-fit.name": "CSS-object-fit-Vorschau",
   "tool.object-fit.description": "Prüfen Sie Bildausschnitt und Abstände und kopieren Sie das CSS für object-fit und object-position.",
   "tool.object-fit.hint": "Werte werden auf 3 Nachkommastellen gerundet. Sehr schmale Bereiche können in der Vorschau verschwinden.",

@@ -1,6 +1,16 @@
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesId = {
+  "tool.stacking-context.name": "Urutan tumpukan CSS",
+  "tool.stacking-context.description": "Lihat mengapa anak dengan z-index 999 bisa berada di belakang saudara elemen induknya.",
+  "tool.stacking-context.hint": "Hanya tiga kotak berposisi absolut ini yang dimodelkan. Tingkat yang sama dalam satu konteks mengikuti urutan pohon.",
+  "stack.tree": "A berisi B. C berada setelah A pada tingkat yang sama.",
+  "stack.format": "Masukkan auto atau 1–4 digit dengan tanda minus opsional.",
+  "stack.order": "Dari belakang ke depan",
+  "stack.free": "Jika A bernilai auto, B dibandingkan langsung dengan C. A berada di tingkat 0.",
+  "stack.group": "A membentuk konteks tumpukan. A dan B dibandingkan sebagai satu grup dengan C. B digambar di atas latar A.",
+  "stack.toggle": "Alihkan A antara 0 dan auto lalu bandingkan tumpang tindihnya.",
+  "stack.example": "C paling depan. Jika A diubah ke auto, B menjadi paling depan.",
   "tool.object-fit.name": "Pratinjau CSS object-fit",
   "tool.object-fit.description": "Pratinjau pemotongan dan ruang kosong gambar, lalu salin CSS object-fit dan object-position.",
   "tool.object-fit.hint": "Nilai dibulatkan ke 3 desimal. Area yang sangat tipis mungkin tidak terlihat pada skala pratinjau.",

@@ -1,4 +1,5 @@
 import { objectFitMessages } from "./object-fit.ts";
+import { stackingContextMessages } from "./stacking-context.ts";
 import { dnsSerialMessages } from "./dns-serial.ts";
 import { pgNumericMessages } from "./pg-numeric.ts";
 import { frameTimecodeMessages } from "./frame-timecode.ts";
@@ -83,6 +84,7 @@ import { pageStateMessages } from "./page-states.ts";
 export const coreMessages = {
   en: {
     ...objectFitMessages.en,
+    ...stackingContextMessages.en,
     ...dnsSerialMessages.en,
     ...pgNumericMessages.en,
     ...frameTimecodeMessages.en,
@@ -160,6 +162,7 @@ export const coreMessages = {
   },
   ja: {
     ...objectFitMessages.ja,
+    ...stackingContextMessages.ja,
     ...dnsSerialMessages.ja,
     ...pgNumericMessages.ja,
     ...frameTimecodeMessages.ja,
@@ -237,6 +240,7 @@ export const coreMessages = {
   },
   "zh-CN": {
     ...objectFitMessages["zh-CN"],
+    ...stackingContextMessages["zh-CN"],
     ...dnsSerialMessages["zh-CN"],
     ...pgNumericMessages["zh-CN"],
     ...frameTimecodeMessages["zh-CN"],
@@ -314,6 +318,7 @@ export const coreMessages = {
   },
   "zh-TW": {
     ...objectFitMessages["zh-TW"],
+    ...stackingContextMessages["zh-TW"],
     ...dnsSerialMessages["zh-TW"],
     ...pgNumericMessages["zh-TW"],
     ...frameTimecodeMessages["zh-TW"],
@@ -391,6 +396,7 @@ export const coreMessages = {
   },
   ko: {
     ...objectFitMessages.ko,
+    ...stackingContextMessages.ko,
     ...dnsSerialMessages.ko,
     ...pgNumericMessages.ko,
     ...frameTimecodeMessages.ko,

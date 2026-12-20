@@ -1,5 +1,13 @@
 # DevToys overlap policy
 
+## CSS stacking order (2026-12-21 JST)
+
+The [DevToys catalog](https://devtoys.app/) has no CSS stacking context
+preview. Army Knife already checks selector specificity and grid placement.
+This tool shows how a positioned parent affects its child's painting order.
+It defaults **on**.
+[Examples and limits](stacking-context.md).
+
 ## CSS object-fit preview (2026-12-20 JST)
 
 The [DevToys catalog](https://devtoys.app/) lists image conversion. This tool
