@@ -1,8 +1,8 @@
-import type { Locale } from "../lib/locales";
+import type { CoreLocale } from "../lib/locales.ts";
 import type { BacklogKind } from "../lib/tools/backlog-core";
 
 type Detail = readonly [name: string, description: string, hint: string];
-export const backlogCopy: Record<Locale, Record<BacklogKind, Detail>> = {
+export const backlogCopy: Record<CoreLocale, Record<BacklogKind, Detail>> = {
   en: {
     "ndjson": ["NDJSON inspector", "Inspect JSONL lines, types, keys, and errors independently.", "Up to 64 KiB / 2,000 lines. Invalid lines are preserved in error counts."],
     "json-pointer": ["JSON Pointer flatten / restore", "Preserve JSON arrays and empty containers using typed RFC 6901 nodes.", "Typed nodes preserve structure: 64 KiB flatten input, 128 KiB restore input, 2,000 nodes, depth 64."],
@@ -65,7 +65,7 @@ export const backlogCopy: Record<Locale, Record<BacklogKind, Detail>> = {
   },
 };
 
-const labels: Record<Locale, Record<string, string>> = {
+const labels: Record<CoreLocale, Record<string, string>> = {
   en: {
     input: "Local input", sample: "Load example", sourceLabel: "Source text or file",
     rowLimit: "This tool supports at most 2,000 lines, records or nodes.",
@@ -183,15 +183,15 @@ const metricKeys = [
   "groups", "frames", "allowed", "matching", "entries", "duplicated", "missingDate", "domains", "type",
   "calendarMonths", "fixedSeconds", "result", "fields", "hosts", "hasPassword",
 ] as const;
-const metricLabels: Record<Locale, readonly string[]> = {
+const metricLabels: Record<CoreLocale, readonly string[]> = {
   en: ["Records","Valid","Invalid","Types","Keys","Nodes","Columns","Statements","Full scans","Index searches","Temporary B-tree","Included","Filtered out","Missing / invalid time","Levels","Services","Traces","Groups","Frames","Allowed","Matching rules","Entries","Duplicates","Missing lastmod","Domains","Document type","Calendar months","Fixed seconds","UTC result","Attributes","Hosts","Password provided"],
   ja: ["レコード","正常","不正","型","キー","ノード","列","SQL文","全走査","索引検索","一時B-tree","対象","除外","日時欠落・不正","レベル","サービス","トレース","グループ","フレーム","許可","一致ルール","項目","重複","最終更新日なし","ドメイン","文書形式","暦の月数","固定秒数","UTC計算結果","属性","ホスト","パスワード指定"],
   "zh-CN": ["记录","有效","无效","类型","字段","节点","列","SQL语句","全表扫描","索引查询","临时B树","已计入","已过滤","缺少/无效时间","级别","服务","追踪","分组","帧","允许","匹配规则","条目","重复","缺少lastmod","域名","文档类型","日历月数","固定秒数","UTC结果","属性","主机","已提供密码"],
   "zh-TW": ["記錄","有效","無效","型別","欄位","節點","欄","SQL語句","全表掃描","索引查詢","暫存B樹","已納入","已過濾","缺少/無效時間","等級","服務","追蹤","群組","影格","允許","相符規則","項目","重複","缺少lastmod","網域","文件類型","曆法月數","固定秒數","UTC結果","屬性","主機","已提供密碼"],
   ko: ["레코드","정상","오류","유형","키","노드","열","SQL 문","전체 스캔","인덱스 검색","임시 B트리","포함","제외","시간 누락/오류","레벨","서비스","트레이스","그룹","프레임","허용","일치 규칙","항목","중복","lastmod 누락","도메인","문서 유형","달력 개월","고정 초","UTC 결과","속성","호스트","비밀번호 제공"],
 };
-export const backlogMessages: Record<Locale, Record<string, string>> =
-  Object.fromEntries<Record<string, string>>((Object.keys(backlogCopy) as Locale[]).map(locale => [
+export const backlogMessages: Record<CoreLocale, Record<string, string>> =
+  Object.fromEntries<Record<string, string>>((Object.keys(backlogCopy) as CoreLocale[]).map(locale => [
     locale,
     {
       "errors.BACKLOG_ROW_LIMIT": labels[locale].rowLimit,
@@ -204,4 +204,4 @@ export const backlogMessages: Record<Locale, Record<string, string>> =
       ...Object.fromEntries(Object.entries(labels[locale]).map(([key, value]) => ["backlog." + key, value])),
       ...Object.fromEntries(metricKeys.map((key, i) => ["backlog.metric." + key, metricLabels[locale][i]])),
     },
-  ])) as Record<Locale, Record<string, string>>;
+  ])) as Record<CoreLocale, Record<string, string>>;

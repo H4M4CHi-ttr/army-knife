@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.pg-lsn.name": "PostgreSQL WAL LSN comparison",
@@ -119,4 +119,4 @@ const ko: Messages = {
   "errors.PG_LSN_SEGMENT_SIZE": "1–1024 MiB 중 2의 거듭제곱인 세그먼트 크기를 선택하세요.",
 };
 
-export const pgLsnMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const pgLsnMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

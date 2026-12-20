@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.csv-key-diff.name": "CSV/TSV key diff",
@@ -196,4 +196,4 @@ const ko: Messages = {
   "errors.CSV_DIFF_TEXT": "NUL 문자를 포함하지 않는 올바른 Unicode 텍스트를 사용하세요.",
 };
 
-export const csvKeyDiffMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const csvKeyDiffMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

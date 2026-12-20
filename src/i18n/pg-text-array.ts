@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.pg-text-array.name": "PostgreSQL text[] codec",
@@ -136,4 +136,4 @@ const ko: Messages = {
   "errors.PG_ARRAY_COUNT": "null과 빈 문자열을 포함하여 최대 256개 항목을 사용하세요.",
   "errors.PG_ARRAY_OUTPUT_LIMIT": "이스케이프 후 전체 출력이 32 KiB를 초과합니다. 입력을 줄이세요. 부분 결과는 반환하지 않습니다.",
 };
-export const pgTextArrayMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const pgTextArrayMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

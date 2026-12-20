@@ -1,5 +1,5 @@
-import type { Locale } from "./locales";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 
 const exampleInput = "Origin: https://app.example\nMethod: PUT\ncredentials: include\nUnsafe names: authorization, content-type\n\nActual response:\nAccess-Control-Allow-Origin: https://app.example\nAccess-Control-Allow-Credentials: true\nVary: Origin\n\nOPTIONS response (204):\nAccess-Control-Allow-Origin: https://app.example\nAccess-Control-Allow-Credentials: true\nAccess-Control-Allow-Methods: PUT\nAccess-Control-Allow-Headers: Authorization, Content-Type\nVary: Origin";
 
@@ -79,4 +79,4 @@ export const corsGuide = {
       "HTTP(S) 출처는 소문자 호스트, Punycode, 기본 포트 생략을 적용해 직렬화되어야 합니다. 브라우저 제어 및 메서드 재정의 헤더는 지원하지 않습니다. 메서드는 Fetch 표준 정규화 후 대소문자를 구분하며 Allow-Headers는 구분하지 않습니다. Authorization은 명시적으로 허용해야 합니다.",
     ],
   },
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

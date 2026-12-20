@@ -1,5 +1,5 @@
-import type { Locale } from "./locales";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 import type { QuickToolId } from "./tools/quick-converters";
 import { quickMessages } from "../i18n/quick.ts";
 
@@ -66,9 +66,9 @@ const generic = {
     ],
     restriction: "브라우저 안에서만 처리합니다. 입력은 API로 전송하거나 설정·기록·URL에 저장하지 않습니다.",
   },
-} satisfies Record<Locale, { steps: string[]; restriction: string }>;
+} satisfies Record<CoreLocale, { steps: string[]; restriction: string }>;
 
-const localeResults: Record<Locale, Record<QuickToolId, string>> = {
+const localeResults: Record<CoreLocale, Record<QuickToolId, string>> = {
   en: {
     "data-units": examples["data-units"].result,
     "css-units": examples["css-units"].result,
@@ -111,7 +111,7 @@ const localeResults: Record<Locale, Record<QuickToolId, string>> = {
   },
 };
 
-function guide(id: QuickToolId, locale: Locale): ToolGuide {
+function guide(id: QuickToolId, locale: CoreLocale): ToolGuide {
   const translations: Record<string, string> = quickMessages[locale];
   return {
     introduction: translations["tool." + id + ".description"]!,
@@ -122,7 +122,7 @@ function guide(id: QuickToolId, locale: Locale): ToolGuide {
   };
 }
 
-function localized(id: QuickToolId): Record<Locale, ToolGuide> {
+function localized(id: QuickToolId): Record<CoreLocale, ToolGuide> {
   return {
     ja: guide(id, "ja"),
     en: guide(id, "en"),
@@ -140,4 +140,4 @@ export const quickGuides = {
   "unicode-normalize": localized("unicode-normalize"),
   slug: localized("slug"),
   "unicode-escape": localized("unicode-escape"),
-} satisfies Record<QuickToolId, Record<Locale, ToolGuide>>;
+} satisfies Record<QuickToolId, Record<CoreLocale, ToolGuide>>;

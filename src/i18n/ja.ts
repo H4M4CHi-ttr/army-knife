@@ -141,7 +141,7 @@ export const ja: Messages = {
   "csv.comma": "カンマ (,)",
   "csv.tab": "タブ",
   "csv.semicolon": "セミコロン (;)",
-  "csv.pipe": "パイプ (|)",
+  "csv.pipe": "パイプ ({'|'})",
   "csv.ragged": "列数が不揃いな行",
   "csv.duplicates": "重複している列名: {names}",
   "csv.previewHint":

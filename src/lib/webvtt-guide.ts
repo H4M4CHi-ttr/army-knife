@@ -1,9 +1,9 @@
 import { webVttMessages } from "../i18n/webvtt.ts";
-import type { Locale } from "./preferences";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 import { WEBVTT_SAMPLE } from "./tools/webvtt.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = webVttMessages[locale];
   return {
     introduction: m["webvtt.intro"],
@@ -16,4 +16,4 @@ function guide(locale: Locale): ToolGuide {
 
 export const webVttGuide = {
   en: guide("en"), ja: guide("ja"), "zh-CN": guide("zh-CN"), "zh-TW": guide("zh-TW"), ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

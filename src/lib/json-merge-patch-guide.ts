@@ -1,9 +1,9 @@
-import type { ToolGuide } from "./tool-guides";
-import type { Locale } from "./preferences";
+import type { ToolGuide } from "./guide-schema.ts";
+import type { CoreLocale } from "./locales.ts";
 import { mergePatchMessages } from "../i18n/json-merge-patch.ts";
 import { MERGE_PATCH_TARGET_SAMPLE, MERGE_PATCH_SAMPLE } from "./tools/json-merge-patch-sample.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = mergePatchMessages[locale];
   return {
     introduction: m["tool.json-merge-patch.description"],
@@ -15,4 +15,4 @@ function guide(locale: Locale): ToolGuide {
 }
 export const mergePatchGuide = {
   en: guide("en"), ja: guide("ja"), "zh-CN": guide("zh-CN"), "zh-TW": guide("zh-TW"), ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

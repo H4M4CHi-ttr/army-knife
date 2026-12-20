@@ -1,5 +1,5 @@
-import type { Locale } from "./locales";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 import { fileHttpInspectorMessages } from "../i18n/file-http-inspectors.ts";
 
 type InspectorId = "sri" | "encoding" | "magic" | "user-agent" | "set-cookie";
@@ -10,7 +10,7 @@ const examples: Record<InspectorId, string> = {
   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/129.0 Safari/537.36 Edg/129.0",
   "set-cookie": "Set-Cookie: __Host-session=sample; Secure; HttpOnly; Path=/; SameSite=Lax",
 };
-const content: Record<Locale, Record<InspectorId, { steps: string[]; result: string }>> = {
+const content: Record<CoreLocale, Record<InspectorId, { steps: string[]; result: string }>> = {
   en: {
     sri: { steps: ["Select a local file (including empty files), or enter raw hexadecimal bytes.", "Choose SHA-256/384/512, inspect the digest, and replace the example HTML resource path."], result: "The exact bytes yield an integrity=sha256-… string. A line ending change also changes the digest." },
     encoding: { steps: ["Load a local text file as bytes; see the strict encoding and BOM interpretation.", "Inspect the CRLF/LF/CR counts. Only valid Unicode can be converted to BOM-free UTF-8."], result: "The sample is UTF-8 with BOM and contains one CRLF, one LF and one CR." },
@@ -48,7 +48,7 @@ const content: Record<Locale, Record<InspectorId, { steps: string[]; result: str
   },
 };
 
-function forLocale(id: InspectorId, locale: Locale): ToolGuide {
+function forLocale(id: InspectorId, locale: CoreLocale): ToolGuide {
   const name = ("tool." + id + ".description") as keyof typeof fileHttpInspectorMessages.en;
   const hint = ("tool." + id + ".hint") as keyof typeof fileHttpInspectorMessages.en;
   return {
@@ -59,7 +59,7 @@ function forLocale(id: InspectorId, locale: Locale): ToolGuide {
     limitations: [fileHttpInspectorMessages[locale][hint]],
   };
 }
-function createGuide(id: InspectorId): Record<Locale, ToolGuide> {
+function createGuide(id: InspectorId): Record<CoreLocale, ToolGuide> {
   return {
     en: forLocale(id, "en"),
     ja: forLocale(id, "ja"),
@@ -75,4 +75,4 @@ export const fileHttpInspectorGuides = {
   magic: createGuide("magic"),
   "user-agent": createGuide("user-agent"),
   "set-cookie": createGuide("set-cookie"),
-} satisfies Record<InspectorId, Record<Locale, ToolGuide>>;
+} satisfies Record<InspectorId, Record<CoreLocale, ToolGuide>>;

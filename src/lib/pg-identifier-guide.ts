@@ -1,9 +1,9 @@
 import { pgIdentifierMessages } from "../i18n/pg-identifier.ts";
-import type { Locale } from "./preferences";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 import { PG_IDENTIFIER_SAMPLE } from "./tools/pg-identifier-sample.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = pgIdentifierMessages[locale];
   return {
     introduction: m["pgIdentifier.guide"],
@@ -16,4 +16,4 @@ function guide(locale: Locale): ToolGuide {
 
 export const pgIdentifierGuide = {
   en: guide("en"), ja: guide("ja"), "zh-CN": guide("zh-CN"), "zh-TW": guide("zh-TW"), ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

@@ -2,7 +2,7 @@
 
 DevToys を補完する、ブラウザ内で動く開発者向けツール集です。入力したテキストやファイルをサーバーに送信せず、GitHub Pages の静的ファイルだけで処理します。
 
-**Vite+ / Vue 3.6 RC・Vapor Mode / shadcn-vue / Rust → WebAssembly** を使用。ライト・ダーク・システムテーマと、日本語・English・简体中文・繁體中文・한국어に対応しています。
+**Vite+ / Vue 3.6 RC・Vapor Mode / shadcn-vue / Rust → WebAssembly** を使用。ライト・ダーク・システムテーマと、日本語・English・简体中文・繁體中文・한국어・Español・Français・Deutsch・Português (Brasil)・Bahasa Indonesia・Tiếng Việt の 11 言語に対応しています。
 
 公開先は [H4M4CHi-ttr.github.io/army-knife/](https://h4m4chi-ttr.github.io/army-knife/) です。自分のリポジトリで公開する場合は [Pages の設定](#github-pages-への公開) を行ってください。
 
@@ -691,11 +691,12 @@ GitHub Actions でも同じ品質ゲートを実行し、ブラウザ検査を�
 
 [ワークフロー](.github/workflows/ci.yml) は pull request・`main` への push・手動実行でテストします。**成功した `main` の production build だけを Pages に渡します。** PR や他のブランチからは公開しません。Pages が未設定の場合は設定を自動変更せず、デプロイ段階で失敗します。
 
-Pages 用のベースパスは `/army-knife/` です。各ツールは `/army-knife/ja/tools/cidr/` のような通常 URL で直接開けます。5 言語それぞれの実 HTML に説明・使い方・例があり、同じページでツールを操作できます。旧 `#/tool/cidr` リンクも対応する通常ページへ移動します。無効にしたツールは説明だけ閲覧でき、操作には設定での有効化が必要です。[URL・静的生成の設計](docs/static-pages.md)、[GitHub の公式手順](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) と [CI の詳細](docs/testing.md#pages-deployment-and-permissions) を参照してください。
+Pages 用のベースパスは `/army-knife/` です。各ツールは `/army-knife/ja/tools/cidr/` のような通常 URL で直接開けます。11 言語それぞれの実 HTML に説明・使い方・例があり、同じページでツールを操作できます。旧 `#/tool/cidr` リンクも対応する通常ページへ移動します。無効にしたツールは説明だけ閲覧でき、操作には設定での有効化が必要です。[URL・静的生成の設計](docs/static-pages.md)、[対応言語と翻訳管理](docs/i18n.md)、[GitHub の公式手順](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) と [CI の詳細](docs/testing.md#pages-deployment-and-permissions) を参照してください。
 
 ## ドキュメントとライセンス
 
 - [DevToys との重複方針・計算仕様](docs/devtoys-coverage.md)
+- [対応言語と翻訳管理（11 言語）](docs/i18n.md)
 - [多言語フォントの生成・配信・ライセンス](docs/fonts.md)
 - [Vue 3.6 RC・Vapor の構成と互換性](docs/vapor.md)
 - [テスト・レビュー用 artifact・Pages デプロイ](docs/testing.md)

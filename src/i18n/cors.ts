@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/locales";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "cors.tableHint": "Scroll the table horizontally to read every condition. Keyboard: focus the table and use the arrow keys.",
@@ -298,4 +298,4 @@ const ko: Messages = {
   "errors.CORS_UNSAFE_HEADERS": "사용자가 설정 가능한 이름만 입력하세요. 브라우저 제어 이름, Sec-/Proxy-, 메서드 재정의와 *는 지원하지 않습니다.",
   "errors.CORS_STATUS": "100–599 사이의 세 자리 OPTIONS 상태를 입력하세요.",
 };
-export const corsMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const corsMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

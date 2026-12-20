@@ -1,9 +1,9 @@
 import { httpVaryMessages } from "../i18n/http-vary.ts";
-import type { Locale } from "./preferences";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 import { HTTP_VARY_SAMPLE } from "./tools/http-vary-sample.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = httpVaryMessages[locale];
   return {
     introduction: m["tool.http-vary.description"],
@@ -18,4 +18,4 @@ function guide(locale: Locale): ToolGuide {
 
 export const httpVaryGuide = {
   en: guide("en"), ja: guide("ja"), "zh-CN": guide("zh-CN"), "zh-TW": guide("zh-TW"), ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

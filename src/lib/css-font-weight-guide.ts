@@ -1,9 +1,9 @@
 import { cssFontWeightMessages } from "../i18n/css-font-weight.ts";
-import type { Locale } from "./preferences";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 import { CSS_FONT_WEIGHT_SAMPLE } from "./tools/css-font-weight.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = cssFontWeightMessages[locale];
   return {
     introduction: m["tool.css-font-weight.hint"],
@@ -23,4 +23,4 @@ export const cssFontWeightGuide = {
   "zh-CN": guide("zh-CN"),
   "zh-TW": guide("zh-TW"),
   ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

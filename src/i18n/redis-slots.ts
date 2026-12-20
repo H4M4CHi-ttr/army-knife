@@ -1,4 +1,4 @@
-import type { Locale } from "../lib/preferences";
+import type { CoreLocale } from "../lib/locales.ts";
 
 const en = {
   "tool.redis-slots.name": "Redis Cluster hash slots",
@@ -137,4 +137,4 @@ const ko: Messages = {
   "errors.REDIS_SLOTS_KEY_LIMIT": "디코딩한 키당 UTF-8 1,024바이트 이하여야 합니다.",
   "errors.REDIS_SLOTS_OUTPUT_LIMIT": "전체 보고서가 64 KiB를 넘습니다. 입력을 줄이세요.",
 };
-export const redisSlotsMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<Locale, Messages>;
+export const redisSlotsMessages = { en, ja, "zh-CN": zhCN, "zh-TW": zhTW, ko } satisfies Record<CoreLocale, Messages>;

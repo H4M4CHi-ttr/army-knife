@@ -1,9 +1,9 @@
-import type { Locale } from "./locales.ts";
-import type { ToolGuide } from "./tool-guides.ts";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 import { inspectorMessages } from "../i18n/inspectors.ts";
 
 type InspectorId = "text-stats" | "string-literals" | "http-reference" | "git-conflicts" | "color-converter";
-const LOCALES = ["ja","en","zh-CN","zh-TW","ko"] as const satisfies readonly Locale[];
+const CORE_LOCALES = ["ja", "en", "zh-CN", "zh-TW", "ko"] as const satisfies readonly CoreLocale[];
 
 const common = {
   ja: ["入力欄に値を入れるかサンプルを読み込みます。該当する変換方式・分類を選択します。", "結果・診断・制限を確認し、必要な場合だけコピーします。入力は保存・送信されません。"],
@@ -11,9 +11,9 @@ const common = {
   "zh-CN": ["输入内容或加载示例，并按需选择变换方式或类别。", "查看结果、诊断和限制；仅在需要时复制。输入不会被存储或发送。"],
   "zh-TW": ["輸入內容或載入範例，再依需要選擇轉換方式或類別。", "查看結果、診斷及限制；僅在需要時複製。輸入不會儲存或傳送。"],
   ko: ["입력하거나 예제를 불러온 뒤 변환 방식 또는 범주를 선택하세요.", "결과, 진단, 제한 사항을 확인하고 필요한 경우에만 복사하세요. 입력은 저장하거나 전송하지 않습니다."],
-} satisfies Record<Locale, readonly [string,string]>;
+} satisfies Record<CoreLocale, readonly [string,string]>;
 
-const examples: Record<InspectorId, { input: string; result: Record<Locale,string> }> = {
+const examples: Record<InspectorId, { input: string; result: Record<CoreLocale,string> }> = {
   "text-stats": {
     input: "Hello 👩‍💻\n日本語",
     result: {
@@ -66,7 +66,7 @@ const examples: Record<InspectorId, { input: string; result: Record<Locale,strin
   },
 };
 
-function buildGuide(id: InspectorId, locale: Locale): ToolGuide {
+function buildGuide(id: InspectorId, locale: CoreLocale): ToolGuide {
   const translated: Record<string,string> = inspectorMessages[locale];
   const key = "tool." + id;
   return {
@@ -86,6 +86,6 @@ function buildGuide(id: InspectorId, locale: Locale): ToolGuide {
 }
 export const inspectorGuides = Object.fromEntries(
   (Object.keys(examples) as InspectorId[]).map((id) => [
-    id, Object.fromEntries(LOCALES.map((locale) => [locale, buildGuide(id, locale)])),
+    id, Object.fromEntries(CORE_LOCALES.map((locale) => [locale, buildGuide(id, locale)])),
   ]),
-) as Record<InspectorId, Record<Locale, ToolGuide>>;
+) as Record<InspectorId, Record<CoreLocale, ToolGuide>>;

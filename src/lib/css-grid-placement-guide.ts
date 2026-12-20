@@ -1,9 +1,9 @@
 import { cssGridPlacementMessages } from "../i18n/css-grid-placement.ts";
 import { gridPlacementSample } from "./tools/css-grid-placement.ts";
-import type { Locale } from "./preferences";
-import type { ToolGuide } from "./tool-guides";
+import type { CoreLocale } from "./locales.ts";
+import type { ToolGuide } from "./guide-schema.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = cssGridPlacementMessages[locale];
   return {
     introduction: m["tool.css-grid-placement.hint"],
@@ -25,4 +25,4 @@ export const cssGridPlacementGuide = {
   "zh-CN": guide("zh-CN"),
   "zh-TW": guide("zh-TW"),
   ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

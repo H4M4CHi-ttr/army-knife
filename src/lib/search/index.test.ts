@@ -152,4 +152,24 @@ describe("local multilingual intent search", () => {
     expect(searchTools("unrelated kumquat pineapple astronomy").some((tool) => tool.id === "har"))
       .toBe(false);
   });
+
+  it("folds Latin diacritics, German ß, and Vietnamese đ while preserving Japanese voicing", () => {
+    const localized = createToolSearch(tools, [
+      { language: "es", labels: { "tool.url-encode.name": "Codificación de URL" }, intents: {} },
+      { language: "fr", labels: { "tool.css-specificity.name": "Calculateur de spécificité CSS" }, intents: {} },
+      { language: "de", labels: { "tool.data-units.name": "Datengröße-Konverter" }, intents: {} },
+      { language: "pt-BR", labels: { "tool.url-encode.name": "Codificação de URL" }, intents: {} },
+      { language: "vi", labels: { "tool.unicode.name": "Chuyển đổi mã Unicode" }, intents: {} },
+      { language: "ja", labels: { "tool.csv.name": "ばぶ" }, intents: {} },
+    ]);
+    expect(localized("codificacion de url")[0]?.id).toBe("url-encode");
+    expect(localized("specificite css")[0]?.id).toBe("css-specificity");
+    expect(localized("datengrosse konverter")[0]?.id).toBe("data-units");
+    expect(localized("codificacao de url")[0]?.id).toBe("url-encode");
+    expect(localized("chuyen doi ma unicode")[0]?.id).toBe("unicode");
+    expect(localized("chuye\u0302\u0309n doi unicode")[0]?.id).toBe("unicode");
+    expect(localized("ばぶ")[0]?.id).toBe("csv");
+    expect(localized("は\u3099ぶ")[0]?.id).toBe("csv");
+    expect(localized("はふ").some((tool) => tool.id === "csv")).toBe(false);
+  });
 });

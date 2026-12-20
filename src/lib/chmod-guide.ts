@@ -1,5 +1,5 @@
-import type { ToolGuide } from "./tool-guides";
-import type { Locale } from "./locales";
+import type { ToolGuide } from "./guide-schema.ts";
+import type { CoreLocale } from "./locales.ts";
 
 /** Synthetic examples shared by the public static pages; no runtime input. */
 export const chmodGuide = {
@@ -88,4 +88,4 @@ export const chmodGuide = {
       "디렉터리의 =는 명시하지 않은 setuid/setgid를 유지하고 u-s/g-s는 지웁니다. 복사되는 5자리 GNU 8진수 인수는 모든 특수 비트를 지정합니다. umask는 chmod와 별도인 생성 예제입니다.",
     ],
   },
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

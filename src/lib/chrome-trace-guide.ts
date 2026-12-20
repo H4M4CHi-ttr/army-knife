@@ -1,9 +1,9 @@
-import type { ToolGuide } from "./tool-guides";
-import type { Locale } from "./preferences";
+import type { ToolGuide } from "./guide-schema.ts";
+import type { CoreLocale } from "./locales.ts";
 import { chromeTraceMessages } from "../i18n/chrome-trace.ts";
 import { CHROME_TRACE_SAMPLE } from "./tools/chrome-trace-sample.ts";
 
-function guide(locale: Locale): ToolGuide {
+function guide(locale: CoreLocale): ToolGuide {
   const m = chromeTraceMessages[locale];
   return {
     introduction: m["chromeTrace.introduction"],
@@ -20,4 +20,4 @@ export const chromeTraceGuide = {
   "zh-CN": guide("zh-CN"),
   "zh-TW": guide("zh-TW"),
   ko: guide("ko"),
-} satisfies Record<Locale, ToolGuide>;
+} satisfies Record<CoreLocale, ToolGuide>;

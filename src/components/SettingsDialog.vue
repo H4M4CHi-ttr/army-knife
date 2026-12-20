@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import ToolIcon from "./ToolIcon.vue";
 import { settings, type Theme } from "@/lib/preferences";
-import { LANGUAGE_NAMES } from "@/lib/locales";
+import { languageNames } from "@/lib/locales";
 import { tools, type ToolId } from "@/lib/catalog";
 defineProps<{ open: boolean; fontError: boolean }>();
 const emit = defineEmits<{ "update:open": [value: boolean]; closed: [event: Event] }>();
@@ -74,7 +74,7 @@ function toggleTool(id: ToolId, enabled: boolean) {
           class="native-select language-select"
           data-testid="locale-select"
         >
-          <option v-for="(name, code) in LANGUAGE_NAMES" :key="code" :value="code" :lang="code">
+          <option v-for="(name, code) in languageNames" :key="code" :value="code" :lang="code">
             {{ name }}
           </option>
         </select>
