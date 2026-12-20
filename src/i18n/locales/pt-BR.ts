@@ -1,6 +1,16 @@
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesPtBR = {
+  "tool.stacking-context.name": "Ordem de empilhamento CSS",
+  "tool.stacking-context.description": "Veja por que um filho com z-index 999 pode ficar atrás de um irmão do elemento pai.",
+  "tool.stacking-context.hint": "Apenas estas três caixas com posição absoluta são simuladas. Empates no mesmo contexto seguem a ordem da árvore.",
+  "stack.tree": "A contém B. C vem depois de A no mesmo nível.",
+  "stack.format": "Digite auto ou 1 a 4 dígitos com sinal de menos opcional.",
+  "stack.order": "De trás para frente",
+  "stack.free": "Com A em auto, B é comparado diretamente com C. A fica no nível 0.",
+  "stack.group": "A cria um contexto de empilhamento. A e B formam um bloco em relação a C. B fica sobre o fundo de A.",
+  "stack.toggle": "Alterne A entre 0 e auto e compare a sobreposição.",
+  "stack.example": "C fica na frente. Ao alterar A para auto, B vem para a frente.",
   "tool.object-fit.name": "Prévia de CSS object-fit",
   "tool.object-fit.description": "Visualize o recorte e o espaçamento da imagem e copie o CSS de object-fit e object-position.",
   "tool.object-fit.hint": "Os valores são arredondados para 3 casas decimais. Regiões muito finas podem sumir na escala de visualização.",

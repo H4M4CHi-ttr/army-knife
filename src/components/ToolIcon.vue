@@ -65,6 +65,7 @@ const icons = {
   "mcp-tools-list": TableProperties,
   "pg-bind": CaseSensitive,
   "object-fit": Ruler,
+  "stacking-context": Ruler,
   "dns-serial": Network,
   "pg-numeric": Calculator,
   "pg-sequence": Ruler,

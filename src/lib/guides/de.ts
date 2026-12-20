@@ -18,6 +18,19 @@ export const guideLabelsDe = {
 } satisfies GuideLabels;
 
 export const toolGuidesDe = {
+  "stacking-context": {
+    "introduction": "A bildet einen Stapelkontext. A und B werden als Gruppe mit C verglichen. B liegt vor dem Hintergrund von A.",
+    "steps": [
+      "B ist ein Kind von A. C folgt auf derselben Ebene wie A.",
+      "Geben Sie auto oder 1 bis 4 Ziffern mit optionalem Minuszeichen ein.",
+      "Wechseln Sie A zwischen 0 und auto und vergleichen Sie die Überlappung."
+    ],
+    "exampleInput": "A: 0, B: 999, C: 1",
+    "exampleResult": "C liegt vorne. Bei auto für A rückt B nach vorne.",
+    "limitations": [
+      "Nur diese drei absolut positionierten Boxen werden dargestellt. Bei gleichem Rang im selben Kontext gilt die Baumreihenfolge."
+    ]
+  },
   "object-fit": {
     "introduction": "Testen Sie ein Thumbnail-Layout mit einer synthetischen Landschaft. Eine Bilddatei ist nicht nötig.",
     "steps": [

@@ -1,6 +1,16 @@
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesFr = {
+  "tool.stacking-context.name": "Ordre d’empilement CSS",
+  "tool.stacking-context.description": "Voyez pourquoi un enfant avec un z-index de 999 peut rester derrière un élément frère de son parent.",
+  "tool.stacking-context.hint": "Seules ces trois boîtes en position absolue sont modélisées. À niveau égal dans un contexte, l’ordre de l’arbre prévaut.",
+  "stack.tree": "A contient B. C suit A au même niveau.",
+  "stack.format": "Saisissez auto ou 1 à 4 chiffres, précédés éventuellement du signe moins.",
+  "stack.order": "De l’arrière vers l’avant",
+  "stack.free": "Si A vaut auto, B est comparé directement à C. A est au niveau 0.",
+  "stack.group": "A crée un contexte d’empilement. A et B forment un bloc face à C. B est peint sur le fond de A.",
+  "stack.toggle": "Basculez A entre 0 et auto et comparez la superposition.",
+  "stack.example": "C est au premier plan. Quand A passe à auto, B passe devant.",
   "tool.object-fit.name": "Aperçu CSS object-fit",
   "tool.object-fit.description": "Prévisualisez le recadrage et l’espacement d’une image, puis copiez le CSS object-fit et object-position.",
   "tool.object-fit.hint": "Les valeurs sont arrondies à 3 décimales. Les zones très fines peuvent disparaître à l’échelle de l’aperçu.",

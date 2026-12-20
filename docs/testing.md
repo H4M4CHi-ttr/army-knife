@@ -1,5 +1,14 @@
 # Testing and deployment
 
+## CSS stacking order (2026-12-21 JST)
+
+Unit and Vapor tests check tree order, negative levels, ties, invalid values
+and recovery. Chromium and Firefox use elementsFromPoint to check the
+painted order against the displayed order. Tests cover all 11 languages,
+desktop and mobile, both themes, keyboard use, search, paste and privacy.
+The public test opens the Japanese home and toggles the parent level.
+[Examples and limits](stacking-context.md).
+
 ## CSS object-fit preview (2026-12-20 JST)
 
 Unit tests cover five sizing modes, positive and negative free space, invalid
@@ -608,7 +617,7 @@ The HTML accessibility checker tests the limited rule set, input/finding bounds,
 
 Tests start a fresh production preview at `http://127.0.0.1:4173/army-knife/`. Reusing an existing server is disabled, so a developer's unrelated or stale server cannot satisfy the test. Browser contexts use English initially, UTC, reduced motion, and blocked service workers. The suite explicitly exercises all eleven supported locales.
 
-`tests/e2e/locales.spec.ts` adds Spanish, French, German, Brazilian Portuguese, Indonesian, and Vietnamese to the existing five-language coverage. In Chromium and Firefox at desktop and small viewports, it checks language selection and URLs, translated search and guides, an actual CIDR calculation with localized number formatting, loaded font faces, shared stylesheet reuse, light/dark screenshots, horizontal overflow, and language persistence across reloads. UI message tests require all 2,685 keys and matching interpolation parameters for every locale; guide tests require all 111 tools and preserve the English example inputs. Static-page verification checks all 1,232 localized documents and their reciprocal language links.
+`tests/e2e/locales.spec.ts` adds Spanish, French, German, Brazilian Portuguese, Indonesian, and Vietnamese to the existing five-language coverage. In Chromium and Firefox at desktop and small viewports, it checks language selection and URLs, translated search and guides, an actual CIDR calculation with localized number formatting, loaded font faces, shared stylesheet reuse, light/dark screenshots, horizontal overflow, and language persistence across reloads. UI message tests require all 2,695 keys and matching interpolation parameters for every locale; guide tests require all 112 tools and preserve the English example inputs. Static-page verification checks all 1,243 localized documents and their reciprocal language links.
 
 The browser scenarios verify:
 

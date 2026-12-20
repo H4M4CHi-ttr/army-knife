@@ -469,6 +469,19 @@ describe("App integration with real local tools", () => {
     expect(crop()).toBe("0, 0 · 1600 × 900 px");
   });
 
+  it("keeps the stacking preview in sync with edits and resets", async () => {
+    const wrapper = await mountPage(toolPath("en", "stacking-context"));
+    await expectElement(wrapper, "#stacking-context-input");
+    const order = () => wrapper.find('[data-testid="stack-order"]');
+    expect(order().text()).toBe("A → B → C");
+    await wrapper.get('[data-testid="stack-toggle"]').trigger("click");
+    expect(order().text()).toBe("A → C → B");
+    await wrapper.get("#stacking-context-C").setValue("10000");
+    expect(order().exists()).toBe(false);
+    await wrapper.get('[data-testid="stack-reset"]').trigger("click");
+    expect(order().text()).toBe("A → B → C");
+  });
+
   it("checks SOA wraparound and removes stale comparisons", async () => {
     const wrapper = await mountPage(toolPath("en", "dns-serial"));
     await expectElement(wrapper, "#dns-serial-input");

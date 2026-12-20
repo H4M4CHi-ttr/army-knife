@@ -1,6 +1,16 @@
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesEs = {
+  "tool.stacking-context.name": "Orden de apilamiento CSS",
+  "tool.stacking-context.description": "Descubre por qué un hijo con z-index 999 puede quedar detrás de un hermano de su padre.",
+  "tool.stacking-context.hint": "Solo se muestran estas tres cajas con posición absoluta. En un mismo contexto, los empates siguen el orden del árbol.",
+  "stack.tree": "A contiene a B. C es hermano de A y va después.",
+  "stack.format": "Escribe auto o de 1 a 4 dígitos con signo menos opcional.",
+  "stack.order": "De atrás hacia delante",
+  "stack.free": "Con A en auto, B compite directamente con C. A ocupa el nivel 0.",
+  "stack.group": "A crea un contexto de apilamiento. A y B se comparan en bloque con C. B se pinta sobre el fondo de A.",
+  "stack.toggle": "Alterna A entre 0 y auto y compara la superposición.",
+  "stack.example": "C queda delante. Al cambiar A a auto, B pasa al frente.",
   "tool.object-fit.name": "Vista previa de CSS object-fit",
   "tool.object-fit.description": "Previsualiza el recorte y el espacio de una imagen, y copia el CSS de object-fit y object-position.",
   "tool.object-fit.hint": "Los valores se redondean a 3 decimales. Las regiones muy estrechas pueden desaparecer a escala de vista previa.",

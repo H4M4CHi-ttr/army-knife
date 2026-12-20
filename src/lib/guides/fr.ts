@@ -18,6 +18,19 @@ export const guideLabelsFr = {
 } satisfies GuideLabels;
 
 export const toolGuidesFr = {
+  "stacking-context": {
+    "introduction": "A crée un contexte d’empilement. A et B forment un bloc face à C. B est peint sur le fond de A.",
+    "steps": [
+      "A contient B. C suit A au même niveau.",
+      "Saisissez auto ou 1 à 4 chiffres, précédés éventuellement du signe moins.",
+      "Basculez A entre 0 et auto et comparez la superposition."
+    ],
+    "exampleInput": "A: 0, B: 999, C: 1",
+    "exampleResult": "C est au premier plan. Quand A passe à auto, B passe devant.",
+    "limitations": [
+      "Seules ces trois boîtes en position absolue sont modélisées. À niveau égal dans un contexte, l’ordre de l’arbre prévaut."
+    ]
+  },
   "object-fit": {
     "introduction": "Testez une mise en page de miniature avec un paysage synthétique. Aucun fichier image n’est requis.",
     "steps": [

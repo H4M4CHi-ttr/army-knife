@@ -18,6 +18,19 @@ export const guideLabelsVi = {
 } satisfies GuideLabels;
 
 export const toolGuidesVi = {
+  "stacking-context": {
+    "introduction": "A tạo ngữ cảnh xếp lớp. A và B được so sánh với C theo nhóm. B nằm trên nền của A.",
+    "steps": [
+      "A chứa B. C đứng sau và cùng cấp với A.",
+      "Nhập auto hoặc 1–4 chữ số, có thể thêm dấu trừ ở đầu.",
+      "Chuyển A giữa 0 và auto rồi so sánh phần chồng lên nhau."
+    ],
+    "exampleInput": "A: 0, B: 999, C: 1",
+    "exampleResult": "C ở trước cùng. Đổi A thành auto sẽ đưa B lên trước.",
+    "limitations": [
+      "Chỉ mô phỏng ba hộp định vị tuyệt đối. Khi cùng mức trong một ngữ cảnh, thứ tự cây quyết định."
+    ]
+  },
   "object-fit": {
     "introduction": "Thử bố cục ảnh thu nhỏ bằng cảnh quan tổng hợp. Không cần tệp ảnh.",
     "steps": [

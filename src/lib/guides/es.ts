@@ -18,6 +18,19 @@ export const guideLabelsEs = {
 } satisfies GuideLabels;
 
 export const toolGuidesEs = {
+  "stacking-context": {
+    "introduction": "A crea un contexto de apilamiento. A y B se comparan en bloque con C. B se pinta sobre el fondo de A.",
+    "steps": [
+      "A contiene a B. C es hermano de A y va después.",
+      "Escribe auto o de 1 a 4 dígitos con signo menos opcional.",
+      "Alterna A entre 0 y auto y compara la superposición."
+    ],
+    "exampleInput": "A: 0, B: 999, C: 1",
+    "exampleResult": "C queda delante. Al cambiar A a auto, B pasa al frente.",
+    "limitations": [
+      "Solo se muestran estas tres cajas con posición absoluta. En un mismo contexto, los empates siguen el orden del árbol."
+    ]
+  },
   "object-fit": {
     "introduction": "Prueba un diseño de miniatura con un paisaje sintético. No hace falta ningún archivo de imagen.",
     "steps": [

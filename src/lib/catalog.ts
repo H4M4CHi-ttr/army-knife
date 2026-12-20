@@ -25,6 +25,7 @@ export type ToolId =
   | "mcp-tools-list"
   | "pg-bind"
   | "object-fit"
+  | "stacking-context"
   | "dns-serial"
   | "pg-numeric"
   | "pg-sequence"
@@ -173,6 +174,8 @@ export const tools: readonly ToolDefinition[] = [
     keywords: "postgres postgresql sql bind prepared statement positional placeholder バインド 绑定 繫結 바인드", color: "green" },
   { id: "object-fit", category: "design", wasm: false, devtoys: false,
     keywords: "css object-fit object-position cover contain scale-down fill crop image position 画像 切り抜き 裁剪 圖片 이미지", color: "blue" },
+  { id: "stacking-context", category: "design", wasm: false, devtoys: false,
+    keywords: "css z-index stacking context paint order positioned layers auto 重なり 描画順 层叠 堆疊 쌓임", color: "blue" },
   { id: "dns-serial", category: "network", wasm: false, devtoys: false,
     keywords: "dns soa serial rfc 1982 zone text version wraparound シリアル ゾーン 序列号 序號 일련번호", color: "blue" },
   { id: "pg-numeric", category: "data", wasm: false, devtoys: false,

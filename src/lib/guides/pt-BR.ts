@@ -18,6 +18,19 @@ export const guideLabelsPtBR = {
 } satisfies GuideLabels;
 
 export const toolGuidesPtBR = {
+  "stacking-context": {
+    "introduction": "A cria um contexto de empilhamento. A e B formam um bloco em relação a C. B fica sobre o fundo de A.",
+    "steps": [
+      "A contém B. C vem depois de A no mesmo nível.",
+      "Digite auto ou 1 a 4 dígitos com sinal de menos opcional.",
+      "Alterne A entre 0 e auto e compare a sobreposição."
+    ],
+    "exampleInput": "A: 0, B: 999, C: 1",
+    "exampleResult": "C fica na frente. Ao alterar A para auto, B vem para a frente.",
+    "limitations": [
+      "Apenas estas três caixas com posição absoluta são simuladas. Empates no mesmo contexto seguem a ordem da árvore."
+    ]
+  },
   "object-fit": {
     "introduction": "Teste um layout de miniatura com uma paisagem sintética. Nenhum arquivo de imagem é necessário.",
     "steps": [
