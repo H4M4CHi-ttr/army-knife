@@ -18,6 +18,20 @@ export const guideLabelsPtBR = {
 } satisfies GuideLabels;
 
 export const toolGuidesPtBR = {
+  "css-width": {
+    "introduction": "Se min-width superar max-width, min-width prevalece.",
+    "steps": [
+      "Digite de 1 a 4 dígitos (0–9999 px). max-width também aceita none.",
+      "Informe o preenchimento e a espessura da borda sólida por lado.",
+      "Compare a largura do conteúdo e a largura total das duas caixas."
+    ],
+    "exampleInput": "width: 400px; min-width: 320px; max-width: 280px; padding: 16px; border: 2px solid;",
+    "exampleResult": "O mínimo de 320 px prevalece. A largura total é 356 px em content-box e 320 px em border-box.",
+    "limitations": [
+      "Tamanhos fixos em pixels para um bloco normal. As barras usam a mesma escala e excluem margens.",
+      "A largura externa não pode ser menor que a soma do preenchimento e das bordas."
+    ]
+  },
   "stacking-context": {
     "introduction": "A cria um contexto de empilhamento. A e B formam um bloco em relação a C. B fica sobre o fundo de A.",
     "steps": [

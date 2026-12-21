@@ -1,6 +1,18 @@
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesId = {
+  "tool.css-width.name": "Batas lebar CSS",
+  "tool.css-width.description": "Bandingkan efek min-width dan max-width pada lebar akhir untuk kedua mode box-sizing.",
+  "tool.css-width.hint": "Ukuran piksel tetap untuk blok biasa. Skala batang sama dan tidak mencakup margin.",
+  "widthCalc.format": "Masukkan 1–4 digit (0–9999 px). max-width juga menerima none.",
+  "widthCalc.edges": "Atur padding dan lebar garis tepi solid per sisi.",
+  "widthCalc.target": "Lebar setelah pembatasan",
+  "widthCalc.conflict": "Jika min-width melebihi max-width, min-width diutamakan.",
+  "widthCalc.floor": "Lebar kotak tidak bisa kurang dari jumlah padding dan garis tepi.",
+  "widthCalc.total": "Termasuk tepi",
+  "widthCalc.content": "Konten",
+  "widthCalc.compare": "Bandingkan lebar konten dan lebar total kedua kotak.",
+  "widthCalc.example": "Minimum 320 px berlaku. Lebar total content-box 356 px dan border-box 320 px.",
   "tool.stacking-context.name": "Urutan tumpukan CSS",
   "tool.stacking-context.description": "Lihat mengapa anak dengan z-index 999 bisa berada di belakang saudara elemen induknya.",
   "tool.stacking-context.hint": "Hanya tiga kotak berposisi absolut ini yang dimodelkan. Tingkat yang sama dalam satu konteks mengikuti urutan pohon.",

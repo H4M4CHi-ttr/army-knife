@@ -1,0 +1,72 @@
+export const cssWidthMessages = {
+  "en": {
+    "tool.css-width.name": "CSS width constraints",
+    "tool.css-width.description": "See how min-width and max-width affect the final width under both box-sizing modes.",
+    "tool.css-width.hint": "Fixed pixel sizes for a normal block. The bars share a scale. Margins are excluded.",
+    "widthCalc.format": "Enter 1–4 digits (0–9999 px). max-width also accepts none.",
+    "widthCalc.edges": "Set padding and solid border width per side.",
+    "widthCalc.target": "Constrained width",
+    "widthCalc.conflict": "If min-width exceeds max-width, min-width wins.",
+    "widthCalc.floor": "The border box cannot be narrower than its padding and borders combined.",
+    "widthCalc.total": "Including borders",
+    "widthCalc.content": "Content",
+    "widthCalc.compare": "Compare the content and border widths of the two boxes.",
+    "widthCalc.example": "The minimum wins at 320 px. Total widths are 356 px for content-box and 320 px for border-box."
+  },
+  "ja": {
+    "tool.css-width.name": "CSS 幅の制約比較",
+    "tool.css-width.description": "min-width と max-width が最終的な幅にどう影響するか、2種類の box-sizing で比較します。",
+    "tool.css-width.hint": "通常のブロックの固定 px 指定が対象です。棒は共通の縮尺で、マージンは含みません。",
+    "widthCalc.format": "半角数字1〜4桁（0〜9999 px）で入力します。max-width には none も使えます。",
+    "widthCalc.edges": "padding と実線の枠幅は片側の値を指定します。",
+    "widthCalc.target": "制約適用後の幅",
+    "widthCalc.conflict": "min-width が max-width を超えると min-width が優先されます。",
+    "widthCalc.floor": "border-box でも左右の padding と枠線の合計より幅を小さくできません。",
+    "widthCalc.total": "枠線込み",
+    "widthCalc.content": "内容幅",
+    "widthCalc.compare": "2つのボックスで内容幅と枠線込みの幅を見比べます。",
+    "widthCalc.example": "最小幅の 320 px が優先され、枠線込みの幅は content-box で 356 px、border-box で 320 px です。"
+  },
+  "zh-CN": {
+    "tool.css-width.name": "CSS 宽度约束",
+    "tool.css-width.description": "比较两种 box-sizing 下 min-width 和 max-width 对最终宽度的影响。",
+    "tool.css-width.hint": "仅计算普通块的固定像素尺寸。条形图比例一致，不含外边距。",
+    "widthCalc.format": "输入 1 至 4 位数字（0–9999 px）。max-width 也接受 none。",
+    "widthCalc.edges": "填写每侧的内边距和实线边框宽度。",
+    "widthCalc.target": "约束后的宽度",
+    "widthCalc.conflict": "当 min-width 大于 max-width 时，以 min-width 为准。",
+    "widthCalc.floor": "边框盒不能小于两侧内边距和边框的总宽度。",
+    "widthCalc.total": "含边框",
+    "widthCalc.content": "内容宽度",
+    "widthCalc.compare": "比较两个盒子的内容宽度和含边框宽度。",
+    "widthCalc.example": "最小宽度 320 px 优先。总宽度为 content-box 356 px、border-box 320 px。"
+  },
+  "zh-TW": {
+    "tool.css-width.name": "CSS 寬度限制",
+    "tool.css-width.description": "比較兩種 box-sizing 下 min-width 和 max-width 對最終寬度的影響。",
+    "tool.css-width.hint": "僅計算一般區塊的固定像素尺寸。長條圖比例相同，不含外距。",
+    "widthCalc.format": "輸入 1 至 4 位數字（0–9999 px）。max-width 也可填 none。",
+    "widthCalc.edges": "設定每側的內距與實線框線寬度。",
+    "widthCalc.target": "套用限制後的寬度",
+    "widthCalc.conflict": "當 min-width 大於 max-width 時，以 min-width 為準。",
+    "widthCalc.floor": "邊框盒不能小於兩側內距與邊框的總寬度。",
+    "widthCalc.total": "含邊框",
+    "widthCalc.content": "內容寬度",
+    "widthCalc.compare": "比較兩個盒子的內容寬度與含邊框寬度。",
+    "widthCalc.example": "最小寬度 320 px 優先。總寬度為 content-box 356 px、border-box 320 px。"
+  },
+  "ko": {
+    "tool.css-width.name": "CSS 너비 제약",
+    "tool.css-width.description": "두 box-sizing 방식에서 min-width와 max-width가 최종 너비에 미치는 영향을 비교하세요.",
+    "tool.css-width.hint": "일반 블록의 고정 픽셀 크기만 계산합니다. 두 막대는 같은 축척이며 마진은 제외됩니다.",
+    "widthCalc.format": "숫자 1~4자리(0~9999 px)를 입력하세요. max-width에는 none도 가능합니다.",
+    "widthCalc.edges": "한쪽의 패딩과 실선 테두리 너비를 지정하세요.",
+    "widthCalc.target": "제약 적용 후 너비",
+    "widthCalc.conflict": "min-width가 max-width보다 크면 min-width가 우선합니다.",
+    "widthCalc.floor": "테두리 상자는 양쪽 패딩과 테두리 너비의 합보다 작아질 수 없습니다.",
+    "widthCalc.total": "테두리 포함",
+    "widthCalc.content": "콘텐츠 너비",
+    "widthCalc.compare": "두 상자의 콘텐츠 너비와 테두리 포함 너비를 비교하세요.",
+    "widthCalc.example": "최소 너비 320 px이 우선합니다. 전체 너비는 content-box 356 px, border-box 320 px입니다."
+  }
+} as const;

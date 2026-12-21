@@ -1,5 +1,13 @@
 # DevToys overlap policy
 
+## CSS width constraints (2026-12-22 JST)
+
+The [DevToys catalog](https://devtoys.app/) does not list a CSS width constraint
+calculator. Army Knife's unit converter converts lengths. This tool compares
+content-box and border-box after applying minimum and maximum widths.
+It defaults **on**.
+[Examples and limits](css-width.md).
+
 ## CSS stacking order (2026-12-21 JST)
 
 The [DevToys catalog](https://devtoys.app/) has no CSS stacking context

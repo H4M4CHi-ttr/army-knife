@@ -1,6 +1,18 @@
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesPtBR = {
+  "tool.css-width.name": "Limites de largura CSS",
+  "tool.css-width.description": "Compare o efeito de min-width e max-width na largura final nos dois modos de box-sizing.",
+  "tool.css-width.hint": "Tamanhos fixos em pixels para um bloco normal. As barras usam a mesma escala e excluem margens.",
+  "widthCalc.format": "Digite de 1 a 4 dígitos (0–9999 px). max-width também aceita none.",
+  "widthCalc.edges": "Informe o preenchimento e a espessura da borda sólida por lado.",
+  "widthCalc.target": "Largura ajustada",
+  "widthCalc.conflict": "Se min-width superar max-width, min-width prevalece.",
+  "widthCalc.floor": "A largura externa não pode ser menor que a soma do preenchimento e das bordas.",
+  "widthCalc.total": "Com bordas",
+  "widthCalc.content": "Conteúdo",
+  "widthCalc.compare": "Compare a largura do conteúdo e a largura total das duas caixas.",
+  "widthCalc.example": "O mínimo de 320 px prevalece. A largura total é 356 px em content-box e 320 px em border-box.",
   "tool.stacking-context.name": "Ordem de empilhamento CSS",
   "tool.stacking-context.description": "Veja por que um filho com z-index 999 pode ficar atrás de um irmão do elemento pai.",
   "tool.stacking-context.hint": "Apenas estas três caixas com posição absoluta são simuladas. Empates no mesmo contexto seguem a ordem da árvore.",

@@ -18,6 +18,20 @@ export const guideLabelsDe = {
 } satisfies GuideLabels;
 
 export const toolGuidesDe = {
+  "css-width": {
+    "introduction": "Ist min-width größer als max-width, hat min-width Vorrang.",
+    "steps": [
+      "Geben Sie 1 bis 4 Ziffern ein (0–9999 px). Für max-width ist auch none möglich.",
+      "Geben Sie Innenabstand und durchgezogene Rahmenbreite pro Seite an.",
+      "Vergleichen Sie Inhalts- und Gesamtbreite beider Boxen."
+    ],
+    "exampleInput": "width: 400px; min-width: 320px; max-width: 280px; padding: 16px; border: 2px solid;",
+    "exampleResult": "Das Minimum von 320 px gilt. Die Gesamtbreite beträgt 356 px bei content-box und 320 px bei border-box.",
+    "limitations": [
+      "Feste Pixelwerte für einen normalen Block. Beide Balken haben denselben Maßstab. Außenabstände sind ausgeschlossen.",
+      "Die Rahmenbox ist mindestens so breit wie Innenabstände und Rahmen zusammen."
+    ]
+  },
   "stacking-context": {
     "introduction": "A bildet einen Stapelkontext. A und B werden als Gruppe mit C verglichen. B liegt vor dem Hintergrund von A.",
     "steps": [

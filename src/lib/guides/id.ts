@@ -18,6 +18,20 @@ export const guideLabelsId = {
 } satisfies GuideLabels;
 
 export const toolGuidesId = {
+  "css-width": {
+    "introduction": "Jika min-width melebihi max-width, min-width diutamakan.",
+    "steps": [
+      "Masukkan 1–4 digit (0–9999 px). max-width juga menerima none.",
+      "Atur padding dan lebar garis tepi solid per sisi.",
+      "Bandingkan lebar konten dan lebar total kedua kotak."
+    ],
+    "exampleInput": "width: 400px; min-width: 320px; max-width: 280px; padding: 16px; border: 2px solid;",
+    "exampleResult": "Minimum 320 px berlaku. Lebar total content-box 356 px dan border-box 320 px.",
+    "limitations": [
+      "Ukuran piksel tetap untuk blok biasa. Skala batang sama dan tidak mencakup margin.",
+      "Lebar kotak tidak bisa kurang dari jumlah padding dan garis tepi."
+    ]
+  },
   "stacking-context": {
     "introduction": "A membentuk konteks tumpukan. A dan B dibandingkan sebagai satu grup dengan C. B digambar di atas latar A.",
     "steps": [

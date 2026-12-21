@@ -1,6 +1,18 @@
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesEs = {
+  "tool.css-width.name": "Límites de ancho CSS",
+  "tool.css-width.description": "Compara el efecto de min-width y max-width en el ancho final con ambos modos de box-sizing.",
+  "tool.css-width.hint": "Tamaños fijos en píxeles para un bloque normal. Las barras usan la misma escala y excluyen los márgenes.",
+  "widthCalc.format": "Introduce de 1 a 4 dígitos (0–9999 px). max-width también admite none.",
+  "widthCalc.edges": "Indica el relleno y el grosor del borde sólido por lado.",
+  "widthCalc.target": "Ancho ajustado",
+  "widthCalc.conflict": "Si min-width supera max-width, prevalece min-width.",
+  "widthCalc.floor": "El ancho exterior no puede ser menor que la suma del relleno y los bordes.",
+  "widthCalc.total": "Con bordes",
+  "widthCalc.content": "Contenido",
+  "widthCalc.compare": "Compara el ancho del contenido y el total de ambas cajas.",
+  "widthCalc.example": "Prevalece el mínimo de 320 px. El ancho total es 356 px con content-box y 320 px con border-box.",
   "tool.stacking-context.name": "Orden de apilamiento CSS",
   "tool.stacking-context.description": "Descubre por qué un hijo con z-index 999 puede quedar detrás de un hermano de su padre.",
   "tool.stacking-context.hint": "Solo se muestran estas tres cajas con posición absoluta. En un mismo contexto, los empates siguen el orden del árbol.",
