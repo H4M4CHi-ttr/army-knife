@@ -1,6 +1,18 @@
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesDe = {
+  "tool.css-width.name": "CSS-Breitenbegrenzung",
+  "tool.css-width.description": "Vergleichen Sie die Wirkung von min-width und max-width auf die Breite in beiden Modi von box-sizing.",
+  "tool.css-width.hint": "Feste Pixelwerte für einen normalen Block. Beide Balken haben denselben Maßstab. Außenabstände sind ausgeschlossen.",
+  "widthCalc.format": "Geben Sie 1 bis 4 Ziffern ein (0–9999 px). Für max-width ist auch none möglich.",
+  "widthCalc.edges": "Geben Sie Innenabstand und durchgezogene Rahmenbreite pro Seite an.",
+  "widthCalc.target": "Begrenzte Breite",
+  "widthCalc.conflict": "Ist min-width größer als max-width, hat min-width Vorrang.",
+  "widthCalc.floor": "Die Rahmenbox ist mindestens so breit wie Innenabstände und Rahmen zusammen.",
+  "widthCalc.total": "Mit Rahmen",
+  "widthCalc.content": "Inhalt",
+  "widthCalc.compare": "Vergleichen Sie Inhalts- und Gesamtbreite beider Boxen.",
+  "widthCalc.example": "Das Minimum von 320 px gilt. Die Gesamtbreite beträgt 356 px bei content-box und 320 px bei border-box.",
   "tool.stacking-context.name": "CSS-Stapelreihenfolge",
   "tool.stacking-context.description": "Prüfen Sie, warum ein Kind mit z-index 999 hinter einem Geschwisterelement seines Elternelements liegen kann.",
   "tool.stacking-context.hint": "Nur diese drei absolut positionierten Boxen werden dargestellt. Bei gleichem Rang im selben Kontext gilt die Baumreihenfolge.",

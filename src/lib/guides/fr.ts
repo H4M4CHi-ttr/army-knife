@@ -18,6 +18,20 @@ export const guideLabelsFr = {
 } satisfies GuideLabels;
 
 export const toolGuidesFr = {
+  "css-width": {
+    "introduction": "Si min-width dépasse max-width, min-width prévaut.",
+    "steps": [
+      "Saisissez 1 à 4 chiffres (0–9999 px). max-width accepte aussi none.",
+      "Indiquez le remplissage et la largeur de bordure pleine par côté.",
+      "Comparez la largeur du contenu et la largeur totale des deux boîtes."
+    ],
+    "exampleInput": "width: 400px; min-width: 320px; max-width: 280px; padding: 16px; border: 2px solid;",
+    "exampleResult": "Le minimum de 320 px prévaut. La largeur totale vaut 356 px en content-box et 320 px en border-box.",
+    "limitations": [
+      "Dimensions fixes en pixels pour un bloc normal. Les barres utilisent la même échelle, hors marges.",
+      "La boîte de bordure ne peut pas être plus étroite que la somme des remplissages et des bordures."
+    ]
+  },
   "stacking-context": {
     "introduction": "A crée un contexte d’empilement. A et B forment un bloc face à C. B est peint sur le fond de A.",
     "steps": [

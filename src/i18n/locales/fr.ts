@@ -1,6 +1,18 @@
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesFr = {
+  "tool.css-width.name": "Contraintes de largeur CSS",
+  "tool.css-width.description": "Comparez l’effet de min-width et max-width sur la largeur finale selon le mode de box-sizing.",
+  "tool.css-width.hint": "Dimensions fixes en pixels pour un bloc normal. Les barres utilisent la même échelle, hors marges.",
+  "widthCalc.format": "Saisissez 1 à 4 chiffres (0–9999 px). max-width accepte aussi none.",
+  "widthCalc.edges": "Indiquez le remplissage et la largeur de bordure pleine par côté.",
+  "widthCalc.target": "Largeur après contraintes",
+  "widthCalc.conflict": "Si min-width dépasse max-width, min-width prévaut.",
+  "widthCalc.floor": "La boîte de bordure ne peut pas être plus étroite que la somme des remplissages et des bordures.",
+  "widthCalc.total": "Bordures incluses",
+  "widthCalc.content": "Contenu",
+  "widthCalc.compare": "Comparez la largeur du contenu et la largeur totale des deux boîtes.",
+  "widthCalc.example": "Le minimum de 320 px prévaut. La largeur totale vaut 356 px en content-box et 320 px en border-box.",
   "tool.stacking-context.name": "Ordre d’empilement CSS",
   "tool.stacking-context.description": "Voyez pourquoi un enfant avec un z-index de 999 peut rester derrière un élément frère de son parent.",
   "tool.stacking-context.hint": "Seules ces trois boîtes en position absolue sont modélisées. À niveau égal dans un contexte, l’ordre de l’arbre prévaut.",

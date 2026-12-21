@@ -1,4 +1,5 @@
 import { objectFitMessages } from "./object-fit.ts";
+import { cssWidthMessages } from "./css-width.ts";
 import { stackingContextMessages } from "./stacking-context.ts";
 import { dnsSerialMessages } from "./dns-serial.ts";
 import { pgNumericMessages } from "./pg-numeric.ts";
@@ -84,6 +85,7 @@ import { pageStateMessages } from "./page-states.ts";
 export const coreMessages = {
   en: {
     ...objectFitMessages.en,
+    ...cssWidthMessages.en,
     ...stackingContextMessages.en,
     ...dnsSerialMessages.en,
     ...pgNumericMessages.en,
@@ -162,6 +164,7 @@ export const coreMessages = {
   },
   ja: {
     ...objectFitMessages.ja,
+    ...cssWidthMessages.ja,
     ...stackingContextMessages.ja,
     ...dnsSerialMessages.ja,
     ...pgNumericMessages.ja,
@@ -240,6 +243,7 @@ export const coreMessages = {
   },
   "zh-CN": {
     ...objectFitMessages["zh-CN"],
+    ...cssWidthMessages["zh-CN"],
     ...stackingContextMessages["zh-CN"],
     ...dnsSerialMessages["zh-CN"],
     ...pgNumericMessages["zh-CN"],
@@ -318,6 +322,7 @@ export const coreMessages = {
   },
   "zh-TW": {
     ...objectFitMessages["zh-TW"],
+    ...cssWidthMessages["zh-TW"],
     ...stackingContextMessages["zh-TW"],
     ...dnsSerialMessages["zh-TW"],
     ...pgNumericMessages["zh-TW"],
@@ -396,6 +401,7 @@ export const coreMessages = {
   },
   ko: {
     ...objectFitMessages.ko,
+    ...cssWidthMessages.ko,
     ...stackingContextMessages.ko,
     ...dnsSerialMessages.ko,
     ...pgNumericMessages.ko,

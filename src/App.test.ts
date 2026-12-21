@@ -469,6 +469,19 @@ describe("App integration with real local tools", () => {
     expect(crop()).toBe("0, 0 · 1600 × 900 px");
   });
 
+  it("recomputes CSS widths and removes invalid results", async () => {
+    const wrapper = await mountPage(toolPath("en", "css-width"));
+    await expectElement(wrapper, "#css-width-input");
+    const total = () => wrapper.find('[data-testid="border-box-total"]');
+    expect(total().text()).toBe("320 px");
+    await wrapper.get("#css-width-max-width").setValue("none");
+    expect(total().text()).toBe("400 px");
+    await wrapper.get("#css-width-padding").setValue("-1");
+    expect(total().exists()).toBe(false);
+    await wrapper.get('[data-testid="width-reset"]').trigger("click");
+    expect(total().text()).toBe("320 px");
+  });
+
   it("keeps the stacking preview in sync with edits and resets", async () => {
     const wrapper = await mountPage(toolPath("en", "stacking-context"));
     await expectElement(wrapper, "#stacking-context-input");

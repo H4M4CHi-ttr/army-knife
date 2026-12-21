@@ -1,6 +1,18 @@
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesVi = {
+  "tool.css-width.name": "Giới hạn chiều rộng CSS",
+  "tool.css-width.description": "So sánh tác động của min-width và max-width đến chiều rộng cuối cùng ở cả hai chế độ box-sizing.",
+  "tool.css-width.hint": "Kích thước pixel cố định cho khối thông thường. Hai thanh cùng tỉ lệ và không tính lề ngoài.",
+  "widthCalc.format": "Nhập 1–4 chữ số (0–9999 px). max-width cũng nhận none.",
+  "widthCalc.edges": "Đặt khoảng đệm và độ rộng viền liền cho mỗi bên.",
+  "widthCalc.target": "Chiều rộng sau giới hạn",
+  "widthCalc.conflict": "Nếu min-width lớn hơn max-width, min-width được ưu tiên.",
+  "widthCalc.floor": "Hộp viền không thể hẹp hơn tổng khoảng đệm và viền.",
+  "widthCalc.total": "Gồm viền",
+  "widthCalc.content": "Nội dung",
+  "widthCalc.compare": "So sánh chiều rộng nội dung và chiều rộng tổng của hai hộp.",
+  "widthCalc.example": "Mức tối thiểu 320 px được ưu tiên. Tổng chiều rộng là 356 px với content-box và 320 px với border-box.",
   "tool.stacking-context.name": "Thứ tự xếp lớp CSS",
   "tool.stacking-context.description": "Xem vì sao phần tử con có z-index 999 có thể nằm sau phần tử cùng cấp với cha.",
   "tool.stacking-context.hint": "Chỉ mô phỏng ba hộp định vị tuyệt đối. Khi cùng mức trong một ngữ cảnh, thứ tự cây quyết định.",

@@ -18,6 +18,20 @@ export const guideLabelsEs = {
 } satisfies GuideLabels;
 
 export const toolGuidesEs = {
+  "css-width": {
+    "introduction": "Si min-width supera max-width, prevalece min-width.",
+    "steps": [
+      "Introduce de 1 a 4 dígitos (0–9999 px). max-width también admite none.",
+      "Indica el relleno y el grosor del borde sólido por lado.",
+      "Compara el ancho del contenido y el total de ambas cajas."
+    ],
+    "exampleInput": "width: 400px; min-width: 320px; max-width: 280px; padding: 16px; border: 2px solid;",
+    "exampleResult": "Prevalece el mínimo de 320 px. El ancho total es 356 px con content-box y 320 px con border-box.",
+    "limitations": [
+      "Tamaños fijos en píxeles para un bloque normal. Las barras usan la misma escala y excluyen los márgenes.",
+      "El ancho exterior no puede ser menor que la suma del relleno y los bordes."
+    ]
+  },
   "stacking-context": {
     "introduction": "A crea un contexto de apilamiento. A y B se comparan en bloque con C. B se pinta sobre el fondo de A.",
     "steps": [

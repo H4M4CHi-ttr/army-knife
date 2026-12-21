@@ -10,6 +10,7 @@ DevToys を補完する、ブラウザ内で動く開発者向けツール集で
 
 | ツール                  | 主な機能                                                                    | 処理                | 初期状態 |
 | ----------------------- | --------------------------------------------------------------------------- | ------------------- | -------- |
+| CSS 幅の制約比較 | min-width と max-width の優先関係、余白・枠線を含む幅を box-sizing 別に確認。 [例と上限](docs/css-width.md) | TypeScript / 即時 | オン |
 | CSS の重なり順 | 親の z-index を 0 と auto で切り替え、子要素が隠れる理由を実際の描画順から確認。 [例と上限](docs/stacking-context.md) | TypeScript / 即時 | オン |
 | object-fit プレビュー | 画像の切り抜きと余白を確認し、object-fit と object-position の CSS をコピー。 [例と上限](docs/object-fit.md) | TypeScript / 即時 | オン |
 | DNS SOA シリアル比較 | 上限をまたいだ更新の新旧と、現在より新しい番号の範囲を確認。 [例と上限](docs/dns-serial.md) | TypeScript / 即時 | オン |

@@ -1,4 +1,5 @@
 import { objectFitGuide } from "./object-fit-guide.ts";
+import { cssWidthGuide } from "./css-width-guide.ts";
 import { stackingContextGuide } from "./stacking-context-guide.ts";
 import { dnsSerialGuide } from "./dns-serial-guide.ts";
 import { pgNumericGuide } from "./pg-numeric-guide.ts";
@@ -170,6 +171,7 @@ function localized(
 // Examples are synthetic and shared across translations, never taken from user input.
 export const coreToolGuides = {
   "object-fit": objectFitGuide,
+  "css-width": cssWidthGuide,
   "stacking-context": stackingContextGuide,
   "dns-serial": dnsSerialGuide,
   "pg-numeric": pgNumericGuide,

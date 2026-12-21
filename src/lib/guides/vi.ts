@@ -18,6 +18,20 @@ export const guideLabelsVi = {
 } satisfies GuideLabels;
 
 export const toolGuidesVi = {
+  "css-width": {
+    "introduction": "Nếu min-width lớn hơn max-width, min-width được ưu tiên.",
+    "steps": [
+      "Nhập 1–4 chữ số (0–9999 px). max-width cũng nhận none.",
+      "Đặt khoảng đệm và độ rộng viền liền cho mỗi bên.",
+      "So sánh chiều rộng nội dung và chiều rộng tổng của hai hộp."
+    ],
+    "exampleInput": "width: 400px; min-width: 320px; max-width: 280px; padding: 16px; border: 2px solid;",
+    "exampleResult": "Mức tối thiểu 320 px được ưu tiên. Tổng chiều rộng là 356 px với content-box và 320 px với border-box.",
+    "limitations": [
+      "Kích thước pixel cố định cho khối thông thường. Hai thanh cùng tỉ lệ và không tính lề ngoài.",
+      "Hộp viền không thể hẹp hơn tổng khoảng đệm và viền."
+    ]
+  },
   "stacking-context": {
     "introduction": "A tạo ngữ cảnh xếp lớp. A và B được so sánh với C theo nhóm. B nằm trên nền của A.",
     "steps": [
