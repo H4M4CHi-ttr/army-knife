@@ -1,5 +1,11 @@
 # DevToys overlap policy
 
+## SQLite rowid varint (2026-12-23 JST)
+
+The [DevToys catalog](https://devtoys.app/) lists number base conversion, but no
+SQLite file varints. Army Knife’s SQLite plan tool explains query plans. This
+[byte converter](sqlite-varint.md) works on one rowid and defaults **on**.
+
 ## CSS width constraints (2026-12-22 JST)
 
 The [DevToys catalog](https://devtoys.app/) does not list a CSS width constraint

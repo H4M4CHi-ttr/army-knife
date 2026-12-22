@@ -1,6 +1,17 @@
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesPtBR = {
+  "tool.sqlite-varint.name": "Inteiro variável SQLite (rowid)",
+  "tool.sqlite-varint.description": "Converta um rowid do SQLite em bytes do arquivo e vice-versa.",
+  "tool.sqlite-varint.hint": "Um valor. Entradas acima de 26 caracteres são apagadas.",
+  "varint.rowid": "rowid decimal",
+  "varint.hex": "Bytes do arquivo (hex)",
+  "varint.edit": "Edite um campo para atualizar o outro.",
+  "varint.range": "Insira um inteiro de 64 bits com sinal (até 20 caracteres).",
+  "varint.format": "Insira um varint SQLite mínimo (1–9 pares hexadecimais, com ou sem um espaço entre pares).",
+  "varint.size": "Número de bytes",
+  "varint.ninth": "Um rowid negativo ocupa nove bytes. Os oito bits do nono contêm dados.",
+  "varint.example": "300 ocupa dois bytes, 82 2C.",
   "tool.css-width.name": "Limites de largura CSS",
   "tool.css-width.description": "Compare o efeito de min-width e max-width na largura final nos dois modos de box-sizing.",
   "tool.css-width.hint": "Tamanhos fixos em pixels para um bloco normal. As barras usam a mesma escala e excluem margens.",

@@ -18,6 +18,19 @@ export const guideLabelsVi = {
 } satisfies GuideLabels;
 
 export const toolGuidesVi = {
+  "sqlite-varint": {
+    "introduction": "rowid âm chiếm chín byte. Cả tám bit của byte thứ chín đều chứa dữ liệu.",
+    "steps": [
+      "Sửa một ô để cập nhật ô còn lại.",
+      "Nhập số nguyên có dấu 64 bit (tối đa 20 ký tự).",
+      "Nhập varint SQLite ngắn nhất (1–9 cặp chữ số hex, có thể cách nhau một dấu cách)."
+    ],
+    "exampleInput": "300",
+    "exampleResult": "300 chiếm hai byte, 82 2C.",
+    "limitations": [
+      "Một giá trị. Dữ liệu nhập quá 26 ký tự sẽ bị xóa."
+    ]
+  },
   "css-width": {
     "introduction": "Nếu min-width lớn hơn max-width, min-width được ưu tiên.",
     "steps": [

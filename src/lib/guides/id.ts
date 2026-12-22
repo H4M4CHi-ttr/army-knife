@@ -18,6 +18,19 @@ export const guideLabelsId = {
 } satisfies GuideLabels;
 
 export const toolGuidesId = {
+  "sqlite-varint": {
+    "introduction": "rowid negatif memakai sembilan bita. Delapan bit pada bita kesembilan berisi data.",
+    "steps": [
+      "Ubah salah satu kolom untuk memperbarui kolom lainnya.",
+      "Masukkan bilangan bulat bertanda 64 bit (maksimal 20 karakter).",
+      "Masukkan varint SQLite terpendek (1–9 pasang digit heksadesimal, boleh dipisahkan satu spasi)."
+    ],
+    "exampleInput": "300",
+    "exampleResult": "300 memakai dua bita, 82 2C.",
+    "limitations": [
+      "Satu nilai. Masukan di atas 26 karakter akan dihapus."
+    ]
+  },
   "css-width": {
     "introduction": "Jika min-width melebihi max-width, min-width diutamakan.",
     "steps": [

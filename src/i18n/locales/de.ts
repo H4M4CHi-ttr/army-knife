@@ -1,6 +1,17 @@
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesDe = {
+  "tool.sqlite-varint.name": "SQLite-Varint für rowid",
+  "tool.sqlite-varint.description": "SQLite-rowid in Dateibytes umwandeln und umgekehrt.",
+  "tool.sqlite-varint.hint": "Ein Wert. Eingaben über 26 Zeichen werden gelöscht.",
+  "varint.rowid": "Dezimale rowid",
+  "varint.hex": "Dateibytes (Hex)",
+  "varint.edit": "Ändern Sie ein Feld, um das andere zu aktualisieren.",
+  "varint.range": "Geben Sie eine vorzeichenbehaftete 64-Bit-Ganzzahl ein (max. 20 Zeichen).",
+  "varint.format": "Ein minimales SQLite-Varint eingeben (1–9 Hex-Paare, optional ein Leerzeichen dazwischen).",
+  "varint.size": "Byteanzahl",
+  "varint.ninth": "Negative rowids belegen neun Bytes. Alle acht Bits des neunten Bytes enthalten Daten.",
+  "varint.example": "300 belegt zwei Bytes, 82 2C.",
   "tool.css-width.name": "CSS-Breitenbegrenzung",
   "tool.css-width.description": "Vergleichen Sie die Wirkung von min-width und max-width auf die Breite in beiden Modi von box-sizing.",
   "tool.css-width.hint": "Feste Pixelwerte für einen normalen Block. Beide Balken haben denselben Maßstab. Außenabstände sind ausgeschlossen.",
