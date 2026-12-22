@@ -18,6 +18,19 @@ export const guideLabelsDe = {
 } satisfies GuideLabels;
 
 export const toolGuidesDe = {
+  "sqlite-varint": {
+    "introduction": "Negative rowids belegen neun Bytes. Alle acht Bits des neunten Bytes enthalten Daten.",
+    "steps": [
+      "Ändern Sie ein Feld, um das andere zu aktualisieren.",
+      "Geben Sie eine vorzeichenbehaftete 64-Bit-Ganzzahl ein (max. 20 Zeichen).",
+      "Ein minimales SQLite-Varint eingeben (1–9 Hex-Paare, optional ein Leerzeichen dazwischen)."
+    ],
+    "exampleInput": "300",
+    "exampleResult": "300 belegt zwei Bytes, 82 2C.",
+    "limitations": [
+      "Ein Wert. Eingaben über 26 Zeichen werden gelöscht."
+    ]
+  },
   "css-width": {
     "introduction": "Ist min-width größer als max-width, hat min-width Vorrang.",
     "steps": [

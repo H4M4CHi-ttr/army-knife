@@ -1,6 +1,17 @@
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesVi = {
+  "tool.sqlite-varint.name": "Varint rowid SQLite",
+  "tool.sqlite-varint.description": "Chuyển đổi giữa rowid SQLite và các byte trong tệp.",
+  "tool.sqlite-varint.hint": "Một giá trị. Dữ liệu nhập quá 26 ký tự sẽ bị xóa.",
+  "varint.rowid": "rowid thập phân",
+  "varint.hex": "Byte trong tệp (hex)",
+  "varint.edit": "Sửa một ô để cập nhật ô còn lại.",
+  "varint.range": "Nhập số nguyên có dấu 64 bit (tối đa 20 ký tự).",
+  "varint.format": "Nhập varint SQLite ngắn nhất (1–9 cặp chữ số hex, có thể cách nhau một dấu cách).",
+  "varint.size": "Số byte",
+  "varint.ninth": "rowid âm chiếm chín byte. Cả tám bit của byte thứ chín đều chứa dữ liệu.",
+  "varint.example": "300 chiếm hai byte, 82 2C.",
   "tool.css-width.name": "Giới hạn chiều rộng CSS",
   "tool.css-width.description": "So sánh tác động của min-width và max-width đến chiều rộng cuối cùng ở cả hai chế độ box-sizing.",
   "tool.css-width.hint": "Kích thước pixel cố định cho khối thông thường. Hai thanh cùng tỉ lệ và không tính lề ngoài.",

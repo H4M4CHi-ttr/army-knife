@@ -1,6 +1,17 @@
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesId = {
+  "tool.sqlite-varint.name": "Varint rowid SQLite",
+  "tool.sqlite-varint.description": "Konversi rowid SQLite ke bita berkas dan sebaliknya.",
+  "tool.sqlite-varint.hint": "Satu nilai. Masukan di atas 26 karakter akan dihapus.",
+  "varint.rowid": "rowid desimal",
+  "varint.hex": "Bita berkas (heksadesimal)",
+  "varint.edit": "Ubah salah satu kolom untuk memperbarui kolom lainnya.",
+  "varint.range": "Masukkan bilangan bulat bertanda 64 bit (maksimal 20 karakter).",
+  "varint.format": "Masukkan varint SQLite terpendek (1–9 pasang digit heksadesimal, boleh dipisahkan satu spasi).",
+  "varint.size": "Jumlah bita",
+  "varint.ninth": "rowid negatif memakai sembilan bita. Delapan bit pada bita kesembilan berisi data.",
+  "varint.example": "300 memakai dua bita, 82 2C.",
   "tool.css-width.name": "Batas lebar CSS",
   "tool.css-width.description": "Bandingkan efek min-width dan max-width pada lebar akhir untuk kedua mode box-sizing.",
   "tool.css-width.hint": "Ukuran piksel tetap untuk blok biasa. Skala batang sama dan tidak mencakup margin.",

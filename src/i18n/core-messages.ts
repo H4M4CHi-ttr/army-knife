@@ -1,4 +1,5 @@
 import { objectFitMessages } from "./object-fit.ts";
+import { sqliteVarintMessages } from "./sqlite-varint.ts";
 import { cssWidthMessages } from "./css-width.ts";
 import { stackingContextMessages } from "./stacking-context.ts";
 import { dnsSerialMessages } from "./dns-serial.ts";
@@ -85,6 +86,7 @@ import { pageStateMessages } from "./page-states.ts";
 export const coreMessages = {
   en: {
     ...objectFitMessages.en,
+    ...sqliteVarintMessages.en,
     ...cssWidthMessages.en,
     ...stackingContextMessages.en,
     ...dnsSerialMessages.en,
@@ -164,6 +166,7 @@ export const coreMessages = {
   },
   ja: {
     ...objectFitMessages.ja,
+    ...sqliteVarintMessages.ja,
     ...cssWidthMessages.ja,
     ...stackingContextMessages.ja,
     ...dnsSerialMessages.ja,
@@ -243,6 +246,7 @@ export const coreMessages = {
   },
   "zh-CN": {
     ...objectFitMessages["zh-CN"],
+    ...sqliteVarintMessages["zh-CN"],
     ...cssWidthMessages["zh-CN"],
     ...stackingContextMessages["zh-CN"],
     ...dnsSerialMessages["zh-CN"],
@@ -322,6 +326,7 @@ export const coreMessages = {
   },
   "zh-TW": {
     ...objectFitMessages["zh-TW"],
+    ...sqliteVarintMessages["zh-TW"],
     ...cssWidthMessages["zh-TW"],
     ...stackingContextMessages["zh-TW"],
     ...dnsSerialMessages["zh-TW"],
@@ -401,6 +406,7 @@ export const coreMessages = {
   },
   ko: {
     ...objectFitMessages.ko,
+    ...sqliteVarintMessages.ko,
     ...cssWidthMessages.ko,
     ...stackingContextMessages.ko,
     ...dnsSerialMessages.ko,

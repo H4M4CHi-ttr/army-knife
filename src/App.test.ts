@@ -469,6 +469,17 @@ describe("App integration with real local tools", () => {
     expect(crop()).toBe("0, 0 · 1600 × 900 px");
   });
 
+  it("updates SQLite rowid fields and clears stale values", async () => {
+    const wrapper = await mountPage(toolPath("en", "sqlite-varint"));
+    await expectElement(wrapper, "#sqlite-varint-input");
+    const hex = wrapper.get<HTMLTextAreaElement>("#sqlite-varint-hex");
+    await wrapper.get("#sqlite-varint-input").setValue("128");
+    expect(hex.element.value).toBe("81 00");
+    await hex.setValue("FF");
+    expect(wrapper.get<HTMLTextAreaElement>("#sqlite-varint-input").element.value).toBe("");
+    expect(wrapper.find('[data-testid="varint-result"]').exists()).toBe(false);
+  });
+
   it("recomputes CSS widths and removes invalid results", async () => {
     const wrapper = await mountPage(toolPath("en", "css-width"));
     await expectElement(wrapper, "#css-width-input");
