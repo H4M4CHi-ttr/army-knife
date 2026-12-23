@@ -26,6 +26,7 @@ export type ToolId =
   | "pg-bind"
   | "object-fit"
   | "sqlite-varint"
+  | "iso-week"
   | "css-width"
   | "stacking-context"
   | "dns-serial"
@@ -178,6 +179,8 @@ export const tools: readonly ToolDefinition[] = [
     keywords: "css object-fit object-position cover contain scale-down fill crop image position 画像 切り抜き 裁剪 圖片 이미지", color: "blue" },
   { id: "sqlite-varint", category: "data", wasm: false, devtoys: false,
     keywords: "sqlite varint rowid btree hex bytes integer 64 bit 可変長整数", color: "blue" },
+  { id: "iso-week", category: "data", wasm: false, devtoys: false,
+    keywords: "iso week date calendar week-year 8601 週番号 週次 暦日", color: "blue" },
   { id: "css-width", category: "design", wasm: false, devtoys: false,
     keywords: "css width min-width max-width box-sizing content-box border-box padding border 幅 制約 横幅 宽度 寬度 너비", color: "blue" },
   { id: "stacking-context", category: "design", wasm: false, devtoys: false,

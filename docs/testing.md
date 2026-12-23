@@ -1,5 +1,12 @@
 # Testing and deployment
 
+## ISO week date (2026-12-24 JST)
+
+Tests cover both conversion directions, calendar and week-year boundaries,
+nonexistent dates and weeks, the final partial display and Vapor edits. Browser
+tests check all locales, narrow layouts, keyboard selection, search, privacy and
+reload. The published test starts at the Japanese home and changes days.
+
 ## SQLite rowid varint (2026-12-23 JST)
 
 Unit vectors exercise every length transition, signed limits and invalid bytes.
@@ -633,7 +640,7 @@ The HTML accessibility checker tests the limited rule set, input/finding bounds,
 
 Tests start a fresh production preview at `http://127.0.0.1:4173/army-knife/`. Reusing an existing server is disabled, so a developer's unrelated or stale server cannot satisfy the test. Browser contexts use English initially, UTC, reduced motion, and blocked service workers. The suite explicitly exercises all eleven supported locales.
 
-`tests/e2e/locales.spec.ts` adds Spanish, French, German, Brazilian Portuguese, Indonesian, and Vietnamese to the existing five-language coverage. In Chromium and Firefox at desktop and small viewports, it checks language selection and URLs, translated search and guides, an actual CIDR calculation with localized number formatting, loaded font faces, shared stylesheet reuse, light/dark screenshots, horizontal overflow, and language persistence across reloads. UI message tests require all 2,718 keys and matching interpolation parameters for every locale; guide tests require all 114 tools and preserve the English example inputs. Static-page verification checks all 1,265 localized documents and their reciprocal language links.
+`tests/e2e/locales.spec.ts` adds Spanish, French, German, Brazilian Portuguese, Indonesian, and Vietnamese to the existing five-language coverage. In Chromium and Firefox at desktop and small viewports, it checks language selection and URLs, translated search and guides, an actual CIDR calculation with localized number formatting, loaded font faces, shared stylesheet reuse, light/dark screenshots, horizontal overflow, and language persistence across reloads. UI message tests require all 2,729 keys and matching interpolation parameters for every locale; guide tests require all 115 tools and preserve the English example inputs. Static-page verification checks all 1,276 localized documents and their reciprocal language links.
 
 The browser scenarios verify:
 

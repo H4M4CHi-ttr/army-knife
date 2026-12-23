@@ -72,6 +72,7 @@ const FrameTimecodeTool = defineAsyncComponent(() => import("@/components/tools/
 const WebVttTool = defineAsyncComponent(() => import("@/components/tools/WebVttTool.vue"));
 const ObjectFitTool = defineAsyncComponent(() => import("@/components/tools/ObjectFitTool.vue"));
 const SqliteVarintTool = defineAsyncComponent(() => import("@/components/tools/SqliteVarintTool.vue"));
+const IsoWeekTool = defineAsyncComponent(() => import("@/components/tools/IsoWeekTool.vue"));
 const CssWidthTool = defineAsyncComponent(() => import("@/components/tools/CssWidthTool.vue"));
 const StackingContextTool = defineAsyncComponent(() => import("@/components/tools/StackingContextTool.vue"));
 const DnsSerialTool = defineAsyncComponent(() => import("@/components/tools/DnsSerialTool.vue"));
@@ -894,6 +895,7 @@ onBeforeUnmount(() => {
             <WebVttTool v-else-if="selectedTool.id === 'webvtt'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <ObjectFitTool v-else-if="selectedTool.id === 'object-fit'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <SqliteVarintTool v-else-if="selectedTool.id === 'sqlite-varint'" :key="`${selectedTool.id}:${preferences.locale}`" />
+            <IsoWeekTool v-else-if="selectedTool.id === 'iso-week'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <CssWidthTool v-else-if="selectedTool.id === 'css-width'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <StackingContextTool v-else-if="selectedTool.id === 'stacking-context'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <DnsSerialTool v-else-if="selectedTool.id === 'dns-serial'" :key="`${selectedTool.id}:${preferences.locale}`" />

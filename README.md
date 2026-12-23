@@ -10,6 +10,7 @@ DevToys を補完する、ブラウザ内で動く開発者向けツール集で
 
 | ツール                  | 主な機能                                                                    | 処理                | 初期状態 |
 | ----------------------- | --------------------------------------------------------------------------- | ------------------- | -------- |
+| ISO 週日付 | 暦日と ISO 週日付を相互変換し、週次集計の年またぎと7日間を確認。 [例と上限](docs/iso-week.md) | TypeScript / 即時 | オン |
 | SQLite rowid 可変長整数 | rowid と SQLite ファイル上のバイト列を相互変換し、格納バイト数を確認。 [例と上限](docs/sqlite-varint.md) | TypeScript / 即時 | オン |
 | CSS 幅の制約比較 | min-width と max-width の優先関係、余白・枠線を含む幅を box-sizing 別に確認。 [例と上限](docs/css-width.md) | TypeScript / 即時 | オン |
 | CSS の重なり順 | 親の z-index を 0 と auto で切り替え、子要素が隠れる理由を実際の描画順から確認。 [例と上限](docs/stacking-context.md) | TypeScript / 即時 | オン |

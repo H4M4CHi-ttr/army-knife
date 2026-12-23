@@ -31,6 +31,19 @@ export const toolGuidesId = {
       "Satu nilai. Masukan di atas 26 karakter akan dihapus."
     ]
   },
+  "iso-week": {
+    "introduction": "Minggu dimulai hari Senin (1). Minggu pertama mencakup Kamis pertama tahun itu.",
+    "steps": [
+      "Masukkan YYYY-MM-DD atau YYYY-Www-D.",
+      "Pilih hari untuk melihat tanggal minggunya."
+    ],
+    "exampleInput": "2021-01-01",
+    "exampleResult": "2020-W53-5 adalah Jumat minggu ke-53 tahun 2020.",
+    "limitations": [
+      "Masukan di atas 10 karakter akan dihapus.",
+      "Tanda pisah menunjukkan tanggal di luar 0001–9999."
+    ]
+  },
   "css-width": {
     "introduction": "Jika min-width melebihi max-width, min-width diutamakan.",
     "steps": [

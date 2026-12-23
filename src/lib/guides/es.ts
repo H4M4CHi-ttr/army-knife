@@ -31,6 +31,19 @@ export const toolGuidesEs = {
       "Un solo valor. Se borra la entrada si supera los 26 caracteres."
     ]
   },
+  "iso-week": {
+    "introduction": "La semana empieza el lunes (1). La semana 1 contiene el primer jueves del año.",
+    "steps": [
+      "Introduce YYYY-MM-DD o YYYY-Www-D.",
+      "Selecciona un día para ver su fecha semanal."
+    ],
+    "exampleInput": "2021-01-01",
+    "exampleResult": "2020-W53-5 es el viernes de la semana 53 de 2020.",
+    "limitations": [
+      "Se borra la entrada si supera los 10 caracteres.",
+      "Un guion indica fechas fuera de 0001–9999."
+    ]
+  },
   "css-width": {
     "introduction": "Si min-width supera max-width, prevalece min-width.",
     "steps": [

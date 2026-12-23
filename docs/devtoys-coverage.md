@@ -1,5 +1,11 @@
 # DevToys overlap policy
 
+## ISO week date (2026-12-24 JST)
+
+The [DevToys catalog](https://devtoys.app/) does not list ISO week date conversion.
+Army Knife’s timestamp and duration tools handle instants and spans. This
+[week calendar](iso-week.md) identifies week-years for reporting and defaults **on**.
+
 ## SQLite rowid varint (2026-12-23 JST)
 
 The [DevToys catalog](https://devtoys.app/) lists number base conversion, but no

@@ -480,6 +480,17 @@ describe("App integration with real local tools", () => {
     expect(wrapper.find('[data-testid="varint-result"]').exists()).toBe(false);
   });
 
+  it("converts ISO week dates and clears invalid weeks", async () => {
+    const wrapper = await mountPage(toolPath("en", "iso-week"));
+    await expectElement(wrapper, "#iso-week-input");
+    const result = () => wrapper.find('[data-testid="week-result"]');
+    expect(result().text()).toContain("2020-W53-5");
+    await wrapper.get("#iso-week-input").setValue("2020-W01-1");
+    expect(result().text()).toContain("2019-12-30");
+    await wrapper.get("#iso-week-input").setValue("2021-W53-1");
+    expect(result().exists()).toBe(false);
+  });
+
   it("recomputes CSS widths and removes invalid results", async () => {
     const wrapper = await mountPage(toolPath("en", "css-width"));
     await expectElement(wrapper, "#css-width-input");

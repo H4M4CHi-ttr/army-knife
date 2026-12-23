@@ -31,6 +31,19 @@ export const toolGuidesPtBR = {
       "Um valor. Entradas acima de 26 caracteres são apagadas."
     ]
   },
+  "iso-week": {
+    "introduction": "A semana começa na segunda (1). A semana 1 contém a primeira quinta-feira do ano.",
+    "steps": [
+      "Digite YYYY-MM-DD ou YYYY-Www-D.",
+      "Selecione um dia para ver a data semanal."
+    ],
+    "exampleInput": "2021-01-01",
+    "exampleResult": "2020-W53-5 é a sexta-feira da semana 53 de 2020.",
+    "limitations": [
+      "Entradas acima de 10 caracteres são apagadas.",
+      "Um traço indica datas fora de 0001–9999."
+    ]
+  },
   "css-width": {
     "introduction": "Se min-width superar max-width, min-width prevalece.",
     "steps": [
