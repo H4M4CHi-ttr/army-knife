@@ -51,6 +51,7 @@ test("ISO week date search, invalid edits and privacy", async ({ page, baseURL }
   const marker = "2097-W01-1";
   for (const invalid of ["2021-W53-1", "2024-02-30", "2020-01-01\n", "0000-01-01"]) {
     await input.fill(invalid);
+    await expect(input).toHaveValue(invalid.length > 10 ? "" : invalid);
     await expect(page.getByRole("alert")).toBeVisible();
     await expect(result).toHaveCount(0);
     await input.fill(marker);
