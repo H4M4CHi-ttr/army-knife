@@ -66,6 +66,7 @@ const icons = {
   "pg-bind": CaseSensitive,
   "object-fit": Ruler,
   "sqlite-varint": Braces,
+  "iso-week": CalendarClock,
   "css-width": Ruler,
   "stacking-context": Ruler,
   "dns-serial": Network,

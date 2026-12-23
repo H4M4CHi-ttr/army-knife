@@ -31,6 +31,19 @@ export const toolGuidesDe = {
       "Ein Wert. Eingaben über 26 Zeichen werden gelöscht."
     ]
   },
+  "iso-week": {
+    "introduction": "Wochen beginnen montags (1). Woche 1 enthält den ersten Donnerstag des Jahres.",
+    "steps": [
+      "YYYY-MM-DD oder YYYY-Www-D eingeben.",
+      "Tag auswählen, um sein Wochendatum zu sehen."
+    ],
+    "exampleInput": "2021-01-01",
+    "exampleResult": "2020-W53-5 ist Freitag in Woche 53 des Jahres 2020.",
+    "limitations": [
+      "Eingaben über 10 Zeichen werden gelöscht.",
+      "Ein Strich kennzeichnet Daten außerhalb von 0001–9999."
+    ]
+  },
   "css-width": {
     "introduction": "Ist min-width größer als max-width, hat min-width Vorrang.",
     "steps": [

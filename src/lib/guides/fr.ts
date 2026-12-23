@@ -31,6 +31,19 @@ export const toolGuidesFr = {
       "Une seule valeur. La saisie est effacée au-delà de 26 caractères."
     ]
   },
+  "iso-week": {
+    "introduction": "La semaine commence le lundi (1). La semaine 1 contient le premier jeudi de l’année.",
+    "steps": [
+      "Saisissez YYYY-MM-DD ou YYYY-Www-D.",
+      "Sélectionnez un jour pour voir sa date de semaine."
+    ],
+    "exampleInput": "2021-01-01",
+    "exampleResult": "2020-W53-5 correspond au vendredi de la semaine 53 de 2020.",
+    "limitations": [
+      "La saisie est effacée au-delà de 10 caractères.",
+      "Un tiret indique les dates hors de 0001–9999."
+    ]
+  },
   "css-width": {
     "introduction": "Si min-width dépasse max-width, min-width prévaut.",
     "steps": [

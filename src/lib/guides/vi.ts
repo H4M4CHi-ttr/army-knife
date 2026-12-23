@@ -31,6 +31,19 @@ export const toolGuidesVi = {
       "Một giá trị. Dữ liệu nhập quá 26 ký tự sẽ bị xóa."
     ]
   },
+  "iso-week": {
+    "introduction": "Tuần bắt đầu vào thứ Hai (1). Tuần 1 chứa thứ Năm đầu tiên của năm.",
+    "steps": [
+      "Nhập YYYY-MM-DD hoặc YYYY-Www-D.",
+      "Chọn một ngày để xem ngày theo tuần."
+    ],
+    "exampleInput": "2021-01-01",
+    "exampleResult": "2020-W53-5 là thứ Sáu của tuần 53 năm 2020.",
+    "limitations": [
+      "Dữ liệu nhập quá 10 ký tự sẽ bị xóa.",
+      "Dấu gạch ngang chỉ ngày ngoài khoảng 0001–9999."
+    ]
+  },
   "css-width": {
     "introduction": "Nếu min-width lớn hơn max-width, min-width được ưu tiên.",
     "steps": [
