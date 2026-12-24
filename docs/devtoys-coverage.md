@@ -1,5 +1,11 @@
 # DevToys overlap policy
 
+## A1 range to GridRange (2026-12-25 JST)
+
+The [DevToys catalog](https://devtoys.app/) does not list spreadsheet range
+conversion. This [index converter](a1-range.md) handles bounded A1 references
+without parsing a spreadsheet or CSV. It defaults **on**.
+
 ## ISO week date (2026-12-24 JST)
 
 The [DevToys catalog](https://devtoys.app/) does not list ISO week date conversion.

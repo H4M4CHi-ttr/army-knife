@@ -44,6 +44,19 @@ export const toolGuidesDe = {
       "Ein Strich kennzeichnet Daten außerhalb von 0001–9999."
     ]
   },
+  "a1-range": {
+    "introduction": "Indizes beginnen bei null. Der Anfang zählt mit, das Ende nicht.",
+    "steps": [
+      "B2:D5 oder $A$1 ohne Blattnamen eingeben.",
+      "Zellanzahl prüfen und JSON kopieren."
+    ],
+    "exampleInput": "B2:D5",
+    "exampleResult": "4 Zeilen × 3 Spalten = 12 Zellen.",
+    "limitations": [
+      "Eingaben über 25 Zeichen werden gelöscht.",
+      "Nur Indizes. Vor Nutzung sheetId ergänzen und Blattgröße prüfen."
+    ]
+  },
   "css-width": {
     "introduction": "Ist min-width größer als max-width, hat min-width Vorrang.",
     "steps": [

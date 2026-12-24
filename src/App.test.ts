@@ -491,6 +491,17 @@ describe("App integration with real local tools", () => {
     expect(result().exists()).toBe(false);
   });
 
+  it("counts A1 cells and removes stale JSON for invalid ranges", async () => {
+    const wrapper = await mountPage(toolPath("en", "a1-range"));
+    await expectElement(wrapper, "#a1-range-input");
+    const result = () => wrapper.find('[data-testid="grid-result"]');
+    expect(result().text()).toContain("[1, 5)");
+    await wrapper.get("#a1-range-input").setValue("Z9:AA10");
+    expect(wrapper.get('[data-testid="grid-cells"]').text()).toBe("4");
+    await wrapper.get("#a1-range-input").setValue("A0");
+    expect(result().exists()).toBe(false);
+  });
+
   it("recomputes CSS widths and removes invalid results", async () => {
     const wrapper = await mountPage(toolPath("en", "css-width"));
     await expectElement(wrapper, "#css-width-input");

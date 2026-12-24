@@ -44,6 +44,19 @@ export const toolGuidesVi = {
       "Dấu gạch ngang chỉ ngày ngoài khoảng 0001–9999."
     ]
   },
+  "a1-range": {
+    "introduction": "Chỉ số bắt đầu từ 0, bao gồm điểm đầu và loại trừ điểm cuối.",
+    "steps": [
+      "Nhập B2:D5 hoặc $A$1 mà không kèm tên trang tính.",
+      "Kiểm tra số ô và sao chép JSON."
+    ],
+    "exampleInput": "B2:D5",
+    "exampleResult": "4 hàng × 3 cột = 12 ô.",
+    "limitations": [
+      "Dữ liệu nhập quá 25 ký tự sẽ bị xóa.",
+      "Chỉ xuất chỉ số. Hãy thêm sheetId và kiểm tra kích thước trang tính trước khi dùng."
+    ]
+  },
   "css-width": {
     "introduction": "Nếu min-width lớn hơn max-width, min-width được ưu tiên.",
     "steps": [
