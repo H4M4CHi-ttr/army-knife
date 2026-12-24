@@ -57,7 +57,7 @@ test("A1 range search, invalid edits and privacy", async ({ page, baseURL }) => 
   }
   await result.getByRole("button").press("Enter");
   await expect(result.getByRole("button")).toHaveText(messages.en["actions.copied"]);
-  const copied = await page.evaluate(() => (window as Window & { copiedGrid: string }).copiedGrid);
+  const copied = await page.evaluate(() => (window as Window & { copiedGrid?: string }).copiedGrid ?? "");
   expect(JSON.parse(copied)).toEqual({ startRowIndex: 41, endRowIndex: 105, startColumnIndex: 25, endColumnIndex: 28 });
   expect(await result.locator("pre").textContent()).toBe(copied);
   expect(await page.evaluate(() => JSON.stringify([location.href, localStorage, sessionStorage]))).not.toContain(marker);
