@@ -44,6 +44,19 @@ export const toolGuidesFr = {
       "Un tiret indique les dates hors de 0001–9999."
     ]
   },
+  "a1-range": {
+    "introduction": "Les indices commencent à zéro. Le début est inclus et la fin exclue.",
+    "steps": [
+      "Saisissez B2:D5 ou $A$1 sans nom de feuille.",
+      "Vérifiez le nombre de cellules et copiez le JSON."
+    ],
+    "exampleInput": "B2:D5",
+    "exampleResult": "4 lignes × 3 colonnes = 12 cellules.",
+    "limitations": [
+      "La saisie est effacée au-delà de 25 caractères.",
+      "Indices uniquement. Ajoutez sheetId et vérifiez la taille de la feuille avant utilisation."
+    ]
+  },
   "css-width": {
     "introduction": "Si min-width dépasse max-width, min-width prévaut.",
     "steps": [

@@ -44,6 +44,19 @@ export const toolGuidesId = {
       "Tanda pisah menunjukkan tanggal di luar 0001–9999."
     ]
   },
+  "a1-range": {
+    "introduction": "Indeks dimulai dari nol. Awal disertakan dan akhir dikecualikan.",
+    "steps": [
+      "Masukkan B2:D5 atau $A$1 tanpa nama lembar.",
+      "Periksa jumlah sel dan salin JSON."
+    ],
+    "exampleInput": "B2:D5",
+    "exampleResult": "4 baris × 3 kolom = 12 sel.",
+    "limitations": [
+      "Masukan di atas 25 karakter akan dihapus.",
+      "Hanya indeks. Tambahkan sheetId dan periksa ukuran lembar sebelum digunakan."
+    ]
+  },
   "css-width": {
     "introduction": "Jika min-width melebihi max-width, min-width diutamakan.",
     "steps": [

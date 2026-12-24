@@ -44,6 +44,19 @@ export const toolGuidesPtBR = {
       "Um traço indica datas fora de 0001–9999."
     ]
   },
+  "a1-range": {
+    "introduction": "Os índices começam em zero. O início é inclusivo e o fim é exclusivo.",
+    "steps": [
+      "Digite B2:D5 ou $A$1 sem o nome da planilha.",
+      "Confira a quantidade de células e copie o JSON."
+    ],
+    "exampleInput": "B2:D5",
+    "exampleResult": "4 linhas × 3 colunas = 12 células.",
+    "limitations": [
+      "Entradas acima de 25 caracteres são apagadas.",
+      "Somente índices. Adicione sheetId e confira o tamanho da planilha antes de usar."
+    ]
+  },
   "css-width": {
     "introduction": "Se min-width superar max-width, min-width prevalece.",
     "steps": [

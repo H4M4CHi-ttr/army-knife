@@ -44,6 +44,19 @@ export const toolGuidesEs = {
       "Un guion indica fechas fuera de 0001–9999."
     ]
   },
+  "a1-range": {
+    "introduction": "Los índices empiezan en cero. Se incluye el inicio y se excluye el final.",
+    "steps": [
+      "Introduce B2:D5 o $A$1 sin nombre de hoja.",
+      "Comprueba el número de celdas y copia el JSON."
+    ],
+    "exampleInput": "B2:D5",
+    "exampleResult": "4 filas × 3 columnas = 12 celdas.",
+    "limitations": [
+      "Se borra la entrada si supera los 25 caracteres.",
+      "Solo índices. Añade sheetId y comprueba el tamaño de la hoja antes de usarlo."
+    ]
+  },
   "css-width": {
     "introduction": "Si min-width supera max-width, prevalece min-width.",
     "steps": [
