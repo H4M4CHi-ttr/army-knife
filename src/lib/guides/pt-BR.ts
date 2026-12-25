@@ -57,6 +57,19 @@ export const toolGuidesPtBR = {
       "Somente índices. Adicione sheetId e confira o tamanho da planilha antes de usar."
     ]
   },
+  "cpu-affinity": {
+    "introduction": "O bit 0 seleciona a CPU 0. Sobreposições contam uma vez.",
+    "steps": [
+      "Digite 0-3,8 ou 0x10. Apenas 10 indica a CPU 10.",
+      "Confira a contagem e copie a máscara ou a lista."
+    ],
+    "exampleInput": "0-3,8,10-11",
+    "exampleResult": "0xd0f seleciona sete CPUs.",
+    "limitations": [
+      "Entradas acima de 1024 caracteres são apagadas.",
+      "Sem detecção de hardware ou alteração de afinidade."
+    ]
+  },
   "css-width": {
     "introduction": "Se min-width superar max-width, min-width prevalece.",
     "steps": [

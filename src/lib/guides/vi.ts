@@ -57,6 +57,19 @@ export const toolGuidesVi = {
       "Chỉ xuất chỉ số. Hãy thêm sheetId và kiểm tra kích thước trang tính trước khi dùng."
     ]
   },
+  "cpu-affinity": {
+    "introduction": "Bit 0 chọn CPU 0. Các phần trùng chỉ được tính một lần.",
+    "steps": [
+      "Nhập 0-3,8 hoặc 0x10. Số 10 chỉ CPU 10.",
+      "Kiểm tra số lượng rồi sao chép mặt nạ hoặc danh sách."
+    ],
+    "exampleInput": "0-3,8,10-11",
+    "exampleResult": "0xd0f chọn bảy CPU.",
+    "limitations": [
+      "Dữ liệu nhập quá 1024 ký tự sẽ bị xóa.",
+      "Không dò phần cứng hay thay đổi liên kết CPU."
+    ]
+  },
   "css-width": {
     "introduction": "Nếu min-width lớn hơn max-width, min-width được ưu tiên.",
     "steps": [

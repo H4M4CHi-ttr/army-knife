@@ -57,6 +57,19 @@ export const toolGuidesId = {
       "Hanya indeks. Tambahkan sheetId dan periksa ukuran lembar sebelum digunakan."
     ]
   },
+  "cpu-affinity": {
+    "introduction": "Bit 0 memilih CPU 0. Rentang tumpang tindih dihitung sekali.",
+    "steps": [
+      "Masukkan 0-3,8 atau 0x10. Angka 10 berarti CPU 10.",
+      "Periksa jumlah dan salin masker atau daftar."
+    ],
+    "exampleInput": "0-3,8,10-11",
+    "exampleResult": "0xd0f memilih tujuh CPU.",
+    "limitations": [
+      "Masukan di atas 1024 karakter akan dihapus.",
+      "Tidak mendeteksi perangkat keras atau mengubah afinitas."
+    ]
+  },
   "css-width": {
     "introduction": "Jika min-width melebihi max-width, min-width diutamakan.",
     "steps": [

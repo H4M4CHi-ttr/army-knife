@@ -28,6 +28,7 @@ export type ToolId =
   | "sqlite-varint"
   | "iso-week"
   | "a1-range"
+  | "cpu-affinity"
   | "css-width"
   | "stacking-context"
   | "dns-serial"
@@ -184,6 +185,8 @@ export const tools: readonly ToolDefinition[] = [
     keywords: "iso week date calendar week-year 8601 週番号 週次 暦日", color: "blue" },
   { id: "a1-range", category: "data", wasm: false, devtoys: false,
     keywords: "a1 gridrange sheets excel spreadsheet index range row column 表計算 セル 範囲", color: "blue" },
+  { id: "cpu-affinity", category: "data", wasm: false, devtoys: false,
+    keywords: "cpu affinity taskset linux mask hex cpuset processor ビットマスク", color: "blue" },
   { id: "css-width", category: "design", wasm: false, devtoys: false,
     keywords: "css width min-width max-width box-sizing content-box border-box padding border 幅 制約 横幅 宽度 寬度 너비", color: "blue" },
   { id: "stacking-context", category: "design", wasm: false, devtoys: false,

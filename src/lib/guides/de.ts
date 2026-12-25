@@ -57,6 +57,19 @@ export const toolGuidesDe = {
       "Nur Indizes. Vor Nutzung sheetId ergänzen und Blattgröße prüfen."
     ]
   },
+  "cpu-affinity": {
+    "introduction": "Bit 0 wählt CPU 0. Überschneidungen zählen nur einmal.",
+    "steps": [
+      "0-3,8 oder 0x10 eingeben. 10 allein bedeutet CPU 10.",
+      "Anzahl prüfen und Maske oder Liste kopieren."
+    ],
+    "exampleInput": "0-3,8,10-11",
+    "exampleResult": "0xd0f wählt sieben CPUs.",
+    "limitations": [
+      "Eingaben über 1024 Zeichen werden gelöscht.",
+      "Keine Hardwareerkennung oder Änderung der Affinität."
+    ]
+  },
   "css-width": {
     "introduction": "Ist min-width größer als max-width, hat min-width Vorrang.",
     "steps": [

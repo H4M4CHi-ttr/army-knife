@@ -502,6 +502,17 @@ describe("App integration with real local tools", () => {
     expect(result().exists()).toBe(false);
   });
 
+  it("converts CPU affinity and removes stale masks after invalid edits", async () => {
+    const wrapper = await mountPage(toolPath("en", "cpu-affinity"));
+    await expectElement(wrapper, "#cpu-affinity-input");
+    const result = () => wrapper.find('[data-testid="affinity-result"]');
+    expect(result().text()).toContain("0xd0f");
+    await wrapper.get("#cpu-affinity-input").setValue("0x180000000");
+    expect(result().text()).toContain("31-32");
+    await wrapper.get("#cpu-affinity-input").setValue("256");
+    expect(result().exists()).toBe(false);
+  });
+
   it("recomputes CSS widths and removes invalid results", async () => {
     const wrapper = await mountPage(toolPath("en", "css-width"));
     await expectElement(wrapper, "#css-width-input");

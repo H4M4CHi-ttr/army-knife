@@ -57,6 +57,19 @@ export const toolGuidesFr = {
       "Indices uniquement. Ajoutez sheetId et vérifiez la taille de la feuille avant utilisation."
     ]
   },
+  "cpu-affinity": {
+    "introduction": "Le bit 0 sélectionne le CPU 0. Les chevauchements comptent une seule fois.",
+    "steps": [
+      "Saisissez 0-3,8 ou 0x10. La valeur 10 désigne le CPU 10.",
+      "Vérifiez le nombre et copiez le masque ou la liste."
+    ],
+    "exampleInput": "0-3,8,10-11",
+    "exampleResult": "0xd0f sélectionne sept CPU.",
+    "limitations": [
+      "La saisie est effacée au-delà de 1024 caractères.",
+      "Aucune détection du matériel ni modification de l’affinité."
+    ]
+  },
   "css-width": {
     "introduction": "Si min-width dépasse max-width, min-width prévaut.",
     "steps": [
