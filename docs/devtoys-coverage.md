@@ -1,5 +1,11 @@
 # DevToys overlap policy
 
+## CPU affinity mask (2026-12-26 JST)
+
+The [DevToys catalog](https://devtoys.app/) lists number base conversion, but no
+CPU affinity list conversion. This [taskset helper](cpu-affinity.md) merges
+overlapping CPU ranges and counts selected logical CPUs. It defaults **on**.
+
 ## A1 range to GridRange (2026-12-25 JST)
 
 The [DevToys catalog](https://devtoys.app/) does not list spreadsheet range

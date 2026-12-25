@@ -57,6 +57,19 @@ export const toolGuidesEs = {
       "Solo índices. Añade sheetId y comprueba el tamaño de la hoja antes de usarlo."
     ]
   },
+  "cpu-affinity": {
+    "introduction": "El bit 0 selecciona la CPU 0. Los solapamientos se cuentan una vez.",
+    "steps": [
+      "Introduce 0-3,8 o 0x10. El valor 10 indica la CPU 10.",
+      "Comprueba la cantidad y copia la máscara o la lista."
+    ],
+    "exampleInput": "0-3,8,10-11",
+    "exampleResult": "0xd0f selecciona siete CPU.",
+    "limitations": [
+      "Se borra la entrada si supera los 512 caracteres.",
+      "No se detecta hardware ni se modifica la afinidad."
+    ]
+  },
   "css-width": {
     "introduction": "Si min-width supera max-width, prevalece min-width.",
     "steps": [

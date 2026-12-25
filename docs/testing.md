@@ -1,5 +1,12 @@
 # Testing and deployment
 
+## CPU affinity mask (2026-12-26 JST)
+
+Unit tests cover high bits, ranges, overlaps and invalid masks. Browser tests
+cover search, keyboard switching, clipboard payloads with a stub, all locales,
+long lists at narrow widths and privacy. The published test starts at the
+Japanese home, crosses bit 31 and rejects CPU 256.
+
 ## A1 range to GridRange (2026-12-25 JST)
 
 Tests cover column transitions, absolute markers, reversed and invalid ranges,
@@ -647,7 +654,7 @@ The HTML accessibility checker tests the limited rule set, input/finding bounds,
 
 Tests start a fresh production preview at `http://127.0.0.1:4173/army-knife/`. Reusing an existing server is disabled, so a developer's unrelated or stale server cannot satisfy the test. Browser contexts use English initially, UTC, reduced motion, and blocked service workers. The suite explicitly exercises all eleven supported locales.
 
-`tests/e2e/locales.spec.ts` adds Spanish, French, German, Brazilian Portuguese, Indonesian, and Vietnamese to the existing five-language coverage. In Chromium and Firefox at desktop and small viewports, it checks language selection and URLs, translated search and guides, an actual CIDR calculation with localized number formatting, loaded font faces, shared stylesheet reuse, light/dark screenshots, horizontal overflow, and language persistence across reloads. UI message tests require all 2,741 keys and matching interpolation parameters for every locale; guide tests require all 116 tools and preserve the English example inputs. Static-page verification checks all 1,287 localized documents and their reciprocal language links.
+`tests/e2e/locales.spec.ts` adds Spanish, French, German, Brazilian Portuguese, Indonesian, and Vietnamese to the existing five-language coverage. In Chromium and Firefox at desktop and small viewports, it checks language selection and URLs, translated search and guides, an actual CIDR calculation with localized number formatting, loaded font faces, shared stylesheet reuse, light/dark screenshots, horizontal overflow, and language persistence across reloads. UI message tests require all 2,754 keys and matching interpolation parameters for every locale; guide tests require all 117 tools and preserve the English example inputs. Static-page verification checks all 1,298 localized documents and their reciprocal language links.
 
 The browser scenarios verify:
 
