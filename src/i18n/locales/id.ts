@@ -38,7 +38,7 @@ export const messagesId = {
   "gridRef.example": "4 baris × 3 kolom = 12 sel.",
   "tool.cpu-affinity.name": "Masker afinitas CPU",
   "tool.cpu-affinity.description": "Konversi daftar CPU dan masker heksadesimal untuk taskset Linux.",
-  "tool.cpu-affinity.hint": "Masukan di atas 512 karakter akan dihapus.",
+  "tool.cpu-affinity.hint": "Masukan di atas 1024 karakter akan dihapus.",
   "affinity.input": "Daftar CPU atau masker 0x",
   "affinity.error": "Gunakan ID CPU 0–255 tanpa spasi atau masker 0x bukan nol hingga 64 digit heksadesimal.",
   "affinity.count": "CPU terpilih",

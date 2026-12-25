@@ -38,7 +38,7 @@ export const messagesPtBR = {
   "gridRef.example": "4 linhas × 3 colunas = 12 células.",
   "tool.cpu-affinity.name": "Máscara de afinidade de CPU",
   "tool.cpu-affinity.description": "Converta listas de CPU e máscaras hexadecimais para taskset no Linux.",
-  "tool.cpu-affinity.hint": "Entradas acima de 512 caracteres são apagadas.",
+  "tool.cpu-affinity.hint": "Entradas acima de 1024 caracteres são apagadas.",
   "affinity.input": "Lista de CPU ou máscara 0x",
   "affinity.error": "Use IDs de CPU de 0 a 255 sem espaços ou máscara 0x não nula com até 64 dígitos hexadecimais.",
   "affinity.count": "CPUs selecionadas",

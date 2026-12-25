@@ -1,3 +1,6 @@
+// A normalized list needs at most 256 three-digit IDs and 255 separators.
+export const affinityInputLimit = 1024;
+
 function parseList(text: string) {
   let mask = 0n;
   for (const item of text.split(",")) {
@@ -12,7 +15,7 @@ function parseList(text: string) {
 }
 
 export function cpuAffinity(text: string) {
-  if (text.length > 512) return null;
+  if (text.length > affinityInputLimit) return null;
   // Require the prefix so a bare "10" always selects CPU 10.
   const isHex = /^0[xX][0-9a-fA-F]{1,64}$/u.test(text);
   const mask = isHex ? BigInt(text) : parseList(text);

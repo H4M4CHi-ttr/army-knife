@@ -66,7 +66,7 @@ export const toolGuidesDe = {
     "exampleInput": "0-3,8,10-11",
     "exampleResult": "0xd0f wählt sieben CPUs.",
     "limitations": [
-      "Eingaben über 512 Zeichen werden gelöscht.",
+      "Eingaben über 1024 Zeichen werden gelöscht.",
       "Keine Hardwareerkennung oder Änderung der Affinität."
     ]
   },

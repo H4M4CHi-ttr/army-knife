@@ -66,7 +66,7 @@ export const toolGuidesFr = {
     "exampleInput": "0-3,8,10-11",
     "exampleResult": "0xd0f sélectionne sept CPU.",
     "limitations": [
-      "La saisie est effacée au-delà de 512 caractères.",
+      "La saisie est effacée au-delà de 1024 caractères.",
       "Aucune détection du matériel ni modification de l’affinité."
     ]
   },

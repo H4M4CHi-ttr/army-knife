@@ -38,7 +38,7 @@ export const messagesVi = {
   "gridRef.example": "4 hàng × 3 cột = 12 ô.",
   "tool.cpu-affinity.name": "Mặt nạ liên kết CPU",
   "tool.cpu-affinity.description": "Chuyển đổi danh sách CPU và mặt nạ thập lục phân cho taskset trên Linux.",
-  "tool.cpu-affinity.hint": "Dữ liệu nhập quá 512 ký tự sẽ bị xóa.",
+  "tool.cpu-affinity.hint": "Dữ liệu nhập quá 1024 ký tự sẽ bị xóa.",
   "affinity.input": "Danh sách CPU hoặc mặt nạ 0x",
   "affinity.error": "Nhập ID CPU 0–255 không có khoảng trắng hoặc mặt nạ 0x khác 0 với tối đa 64 chữ số hex.",
   "affinity.count": "Số CPU đã chọn",

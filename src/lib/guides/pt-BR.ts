@@ -66,7 +66,7 @@ export const toolGuidesPtBR = {
     "exampleInput": "0-3,8,10-11",
     "exampleResult": "0xd0f seleciona sete CPUs.",
     "limitations": [
-      "Entradas acima de 512 caracteres são apagadas.",
+      "Entradas acima de 1024 caracteres são apagadas.",
       "Sem detecção de hardware ou alteração de afinidade."
     ]
   },

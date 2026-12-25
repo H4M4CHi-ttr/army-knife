@@ -52,9 +52,9 @@ test("CPU affinity search, invalid edits and privacy", async ({ page, baseURL })
     } });
   });
   const marker = "0x8000000000000001";
-  for (const invalid of ["4-2", "1\n", "0x0", "256", "0".repeat(513)]) {
+  for (const invalid of ["4-2", "1\n", "0x0", "256", "0".repeat(1025)]) {
     await input.fill(invalid);
-    await expect(input).toHaveValue(invalid.length > 512 ? "" : invalid);
+    await expect(input).toHaveValue(invalid.length > 1024 ? "" : invalid);
     await expect(page.getByRole("alert")).toBeVisible();
     await expect(result).toHaveCount(0);
     await input.fill(marker);
@@ -66,9 +66,14 @@ test("CPU affinity search, invalid edits and privacy", async ({ page, baseURL })
     await expect(copy).toHaveText(messages.en["actions.copied"]);
     expect(await page.evaluate(() => (window as Window & { copiedMask?: string }).copiedMask)).toBe(value);
   }
-  await input.fill("0x" + "a".repeat(64));
+  const longMask = "0x" + "b6d".repeat(21) + "b";
+  await input.fill(longMask);
   await page.getByTestId("affinity-swap").press("Enter");
+  await expect(page.getByTestId("affinity-hex").locator("code")).toHaveText(longMask);
+  expect((await input.inputValue()).length).toBe(609);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+  await page.getByTestId("affinity-swap").press("Enter");
+  await expect(input).toHaveValue(longMask);
   await input.fill(marker);
   expect(await page.evaluate(() => JSON.stringify([location.href, localStorage, sessionStorage]))).not.toContain(marker);
   await page.reload();

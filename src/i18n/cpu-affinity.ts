@@ -2,7 +2,7 @@ export const cpuAffinityMessages = {
   "en": {
     "tool.cpu-affinity.name": "CPU affinity mask",
     "tool.cpu-affinity.description": "Convert Linux CPU lists and hexadecimal masks for taskset.",
-    "tool.cpu-affinity.hint": "Inputs over 512 characters are cleared.",
+    "tool.cpu-affinity.hint": "Inputs over 1024 characters are cleared.",
     "affinity.input": "CPU list or 0x mask",
     "affinity.error": "Use CPU IDs 0–255 without spaces or a nonzero 0x mask of up to 64 hex digits.",
     "affinity.count": "Selected CPUs",
@@ -18,7 +18,7 @@ export const cpuAffinityMessages = {
   "ja": {
     "tool.cpu-affinity.name": "CPU アフィニティマスク",
     "tool.cpu-affinity.description": "Linux の taskset 用に CPU 番号リストと16進マスクを相互変換します。",
-    "tool.cpu-affinity.hint": "512文字を超える入力は消去されます。",
+    "tool.cpu-affinity.hint": "1024文字を超える入力は消去されます。",
     "affinity.input": "CPU 番号リストまたは 0x マスク",
     "affinity.error": "CPU 番号は0～255で空白なし、0x マスクはゼロ以外の16進数64桁以内で入力してください。",
     "affinity.count": "選択 CPU 数",
@@ -32,9 +32,9 @@ export const cpuAffinityMessages = {
     "affinity.example": "0xd0f は7個の CPU を選択します。"
   },
   "zh-CN": {
-    "tool.cpu-affinity.name": "CPU 亲和性掩码",
+    "tool.cpu-affinity.name": "CPU 亲和性转换",
     "tool.cpu-affinity.description": "转换 Linux taskset 的 CPU 列表和十六进制掩码。",
-    "tool.cpu-affinity.hint": "超过 512 个字符会清空输入。",
+    "tool.cpu-affinity.hint": "超过 1024 个字符会清空输入。",
     "affinity.input": "CPU 列表或 0x 掩码",
     "affinity.error": "请输入 0–255 的 CPU 编号，不含空格，或最多 64 位的非零 0x 十六进制掩码。",
     "affinity.count": "已选 CPU 数",
@@ -48,9 +48,9 @@ export const cpuAffinityMessages = {
     "affinity.example": "0xd0f 选中 7 个 CPU。"
   },
   "zh-TW": {
-    "tool.cpu-affinity.name": "CPU 親和性遮罩",
+    "tool.cpu-affinity.name": "CPU 親和性轉換",
     "tool.cpu-affinity.description": "轉換 Linux taskset 的 CPU 清單和十六進位遮罩。",
-    "tool.cpu-affinity.hint": "超過 512 個字元會清空輸入。",
+    "tool.cpu-affinity.hint": "超過 1024 個字元會清空輸入。",
     "affinity.input": "CPU 清單或 0x 遮罩",
     "affinity.error": "請輸入 0–255 的 CPU 編號，不含空格，或最多 64 位的非零 0x 十六進位遮罩。",
     "affinity.count": "已選 CPU 數",
@@ -64,9 +64,9 @@ export const cpuAffinityMessages = {
     "affinity.example": "0xd0f 選取 7 個 CPU。"
   },
   "ko": {
-    "tool.cpu-affinity.name": "CPU 선호도 마스크",
+    "tool.cpu-affinity.name": "CPU 선호도 변환기",
     "tool.cpu-affinity.description": "Linux taskset용 CPU 목록과 16진수 마스크를 변환합니다.",
-    "tool.cpu-affinity.hint": "512자를 넘으면 입력이 지워집니다.",
+    "tool.cpu-affinity.hint": "1024자를 넘으면 입력이 지워집니다.",
     "affinity.input": "CPU 목록 또는 0x 마스크",
     "affinity.error": "CPU 번호 0~255를 공백 없이 입력하거나 0이 아닌 64자리 이하의 0x 마스크를 입력하세요.",
     "affinity.count": "선택한 CPU 수",

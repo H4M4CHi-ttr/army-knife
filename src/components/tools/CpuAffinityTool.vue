@@ -3,7 +3,7 @@ import { computed, ref } from "vue";
 import OutputActions from "@/components/OutputActions.vue";
 import { Button } from "@/components/ui/button";
 import { useAppI18n } from "@/i18n/useAppI18n";
-import { cpuAffinity } from "@/lib/tools/cpu-affinity";
+import { affinityInputLimit, cpuAffinity } from "@/lib/tools/cpu-affinity";
 
 const { t } = useAppI18n();
 const sample = "0-3,8,10-11";
@@ -12,7 +12,7 @@ const result = computed(() => cpuAffinity(input.value));
 
 function edit(event: Event) {
   const field = event.target as HTMLTextAreaElement;
-  if (field.value.length > 512) field.value = "";
+  if (field.value.length > affinityInputLimit) field.value = "";
   input.value = field.value;
 }
 </script>

@@ -66,7 +66,7 @@ export const toolGuidesId = {
     "exampleInput": "0-3,8,10-11",
     "exampleResult": "0xd0f memilih tujuh CPU.",
     "limitations": [
-      "Masukan di atas 512 karakter akan dihapus.",
+      "Masukan di atas 1024 karakter akan dihapus.",
       "Tidak mendeteksi perangkat keras atau mengubah afinitas."
     ]
   },

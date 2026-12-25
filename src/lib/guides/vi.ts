@@ -66,7 +66,7 @@ export const toolGuidesVi = {
     "exampleInput": "0-3,8,10-11",
     "exampleResult": "0xd0f chọn bảy CPU.",
     "limitations": [
-      "Dữ liệu nhập quá 512 ký tự sẽ bị xóa.",
+      "Dữ liệu nhập quá 1024 ký tự sẽ bị xóa.",
       "Không dò phần cứng hay thay đổi liên kết CPU."
     ]
   },

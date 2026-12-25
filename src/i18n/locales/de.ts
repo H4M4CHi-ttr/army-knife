@@ -38,7 +38,7 @@ export const messagesDe = {
   "gridRef.example": "4 Zeilen × 3 Spalten = 12 Zellen.",
   "tool.cpu-affinity.name": "CPU-Affinitätsmaske",
   "tool.cpu-affinity.description": "CPU-Listen und Hex-Masken für taskset unter Linux umrechnen.",
-  "tool.cpu-affinity.hint": "Eingaben über 512 Zeichen werden gelöscht.",
+  "tool.cpu-affinity.hint": "Eingaben über 1024 Zeichen werden gelöscht.",
   "affinity.input": "CPU-Liste oder 0x-Maske",
   "affinity.error": "CPU-IDs 0–255 ohne Leerzeichen oder 0x-Maske ungleich null mit bis zu 64 Hex-Ziffern eingeben.",
   "affinity.count": "Ausgewählte CPUs",

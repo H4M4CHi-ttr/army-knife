@@ -17,9 +17,16 @@ describe("CPU affinity", () => {
     const alternating = cpuAffinity("0x" + "a".repeat(64))!;
     expect(cpuAffinity(alternating.list)?.hex).toBe(alternating.hex);
   });
+  it("accepts its own long list after switching formats", () => {
+    const hex = "0x" + "b6d".repeat(21) + "b";
+    const list = cpuAffinity(hex)!.output;
+    expect(list.length).toBe(609);
+    expect(cpuAffinity(list)?.output).toBe(hex);
+    expect(cpuAffinity("1,".repeat(511) + "10")?.count).toBe(2);
+  });
   it("rejects empty masks, partial, unsupported or out-of-range input", () => {
     for (const text of ["", "0x", "0x000", "ff", "0x1,2", "0x" + "1".repeat(65), "01", "-1", "1-",
-      "1,", "1,,2", "0, 3", "1\n", "256", "0-256", "2-1", "0-8:2", "1,".repeat(256) + "2"])
+      "1,", "1,,2", "0, 3", "1\n", "256", "0-256", "2-1", "0-8:2", "1,".repeat(512) + "2"])
       expect(cpuAffinity(text), text).toBeNull();
   });
 });

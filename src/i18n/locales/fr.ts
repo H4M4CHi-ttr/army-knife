@@ -38,7 +38,7 @@ export const messagesFr = {
   "gridRef.example": "4 lignes × 3 colonnes = 12 cellules.",
   "tool.cpu-affinity.name": "Masque d’affinité CPU",
   "tool.cpu-affinity.description": "Convertissez listes de CPU et masques hexadécimaux pour taskset sous Linux.",
-  "tool.cpu-affinity.hint": "La saisie est effacée au-delà de 512 caractères.",
+  "tool.cpu-affinity.hint": "La saisie est effacée au-delà de 1024 caractères.",
   "affinity.input": "Liste de CPU ou masque 0x",
   "affinity.error": "Utilisez les CPU 0 à 255 sans espaces ou un masque 0x non nul de 64 chiffres hexadécimaux maximum.",
   "affinity.count": "CPU sélectionnés",
