@@ -1,6 +1,8 @@
+import { sectorMessages } from "../sector-boundary.ts";
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesEs = {
+  ...sectorMessages["es"],
   "tool.sqlite-varint.name": "Entero variable de SQLite (rowid)",
   "tool.sqlite-varint.description": "Convierte un rowid de SQLite a bytes del archivo y viceversa.",
   "tool.sqlite-varint.hint": "Un solo valor. Se borra la entrada si supera los 26 caracteres.",

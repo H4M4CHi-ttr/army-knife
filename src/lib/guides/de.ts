@@ -1,3 +1,4 @@
+import { sectorGuide } from "../sector-boundary-guide.ts";
 import type { ToolId } from "../catalog.ts";
 import type { GuideLabels, ToolGuide } from "../guide-schema.ts";
 
@@ -57,6 +58,7 @@ export const toolGuidesDe = {
       "Nur Indizes. Vor Nutzung sheetId ergänzen und Blattgröße prüfen."
     ]
   },
+  "sector-boundary": sectorGuide("de"),
   "cpu-affinity": {
     "introduction": "Bit 0 wählt CPU 0. Überschneidungen zählen nur einmal.",
     "steps": [

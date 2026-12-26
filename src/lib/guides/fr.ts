@@ -1,3 +1,4 @@
+import { sectorGuide } from "../sector-boundary-guide.ts";
 import type { ToolId } from "../catalog.ts";
 import type { GuideLabels, ToolGuide } from "../guide-schema.ts";
 
@@ -57,6 +58,7 @@ export const toolGuidesFr = {
       "Indices uniquement. Ajoutez sheetId et vérifiez la taille de la feuille avant utilisation."
     ]
   },
+  "sector-boundary": sectorGuide("fr"),
   "cpu-affinity": {
     "introduction": "Le bit 0 sélectionne le CPU 0. Les chevauchements comptent une seule fois.",
     "steps": [

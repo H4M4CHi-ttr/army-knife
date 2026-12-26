@@ -1,5 +1,9 @@
 # DevToys overlap policy
 
+## Disk sector boundaries (2026-12-27 JST)
+
+The [DevToys bundled catalog](https://devtoys.app/) has number base conversion but no LBA/physical-sector coverage inspector. This [offline geometry calculator](sector-boundary.md) defaults **on**.
+
 ## CPU affinity mask (2026-12-26 JST)
 
 The [DevToys catalog](https://devtoys.app/) lists number base conversion, but no

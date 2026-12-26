@@ -68,6 +68,7 @@ const icons = {
   "sqlite-varint": Braces,
   "iso-week": CalendarClock,
   "a1-range": TableProperties,
+  "sector-boundary": HardDrive,
   "cpu-affinity": Binary,
   "css-width": Ruler,
   "stacking-context": Ruler,

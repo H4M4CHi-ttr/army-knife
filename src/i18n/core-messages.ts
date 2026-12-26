@@ -2,6 +2,7 @@ import { objectFitMessages } from "./object-fit.ts";
 import { sqliteVarintMessages } from "./sqlite-varint.ts";
 import { isoWeekMessages } from "./iso-week.ts";
 import { a1RangeMessages } from "./a1-range.ts";
+import { sectorMessages } from "./sector-boundary.ts";
 import { cpuAffinityMessages } from "./cpu-affinity.ts";
 import { cssWidthMessages } from "./css-width.ts";
 import { stackingContextMessages } from "./stacking-context.ts";
@@ -92,6 +93,7 @@ export const coreMessages = {
     ...sqliteVarintMessages.en,
     ...isoWeekMessages.en,
     ...a1RangeMessages.en,
+    ...sectorMessages.en,
     ...cpuAffinityMessages.en,
     ...cssWidthMessages.en,
     ...stackingContextMessages.en,
@@ -175,6 +177,7 @@ export const coreMessages = {
     ...sqliteVarintMessages.ja,
     ...isoWeekMessages.ja,
     ...a1RangeMessages.ja,
+    ...sectorMessages.ja,
     ...cpuAffinityMessages.ja,
     ...cssWidthMessages.ja,
     ...stackingContextMessages.ja,
@@ -258,6 +261,7 @@ export const coreMessages = {
     ...sqliteVarintMessages["zh-CN"],
     ...isoWeekMessages["zh-CN"],
     ...a1RangeMessages["zh-CN"],
+    ...sectorMessages["zh-CN"],
     ...cpuAffinityMessages["zh-CN"],
     ...cssWidthMessages["zh-CN"],
     ...stackingContextMessages["zh-CN"],
@@ -341,6 +345,7 @@ export const coreMessages = {
     ...sqliteVarintMessages["zh-TW"],
     ...isoWeekMessages["zh-TW"],
     ...a1RangeMessages["zh-TW"],
+    ...sectorMessages["zh-TW"],
     ...cpuAffinityMessages["zh-TW"],
     ...cssWidthMessages["zh-TW"],
     ...stackingContextMessages["zh-TW"],
@@ -424,6 +429,7 @@ export const coreMessages = {
     ...sqliteVarintMessages.ko,
     ...isoWeekMessages.ko,
     ...a1RangeMessages.ko,
+    ...sectorMessages.ko,
     ...cpuAffinityMessages.ko,
     ...cssWidthMessages.ko,
     ...stackingContextMessages.ko,

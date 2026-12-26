@@ -1,3 +1,4 @@
+import { sectorGuide } from "../sector-boundary-guide.ts";
 import type { ToolId } from "../catalog.ts";
 import type { GuideLabels, ToolGuide } from "../guide-schema.ts";
 
@@ -57,6 +58,7 @@ export const toolGuidesVi = {
       "Chỉ xuất chỉ số. Hãy thêm sheetId và kiểm tra kích thước trang tính trước khi dùng."
     ]
   },
+  "sector-boundary": sectorGuide("vi"),
   "cpu-affinity": {
     "introduction": "Bit 0 chọn CPU 0. Các phần trùng chỉ được tính một lần.",
     "steps": [

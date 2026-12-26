@@ -2,6 +2,7 @@ import { objectFitGuide } from "./object-fit-guide.ts";
 import { sqliteVarintGuide } from "./sqlite-varint-guide.ts";
 import { isoWeekGuide } from "./iso-week-guide.ts";
 import { a1RangeGuide } from "./a1-range-guide.ts";
+import { sectorCoreGuide } from "./sector-boundary-guide.ts";
 import { cpuAffinityGuide } from "./cpu-affinity-guide.ts";
 import { cssWidthGuide } from "./css-width-guide.ts";
 import { stackingContextGuide } from "./stacking-context-guide.ts";
@@ -178,6 +179,7 @@ export const coreToolGuides = {
   "sqlite-varint": sqliteVarintGuide,
   "iso-week": isoWeekGuide,
   "a1-range": a1RangeGuide,
+  "sector-boundary": sectorCoreGuide,
   "cpu-affinity": cpuAffinityGuide,
   "css-width": cssWidthGuide,
   "stacking-context": stackingContextGuide,
