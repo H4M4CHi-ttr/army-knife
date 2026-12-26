@@ -17,7 +17,7 @@ for (const locales of [LOCALES.slice(0,5), LOCALES.slice(5)]) {
         await page.getByTestId("sector-result").scrollIntoViewIfNeeded();
         await info.attach("sector-boundary-" + locale, {body: await page.screenshot(), contentType: "image/png"});
       }
-      await page.locator("#sector-lba").fill("5");
+      await page.locator("#sector-boundary-input").fill("5");
       await expect(page.getByTestId("sector-full")).toHaveText("1");
       await page.locator("#sector-bias").fill("");
       await expect(page.getByTestId("sector-touched")).toHaveText(messages[locale]["sector.unknown"]);
@@ -38,7 +38,7 @@ test("sector search, keyboard, invalid entries and local-only state", async ({pa
   await page.locator(".global-search").fill("512e");
   await page.getByTestId("tool-card-sector-boundary").click();
   await expect(page).toHaveURL(/\/en\/tools\/sector-boundary\/$/);
-  const input=page.locator("#sector-lba");
+  const input=page.locator("#sector-boundary-input");
   await input.focus(); await input.press("Tab"); await expect(page.locator("#sector-length")).toBeFocused();
   const marker="9007199254740993";
   await input.fill(marker); await page.locator("#sector-format").selectOption("4Kn");

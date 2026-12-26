@@ -10,6 +10,9 @@ const fields = ref({ lba: "0", length: "4096", bias: "1536" });
 const keys = ["lba", "length", "bias"] as const;
 const outputs = ["touched", "full", "partial"] as const;
 const result = computed(() => sectorBoundary(format.value, fields.value.lba, fields.value.length, fields.value.bias));
+function fieldId(key: typeof keys[number]) {
+  return key === "lba" ? "sector-boundary-input" : "sector-" + key;
+}
 function edit(key: typeof keys[number], event: Event) {
   const input = event.target as HTMLInputElement;
   // Never truncate a pasted number into a different valid number.
@@ -32,8 +35,8 @@ function sample() {
     </div>
     <div class="grid gap-3 md:grid-cols-3">
       <div v-for="key in keys" :key="key" class="min-w-0">
-        <label class="field-label block" :for="'sector-' + key">{{ t(`sector.${key}`) }}</label>
-        <input class="w-full rounded-md border bg-background p-2 font-mono text-base" :id="'sector-' + key"
+        <label class="field-label block" :for="fieldId(key)">{{ t(`sector.${key}`) }}</label>
+        <input class="w-full rounded-md border bg-background p-2 font-mono text-base" :id="fieldId(key)"
           :value="fields[key]" inputmode="numeric" autocomplete="off" aria-describedby="sector-help" @input="edit(key, $event)" />
       </div>
     </div>

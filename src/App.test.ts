@@ -504,9 +504,9 @@ describe("App integration with real local tools", () => {
 
   it("updates sector boundaries and clears stale output after incompatible geometry", async () => {
     const wrapper = await mountPage(toolPath("en", "sector-boundary"));
-    await expectElement(wrapper, "#sector-lba");
+    await expectElement(wrapper, "#sector-boundary-input");
     expect(wrapper.get('[data-testid="sector-partial"]').text()).toBe("2");
-    await wrapper.get("#sector-lba").setValue("5");
+    await wrapper.get("#sector-boundary-input").setValue("5");
     expect(wrapper.get('[data-testid="sector-full"]').text()).toBe("1");
     await wrapper.get("#sector-format").setValue("4Kn");
     expect(wrapper.find('[data-testid="sector-result"]').exists()).toBe(false);
