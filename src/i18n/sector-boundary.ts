@@ -38,7 +38,7 @@ export const sectorMessages = {
     "sector.span": "物理セクター番号（0始まり、両端を含む）"
   },
   "zh-CN": {
-    "tool.sector-boundary.name": "磁盘扇区边界",
+    "tool.sector-boundary.name": "LBA 与物理扇区",
     "tool.sector-boundary.description": "根据起始 LBA 和 I/O 长度检查物理扇区边界。",
     "tool.sector-boundary.hint": "仅计算几何范围，不访问磁盘，也不判断性能或原子性。",
     "sector.format": "格式（逻辑 / 物理）",
@@ -57,7 +57,7 @@ export const sectorMessages = {
     "sector.span": "物理扇区编号（从 0 开始，含两端）"
   },
   "zh-TW": {
-    "tool.sector-boundary.name": "磁碟磁區邊界",
+    "tool.sector-boundary.name": "LBA 與實體磁區",
     "tool.sector-boundary.description": "依起始 LBA 與 I/O 長度檢查實體磁區邊界。",
     "tool.sector-boundary.hint": "只計算幾何範圍，不存取磁碟，也不判斷效能或原子性。",
     "sector.format": "格式（邏輯 / 實體）",
@@ -76,7 +76,7 @@ export const sectorMessages = {
     "sector.span": "實體磁區編號（從 0 起，含兩端）"
   },
   "ko": {
-    "tool.sector-boundary.name": "디스크 섹터 경계",
+    "tool.sector-boundary.name": "LBA와 물리 섹터",
     "tool.sector-boundary.description": "시작 LBA와 I/O 길이로 물리 섹터 경계를 확인합니다.",
     "tool.sector-boundary.hint": "범위만 계산하며 디스크 접근, 성능 추정, 원자성 판정은 하지 않습니다.",
     "sector.format": "형식 (논리 / 물리)",
