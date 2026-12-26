@@ -1,5 +1,9 @@
 # Testing and deployment
 
+## Disk sector boundaries (2026-12-27 JST)
+
+Independent sector intersection enumeration checks empty, partial and full sectors for varied alignments. Unit tests cover the positive offset convention, exact large LBAs and unknown offsets. Browser cases cover the UI, invalidation, narrow layouts, localization and local-only behavior.
+
 ## CPU affinity mask (2026-12-26 JST)
 
 Unit tests cover high bits, ranges, overlaps and invalid masks. Browser tests

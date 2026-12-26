@@ -1,3 +1,4 @@
+import { sectorGuide } from "../sector-boundary-guide.ts";
 import type { ToolId } from "../catalog.ts";
 import type { GuideLabels, ToolGuide } from "../guide-schema.ts";
 
@@ -57,6 +58,7 @@ export const toolGuidesId = {
       "Hanya indeks. Tambahkan sheetId dan periksa ukuran lembar sebelum digunakan."
     ]
   },
+  "sector-boundary": sectorGuide("id"),
   "cpu-affinity": {
     "introduction": "Bit 0 memilih CPU 0. Rentang tumpang tindih dihitung sekali.",
     "steps": [

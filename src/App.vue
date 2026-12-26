@@ -74,6 +74,7 @@ const ObjectFitTool = defineAsyncComponent(() => import("@/components/tools/Obje
 const SqliteVarintTool = defineAsyncComponent(() => import("@/components/tools/SqliteVarintTool.vue"));
 const IsoWeekTool = defineAsyncComponent(() => import("@/components/tools/IsoWeekTool.vue"));
 const A1RangeTool = defineAsyncComponent(() => import("@/components/tools/A1RangeTool.vue"));
+const SectorBoundaryTool = defineAsyncComponent(() => import("@/components/tools/SectorBoundaryTool.vue"));
 const CpuAffinityTool = defineAsyncComponent(() => import("@/components/tools/CpuAffinityTool.vue"));
 const CssWidthTool = defineAsyncComponent(() => import("@/components/tools/CssWidthTool.vue"));
 const StackingContextTool = defineAsyncComponent(() => import("@/components/tools/StackingContextTool.vue"));
@@ -899,6 +900,7 @@ onBeforeUnmount(() => {
             <SqliteVarintTool v-else-if="selectedTool.id === 'sqlite-varint'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <IsoWeekTool v-else-if="selectedTool.id === 'iso-week'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <A1RangeTool v-else-if="selectedTool.id === 'a1-range'" :key="`${selectedTool.id}:${preferences.locale}`" />
+            <SectorBoundaryTool v-else-if="selectedTool.id === 'sector-boundary'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <CpuAffinityTool v-else-if="selectedTool.id === 'cpu-affinity'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <CssWidthTool v-else-if="selectedTool.id === 'css-width'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <StackingContextTool v-else-if="selectedTool.id === 'stacking-context'" :key="`${selectedTool.id}:${preferences.locale}`" />

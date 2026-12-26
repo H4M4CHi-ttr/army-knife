@@ -1,6 +1,8 @@
+import { sectorMessages } from "../sector-boundary.ts";
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesId = {
+  ...sectorMessages["id"],
   "tool.sqlite-varint.name": "Varint rowid SQLite",
   "tool.sqlite-varint.description": "Konversi rowid SQLite ke bita berkas dan sebaliknya.",
   "tool.sqlite-varint.hint": "Satu nilai. Masukan di atas 26 karakter akan dihapus.",

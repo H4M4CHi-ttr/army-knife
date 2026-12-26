@@ -73,6 +73,11 @@ describe("browser LinearSVC classifier parity", () => {
   });
 
   it.each([
+    ["512e", "sector-boundary"],
+    ["LBA 与物理扇区", "sector-boundary"],
+    ["LBA와 물리 섹터", "sector-boundary"],
+    ["IP 前缀和子网掩码", "cidr"],
+    ["IP 접두사와 서브넷 마스크", "cidr"],
     ["MCP tools/list", "mcp-tools-list"],
     ["PostgreSQL bind parameter", "pg-bind"],
     ["PostgreSQL バインドパラメータ", "pg-bind"],

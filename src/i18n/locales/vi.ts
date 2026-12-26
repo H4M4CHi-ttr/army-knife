@@ -1,6 +1,8 @@
+import { sectorMessages } from "../sector-boundary.ts";
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesVi = {
+  ...sectorMessages["vi"],
   "tool.sqlite-varint.name": "Varint rowid SQLite",
   "tool.sqlite-varint.description": "Chuyển đổi giữa rowid SQLite và các byte trong tệp.",
   "tool.sqlite-varint.hint": "Một giá trị. Dữ liệu nhập quá 26 ký tự sẽ bị xóa.",

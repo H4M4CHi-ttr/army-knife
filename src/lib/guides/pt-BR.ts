@@ -1,3 +1,4 @@
+import { sectorGuide } from "../sector-boundary-guide.ts";
 import type { ToolId } from "../catalog.ts";
 import type { GuideLabels, ToolGuide } from "../guide-schema.ts";
 
@@ -57,6 +58,7 @@ export const toolGuidesPtBR = {
       "Somente índices. Adicione sheetId e confira o tamanho da planilha antes de usar."
     ]
   },
+  "sector-boundary": sectorGuide("pt-BR"),
   "cpu-affinity": {
     "introduction": "O bit 0 seleciona a CPU 0. Sobreposições contam uma vez.",
     "steps": [
