@@ -502,6 +502,16 @@ describe("App integration with real local tools", () => {
     expect(result().exists()).toBe(false);
   });
 
+  it("locates a byte in a PCM stream and invalidates malformed positions", async () => {
+    const wrapper = await mountPage(toolPath("en", "pcm-offset"));
+    await expectElement(wrapper, "#pcm-offset-input");
+    expect(wrapper.get('[data-testid="pcm-range"]').text()).toBe("[6, 12) B");
+    await wrapper.get("#pcm-bits").setValue("32");
+    expect(wrapper.get('[data-testid="pcm-channel"]').text()).toBe("1");
+    await wrapper.get("#pcm-offset-input").setValue("-1");
+    expect(wrapper.find('[data-testid="pcm-result"]').exists()).toBe(false);
+  });
+
   it("updates sector boundaries and clears stale output after incompatible geometry", async () => {
     const wrapper = await mountPage(toolPath("en", "sector-boundary"));
     await expectElement(wrapper, "#sector-boundary-input");

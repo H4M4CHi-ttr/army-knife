@@ -1,7 +1,9 @@
+import { pcmMessages } from "../pcm-offset.ts";
 import { sectorMessages } from "../sector-boundary.ts";
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesVi = {
+  ...pcmMessages["vi"],
   ...sectorMessages["vi"],
   "tool.sqlite-varint.name": "Varint rowid SQLite",
   "tool.sqlite-varint.description": "Chuyển đổi giữa rowid SQLite và các byte trong tệp.",

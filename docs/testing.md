@@ -1,5 +1,9 @@
 # Testing and deployment
 
+## Interleaved PCM byte locator (2026-12-28 JST)
+
+Sequential-writer enumeration covers channel and frame boundaries, packed versus padded 24-bit storage, exact 20-digit positions, and invalid input. Browser cases exercise local search, all eleven languages, keyboard, narrow layouts, stale result clearing, and no input transmission or persistence.
+
 ## Disk sector boundaries (2026-12-27 JST)
 
 Independent sector intersection enumeration checks empty, partial and full sectors for varied alignments. Unit tests cover the positive offset convention, exact large LBAs and unknown offsets. Browser cases cover the UI, invalidation, narrow layouts, localization and local-only behavior.
