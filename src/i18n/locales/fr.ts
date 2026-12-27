@@ -1,7 +1,9 @@
+import { pcmMessages } from "../pcm-offset.ts";
 import { sectorMessages } from "../sector-boundary.ts";
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesFr = {
+  ...pcmMessages["fr"],
   ...sectorMessages["fr"],
   "tool.sqlite-varint.name": "Entier variable SQLite (rowid)",
   "tool.sqlite-varint.description": "Convertissez un rowid SQLite en octets du fichier et inversement.",

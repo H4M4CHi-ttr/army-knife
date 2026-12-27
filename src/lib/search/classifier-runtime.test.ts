@@ -73,6 +73,7 @@ describe("browser LinearSVC classifier parity", () => {
   });
 
   it.each([
+    ["interleaved PCM", "pcm-offset"],
     ["512e", "sector-boundary"],
     ["LBA 与物理扇区", "sector-boundary"],
     ["LBA와 물리 섹터", "sector-boundary"],

@@ -1,7 +1,9 @@
+import { pcmMessages } from "../pcm-offset.ts";
 import { sectorMessages } from "../sector-boundary.ts";
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesId = {
+  ...pcmMessages["id"],
   ...sectorMessages["id"],
   "tool.sqlite-varint.name": "Varint rowid SQLite",
   "tool.sqlite-varint.description": "Konversi rowid SQLite ke bita berkas dan sebaliknya.",

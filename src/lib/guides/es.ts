@@ -1,3 +1,4 @@
+import { pcmGuide } from "../pcm-offset-guide.ts";
 import { sectorGuide } from "../sector-boundary-guide.ts";
 import type { ToolId } from "../catalog.ts";
 import type { GuideLabels, ToolGuide } from "../guide-schema.ts";
@@ -58,6 +59,7 @@ export const toolGuidesEs = {
       "Solo índices. Añade sheetId y comprueba el tamaño de la hoja antes de usarlo."
     ]
   },
+  "pcm-offset": pcmGuide("es"),
   "sector-boundary": sectorGuide("es"),
   "cpu-affinity": {
     "introduction": "El bit 0 selecciona la CPU 0. Los solapamientos se cuentan una vez.",

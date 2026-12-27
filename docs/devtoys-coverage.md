@@ -1,5 +1,9 @@
 # DevToys overlap policy
 
+## Interleaved PCM byte locator (2026-12-28 JST)
+
+The [default DevToys list](https://devtoys.app/) does not list a PCM channel/frame locator. Unlike the video timecode tool or binary viewer, it maps a raw payload offset to a sample without loading media. [Scope and examples](pcm-offset.md). Defaults **on**.
+
 ## Disk sector boundaries (2026-12-27 JST)
 
 The [DevToys bundled catalog](https://devtoys.app/) has number base conversion but no LBA/physical-sector coverage inspector. This [offline geometry calculator](sector-boundary.md) defaults **on**.
