@@ -13,7 +13,8 @@ export const dibMessages = {
     "dib.stride": "Minimum row stride",
     "dib.total": "Total pixel-array bytes",
     "dib.error": "Use decimal integers from 1 to 2147483647 (at most 10 digits each).",
-    "dib.example": "20 pixel bits occupy 3 bytes, with 4 bits unused. Adding 1 padding byte gives 4 bytes per row and 12 bytes in total."
+    "dib.example": "20 pixel bits occupy 3 bytes, with 4 bits unused. Adding 1 padding byte gives 4 bytes per row and 12 bytes in total.",
+    "dib.read": "Read the unused bits inside the last pixel byte separately from the whole padding bytes after it. Multiply the minimum row stride by the height for the pixel-array size."
   },
   "ja": {
     "tool.dib-stride.name": "DIB 行ストライド計算",
@@ -29,7 +30,8 @@ export const dibMessages = {
     "dib.stride": "最小行ストライド",
     "dib.total": "画素配列全体のバイト数",
     "dib.error": "寸法には1〜2147483647の10進整数を各10桁以内で入力してください。",
-    "dib.example": "画素20ビットは3バイトに収まり、最後のバイト内で4ビット余ります。行末に1バイト足すと、1行4バイト、3行で12バイトです。"
+    "dib.example": "画素20ビットは3バイトに収まり、最後のバイト内で4ビット余ります。行末に1バイト足すと、1行4バイト、3行で12バイトです。",
+    "dib.read": "最後の画素格納バイト内の余りと、その後に足す行末のバイト数を別々に確認します。最小行ストライドに高さを掛けた値が画素配列全体のサイズです。"
   },
   "zh-CN": {
     "tool.dib-stride.name": "DIB 行跨度计算",
@@ -45,7 +47,8 @@ export const dibMessages = {
     "dib.stride": "最小行跨度",
     "dib.total": "像素数组总字节数",
     "dib.error": "尺寸须为 1 至 2147483647 的十进制整数，每项最多 10 位。",
-    "dib.example": "20 位像素占 3 字节，最后一个字节空出 4 位。行末再补 1 字节，每行 4 字节，合计 12 字节。"
+    "dib.example": "20 位像素占 3 字节，最后一个字节空出 4 位。行末再补 1 字节，每行 4 字节，合计 12 字节。",
+    "dib.read": "区分最后一个像素数据字节中的空闲位和行末额外填充的完整字节。最小行跨度乘以高度即为像素数组的大小。"
   },
   "zh-TW": {
     "tool.dib-stride.name": "DIB 列跨度計算",
@@ -61,7 +64,8 @@ export const dibMessages = {
     "dib.stride": "最小列跨度",
     "dib.total": "像素陣列總位元組數",
     "dib.error": "尺寸須為 1 至 2147483647 的十進位整數，每項最多 10 位數。",
-    "dib.example": "20 個像素位元佔 3 位元組，最後一個位元組剩下 4 位元。列尾再補 1 位元組，每列 4 位元組，共 12 位元組。"
+    "dib.example": "20 個像素位元佔 3 位元組，最後一個位元組剩下 4 位元。列尾再補 1 位元組，每列 4 位元組，共 12 位元組。",
+    "dib.read": "分別查看最後一個像素資料位元組中的未用位元及列尾額外填補的整個位元組。最小列跨度乘以高度就是像素陣列大小。"
   },
   "ko": {
     "tool.dib-stride.name": "DIB 행 스트라이드 계산",
@@ -77,7 +81,8 @@ export const dibMessages = {
     "dib.stride": "최소 행 스트라이드",
     "dib.total": "전체 픽셀 배열 바이트 수",
     "dib.error": "각 치수는 1~2147483647 범위의 10자리 이하 십진 정수여야 합니다.",
-    "dib.example": "20비트는 3바이트에 들어가며 마지막 바이트에 4비트가 남습니다. 패딩 1바이트를 더하면 한 행은 4바이트, 전체는 12바이트입니다."
+    "dib.example": "20비트는 3바이트에 들어가며 마지막 바이트에 4비트가 남습니다. 패딩 1바이트를 더하면 한 행은 4바이트, 전체는 12바이트입니다.",
+    "dib.read": "마지막 픽셀 바이트 안의 빈 비트와 행 끝에 추가한 바이트를 구분해 보세요. 최소 행 스트라이드에 높이를 곱하면 전체 픽셀 배열 크기가 됩니다."
   },
   "es": {
     "tool.dib-stride.name": "Paso de fila DIB",
@@ -93,7 +98,8 @@ export const dibMessages = {
     "dib.stride": "Paso mínimo de fila",
     "dib.total": "Bytes totales de píxeles",
     "dib.error": "Usa enteros decimales del 1 al 2147483647, con un máximo de 10 dígitos por dimensión.",
-    "dib.example": "20 bits ocupan 3 bytes y quedan 4 bits libres. Con 1 byte de relleno son 4 bytes por fila y 12 en total."
+    "dib.example": "20 bits ocupan 3 bytes y quedan 4 bits libres. Con 1 byte de relleno son 4 bytes por fila y 12 en total.",
+    "dib.read": "Distingue los bits libres dentro del último byte de los bytes de relleno que lo siguen. Multiplica el paso mínimo por la altura para obtener el tamaño del conjunto de píxeles."
   },
   "fr": {
     "tool.dib-stride.name": "Pas de ligne DIB",
@@ -109,7 +115,8 @@ export const dibMessages = {
     "dib.stride": "Pas de ligne minimal",
     "dib.total": "Taille totale des données de pixels",
     "dib.error": "Utilisez des entiers décimaux de 1 à 2147483647, sur 10 chiffres au maximum par dimension.",
-    "dib.example": "20 bits tiennent dans 3 octets, dont 4 bits inutilisés. Avec 1 octet de bourrage, cela donne 4 octets par ligne et 12 en tout."
+    "dib.example": "20 bits tiennent dans 3 octets, dont 4 bits inutilisés. Avec 1 octet de bourrage, cela donne 4 octets par ligne et 12 en tout.",
+    "dib.read": "Distinguez les bits libres dans le dernier octet de pixels des octets de bourrage qui suivent. Multipliez le pas minimal par la hauteur pour obtenir la taille des données de pixels."
   },
   "de": {
     "tool.dib-stride.name": "DIB-Zeilenabstand",
@@ -125,7 +132,8 @@ export const dibMessages = {
     "dib.stride": "Minimaler Zeilenabstand",
     "dib.total": "Gesamtgröße der Pixeldaten",
     "dib.error": "Dezimalzahlen von 1 bis 2147483647 mit höchstens 10 Stellen je Maß verwenden.",
-    "dib.example": "20 Bits belegen 3 Bytes, 4 Bits bleiben frei. Mit 1 Füllbyte sind es 4 Bytes pro Zeile und insgesamt 12 Bytes."
+    "dib.example": "20 Bits belegen 3 Bytes, 4 Bits bleiben frei. Mit 1 Füllbyte sind es 4 Bytes pro Zeile und insgesamt 12 Bytes.",
+    "dib.read": "Unterscheiden Sie ungenutzte Bits im letzten Pixelbyte von den nachfolgenden ganzen Füllbytes. Der minimale Zeilenabstand mal Höhe ergibt die Größe der Pixeldaten."
   },
   "pt-BR": {
     "tool.dib-stride.name": "Passo de linha DIB",
@@ -141,7 +149,8 @@ export const dibMessages = {
     "dib.stride": "Passo mínimo entre linhas",
     "dib.total": "Total de bytes dos dados de pixels",
     "dib.error": "Use inteiros decimais de 1 a 2147483647, com até 10 dígitos por dimensão.",
-    "dib.example": "20 bits ocupam 3 bytes, deixando 4 bits livres. Com 1 byte de preenchimento, são 4 bytes por linha e 12 no total."
+    "dib.example": "20 bits ocupam 3 bytes, deixando 4 bits livres. Com 1 byte de preenchimento, são 4 bytes por linha e 12 no total.",
+    "dib.read": "Distinga os bits livres no último byte de pixels dos bytes inteiros de preenchimento que vêm depois. O passo mínimo multiplicado pela altura fornece o tamanho dos dados de pixels."
   },
   "id": {
     "tool.dib-stride.name": "Stride baris DIB",
@@ -157,7 +166,8 @@ export const dibMessages = {
     "dib.stride": "Stride baris minimum",
     "dib.total": "Jumlah byte seluruh larik piksel",
     "dib.error": "Gunakan bilangan bulat desimal 1 hingga 2147483647, maksimal 10 digit per dimensi.",
-    "dib.example": "20 bit menempati 3 byte dengan sisa 4 bit. Tambahan 1 byte pengisi menghasilkan 4 byte per baris dan 12 byte seluruhnya."
+    "dib.example": "20 bit menempati 3 byte dengan sisa 4 bit. Tambahan 1 byte pengisi menghasilkan 4 byte per baris dan 12 byte seluruhnya.",
+    "dib.read": "Bedakan bit kosong di byte piksel terakhir dari byte pengisi utuh setelahnya. Kalikan stride minimum dengan tinggi untuk mendapatkan ukuran larik piksel."
   },
   "vi": {
     "tool.dib-stride.name": "Bước dòng DIB",
@@ -173,6 +183,7 @@ export const dibMessages = {
     "dib.stride": "Bước dòng tối thiểu",
     "dib.total": "Tổng số byte của mảng điểm ảnh",
     "dib.error": "Dùng số nguyên thập phân từ 1 đến 2147483647, tối đa 10 chữ số cho mỗi chiều.",
-    "dib.example": "20 bit chiếm 3 byte và còn dư 4 bit. Thêm 1 byte đệm thì mỗi dòng có 4 byte, tổng cộng 12 byte."
+    "dib.example": "20 bit chiếm 3 byte và còn dư 4 bit. Thêm 1 byte đệm thì mỗi dòng có 4 byte, tổng cộng 12 byte.",
+    "dib.read": "Phân biệt các bit còn dư trong byte điểm ảnh cuối với những byte đệm nguyên ở cuối dòng. Nhân bước dòng tối thiểu với chiều cao để xác định kích thước mảng điểm ảnh."
   }
 } as const;

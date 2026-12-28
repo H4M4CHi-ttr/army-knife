@@ -4,7 +4,7 @@ import type { ToolGuide } from "./guide-schema.ts";
 
 export function dibGuide(locale: Locale): ToolGuide {
   const m = dibMessages[locale];
-  return { introduction: m["tool.dib-stride.description"], steps: [m["dib.rule"]],
+  return { introduction: m["tool.dib-stride.description"], steps: [m["dib.rule"], m["dib.read"]],
     exampleInput: "5 × 3 px · 4 bpp", exampleResult: m["dib.example"],
     limitations: [m["tool.dib-stride.hint"], m["dib.error"]] };
 }
