@@ -29,7 +29,7 @@ test("DIB search, keyboard editing, invalidation and local-only calculations", a
   await page.goto("./en/"); await page.locator(".global-search").fill("DIB stride");
   await page.getByTestId("tool-card-dib-stride").click();
   await expect(page).toHaveURL(/\/en\/tools\/dib-stride\/$/);
-  const width=page.locator("#dib-width"), height=page.locator("#dib-height");
+  const width=page.locator("#dib-stride-input"), height=page.locator("#dib-height");
   await width.focus(); await width.press("Tab"); await expect(height).toBeFocused();
   await height.fill("0"); await expect(page.getByRole("alert")).toBeVisible();
   await expect(page.getByTestId("dib-result")).toHaveCount(0);

@@ -504,9 +504,9 @@ describe("App integration with real local tools", () => {
 
   it("recalculates DIB padding and removes stale results", async () => {
     const wrapper = await mountPage(toolPath("en", "dib-stride"));
-    await expectElement(wrapper, "#dib-width");
+    await expectElement(wrapper, "#dib-stride-input");
     expect(wrapper.get('[data-testid="dib-pad"]').text()).toBe("1 B");
-    await wrapper.get("#dib-width").setValue("7");
+    await wrapper.get("#dib-stride-input").setValue("7");
     expect(wrapper.get('[data-testid="dib-pad"]').text()).toBe("0 B");
     expect(wrapper.get('[data-testid="dib-tail"]').text()).toBe("4 bit");
     await wrapper.get("#dib-height").setValue("0");

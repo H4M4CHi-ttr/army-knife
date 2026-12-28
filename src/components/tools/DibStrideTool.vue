@@ -20,8 +20,8 @@ function sample() { width.value = "5"; height.value = "3"; bpp.value = 4; }
 <template>
   <section class="tool-panel">
     <div class="grid gap-3 md:grid-cols-3">
-      <div><label class="field-label block" for="dib-width">{{ t("dib.width") }}</label>
-        <input id="dib-width" class="w-full rounded-md border bg-background p-2 font-mono text-base"
+      <div><label class="field-label block" for="dib-stride-input">{{ t("dib.width") }}</label>
+        <input id="dib-stride-input" class="w-full rounded-md border bg-background p-2 font-mono text-base"
           inputmode="numeric" autocomplete="off" :value="width" @input="edit($event, 'width')" /></div>
       <div><label class="field-label block" for="dib-height">{{ t("dib.height") }}</label>
         <input id="dib-height" class="w-full rounded-md border bg-background p-2 font-mono text-base"
