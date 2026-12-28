@@ -73,6 +73,7 @@ describe("browser LinearSVC classifier parity", () => {
   });
 
   it.each([
+    ["DIB stride", "dib-stride"],
     ["interleaved PCM", "pcm-offset"],
     ["512e", "sector-boundary"],
     ["LBA 与物理扇区", "sector-boundary"],

@@ -1,8 +1,10 @@
+import { dibMessages } from "../dib-stride.ts";
 import { pcmMessages } from "../pcm-offset.ts";
 import { sectorMessages } from "../sector-boundary.ts";
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesFr = {
+  ...dibMessages["fr"],
   ...pcmMessages["fr"],
   ...sectorMessages["fr"],
   "tool.sqlite-varint.name": "Entier variable SQLite (rowid)",
