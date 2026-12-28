@@ -1,5 +1,9 @@
 # DevToys overlap policy
 
+## Windows DIB row stride (2026-12-29 JST)
+
+The [official default DevToys catalog](https://devtoys.app/) includes image conversion, but no dedicated packed-row layout calculator. This [minimum-stride planner](dib-stride.md) does not open or convert images. It defaults **on**; third-party extensions are outside the comparison.
+
 ## Interleaved PCM byte locator (2026-12-28 JST)
 
 The [default DevToys list](https://devtoys.app/) does not list a PCM channel/frame locator. Unlike the video timecode tool or binary viewer, it maps a raw payload offset to a sample without loading media. [Scope and examples](pcm-offset.md). Defaults **on**.

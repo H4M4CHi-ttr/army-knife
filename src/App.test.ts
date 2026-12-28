@@ -502,6 +502,17 @@ describe("App integration with real local tools", () => {
     expect(result().exists()).toBe(false);
   });
 
+  it("recalculates DIB padding and removes stale results", async () => {
+    const wrapper = await mountPage(toolPath("en", "dib-stride"));
+    await expectElement(wrapper, "#dib-width");
+    expect(wrapper.get('[data-testid="dib-pad"]').text()).toBe("1 B");
+    await wrapper.get("#dib-width").setValue("7");
+    expect(wrapper.get('[data-testid="dib-pad"]').text()).toBe("0 B");
+    expect(wrapper.get('[data-testid="dib-tail"]').text()).toBe("4 bit");
+    await wrapper.get("#dib-height").setValue("0");
+    expect(wrapper.find('[data-testid="dib-result"]').exists()).toBe(false);
+  });
+
   it("locates a byte in a PCM stream and invalidates malformed positions", async () => {
     const wrapper = await mountPage(toolPath("en", "pcm-offset"));
     await expectElement(wrapper, "#pcm-offset-input");

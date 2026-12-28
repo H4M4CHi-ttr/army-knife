@@ -1,8 +1,10 @@
+import { dibMessages } from "../dib-stride.ts";
 import { pcmMessages } from "../pcm-offset.ts";
 import { sectorMessages } from "../sector-boundary.ts";
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesId = {
+  ...dibMessages["id"],
   ...pcmMessages["id"],
   ...sectorMessages["id"],
   "tool.sqlite-varint.name": "Varint rowid SQLite",

@@ -1,3 +1,4 @@
+import { dibGuide } from "../dib-stride-guide.ts";
 import { pcmGuide } from "../pcm-offset-guide.ts";
 import { sectorGuide } from "../sector-boundary-guide.ts";
 import type { ToolId } from "../catalog.ts";
@@ -59,6 +60,7 @@ export const toolGuidesVi = {
       "Chỉ xuất chỉ số. Hãy thêm sheetId và kiểm tra kích thước trang tính trước khi dùng."
     ]
   },
+  "dib-stride": dibGuide("vi"),
   "pcm-offset": pcmGuide("vi"),
   "sector-boundary": sectorGuide("vi"),
   "cpu-affinity": {

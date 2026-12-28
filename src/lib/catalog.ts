@@ -28,6 +28,7 @@ export type ToolId =
   | "sqlite-varint"
   | "iso-week"
   | "a1-range"
+  | "dib-stride"
   | "pcm-offset"
   | "sector-boundary"
   | "cpu-affinity"
@@ -187,6 +188,8 @@ export const tools: readonly ToolDefinition[] = [
     keywords: "iso week date calendar week-year 8601 週番号 週次 暦日", color: "blue" },
   { id: "a1-range", category: "data", wasm: false, devtoys: false,
     keywords: "a1 gridrange sheets excel spreadsheet index range row column 表計算 セル 範囲", color: "blue" },
+  { id: "dib-stride", category: "data", wasm: false, devtoys: false,
+    keywords: "DIB stride bitmap BMP bitmapinfoheader row pitch pixel scanline DWORD padding bpp 画像 ビットマップ 行ストライド パディング 位图 點陣圖 비트맵", color: "blue" },
   { id: "pcm-offset", category: "data", wasm: false, devtoys: false,
     keywords: "interleaved PCM byte offset blockAlign audio channel sample packed 24 bit 音声 フレーム チャンネル インターリーブ 音频 取樣 오디오", color: "blue" },
   { id: "sector-boundary", category: "data", wasm: false, devtoys: false,

@@ -1,5 +1,9 @@
 # Testing and deployment
 
+## Packed DIB row stride (2026-12-29 JST)
+
+A bit-by-bit row writer checks independently where pixel data ends and where DWORD-aligned rows end. Vectors cover all supported depths, nibble-packed widths and exact large products. Browser coverage includes all eleven locales, keyboard input, privacy, narrow layouts and invalid dimensions.
+
 ## Interleaved PCM byte locator (2026-12-28 JST)
 
 Sequential-writer enumeration covers channel and frame boundaries, packed versus padded 24-bit storage, exact 20-digit positions, and invalid input. Browser cases exercise local search, all eleven languages, keyboard, narrow layouts, stale result clearing, and no input transmission or persistence.

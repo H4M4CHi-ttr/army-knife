@@ -1,3 +1,4 @@
+import { dibGuide } from "../dib-stride-guide.ts";
 import { pcmGuide } from "../pcm-offset-guide.ts";
 import { sectorGuide } from "../sector-boundary-guide.ts";
 import type { ToolId } from "../catalog.ts";
@@ -59,6 +60,7 @@ export const toolGuidesDe = {
       "Nur Indizes. Vor Nutzung sheetId ergänzen und Blattgröße prüfen."
     ]
   },
+  "dib-stride": dibGuide("de"),
   "pcm-offset": pcmGuide("de"),
   "sector-boundary": sectorGuide("de"),
   "cpu-affinity": {

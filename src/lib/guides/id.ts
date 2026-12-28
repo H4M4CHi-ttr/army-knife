@@ -1,3 +1,4 @@
+import { dibGuide } from "../dib-stride-guide.ts";
 import { pcmGuide } from "../pcm-offset-guide.ts";
 import { sectorGuide } from "../sector-boundary-guide.ts";
 import type { ToolId } from "../catalog.ts";
@@ -59,6 +60,7 @@ export const toolGuidesId = {
       "Hanya indeks. Tambahkan sheetId dan periksa ukuran lembar sebelum digunakan."
     ]
   },
+  "dib-stride": dibGuide("id"),
   "pcm-offset": pcmGuide("id"),
   "sector-boundary": sectorGuide("id"),
   "cpu-affinity": {
