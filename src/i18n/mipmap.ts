@@ -12,7 +12,9 @@ export const mipMessages = {
     "mip.size": "Dimensions (px)",
     "mip.bytes": "Bytes",
     "mip.error": "Enter decimal integers from 1 to 65536, at most five digits each.",
-    "mip.example": "Four levels: 48 + 16 + 8 + 8 = 80 B. The 1 × 1 level still needs one BC1 block."
+    "mip.example": "Four levels: 48 + 16 + 8 + 8 = 80 B. The 1 × 1 level still needs one BC1 block.",
+    "mip.configure": "Enter the width and height of the largest level in pixels, then choose the texture format.",
+    "mip.read": "Read the byte count in each row. Compare the full-chain total after switching formats while keeping the dimensions unchanged."
   },
   "ja": {
     "tool.mipmap.name": "2Dミップマップ容量",
@@ -27,7 +29,9 @@ export const mipMessages = {
     "mip.size": "寸法（px）",
     "mip.bytes": "バイト数",
     "mip.error": "寸法には1〜65536の整数を各5桁以内の半角数字で入力してください。",
-    "mip.example": "4レベルで48 + 16 + 8 + 8 = 80 B。1 × 1でもBC1ブロックが1個必要です。"
+    "mip.example": "4レベルで48 + 16 + 8 + 8 = 80 B。1 × 1でもBC1ブロックが1個必要です。",
+    "mip.configure": "元の画像の幅・高さをピクセル単位で入力し、画素形式を選びます。",
+    "mip.read": "表で各レベルのバイト数を確認します。寸法を変えずに形式を切り替えると、全レベルの合計を比較できます。"
   },
   "zh-CN": {
     "tool.mipmap.name": "2D 多级纹理大小",
@@ -42,7 +46,9 @@ export const mipMessages = {
     "mip.size": "尺寸（px）",
     "mip.bytes": "字节数",
     "mip.error": "宽高须为 1 至 65536 的十进制整数，各不超过五位。",
-    "mip.example": "四级总计 48 + 16 + 8 + 8 = 80 B。1 × 1 也需要一个 BC1 块。"
+    "mip.example": "四级总计 48 + 16 + 8 + 8 = 80 B。1 × 1 也需要一个 BC1 块。",
+    "mip.configure": "输入原始图像的宽度和高度（像素），然后选择纹理格式。",
+    "mip.read": "查看表中各级的字节数。保持尺寸不变并切换格式，即可比较整条链的总大小。"
   },
   "zh-TW": {
     "tool.mipmap.name": "2D 多層級紋理大小",
@@ -57,7 +63,9 @@ export const mipMessages = {
     "mip.size": "尺寸（px）",
     "mip.bytes": "位元組數",
     "mip.error": "寬高須為 1 至 65536 的十進位整數，各不超過五位。",
-    "mip.example": "四個層級共 48 + 16 + 8 + 8 = 80 B。1 × 1 也需要一個 BC1 區塊。"
+    "mip.example": "四個層級共 48 + 16 + 8 + 8 = 80 B。1 × 1 也需要一個 BC1 區塊。",
+    "mip.configure": "輸入原始影像的寬度與高度（像素），再選擇紋理格式。",
+    "mip.read": "從表格查看各層級的位元組數。保持尺寸不變並切換格式，即可比較所有層級的總容量。"
   },
   "ko": {
     "tool.mipmap.name": "2D 밉맵 크기",
@@ -72,7 +80,9 @@ export const mipMessages = {
     "mip.size": "치수 (px)",
     "mip.bytes": "바이트",
     "mip.error": "각 치수에 1~65536 사이의 십진 정수를 다섯 자리 이내로 입력하세요.",
-    "mip.example": "4개 레벨의 합계는 48 + 16 + 8 + 8 = 80 B입니다. 1 × 1도 BC1 블록 하나가 필요합니다."
+    "mip.example": "4개 레벨의 합계는 48 + 16 + 8 + 8 = 80 B입니다. 1 × 1도 BC1 블록 하나가 필요합니다.",
+    "mip.configure": "원본 이미지의 너비와 높이를 픽셀 단위로 입력하고 텍스처 형식을 선택하세요.",
+    "mip.read": "표에서 각 레벨의 바이트 수를 확인하세요. 크기를 그대로 두고 형식을 바꾸면 전체 레벨의 합계를 비교할 수 있습니다."
   },
   "es": {
     "tool.mipmap.name": "Tamaño de mipmaps 2D",
@@ -87,7 +97,9 @@ export const mipMessages = {
     "mip.size": "Dimensiones (px)",
     "mip.bytes": "Bytes",
     "mip.error": "Introduce enteros decimales de 1 a 65536, de hasta cinco dígitos cada uno.",
-    "mip.example": "Cuatro niveles: 48 + 16 + 8 + 8 = 80 B. Incluso 1 × 1 necesita un bloque BC1."
+    "mip.example": "Cuatro niveles: 48 + 16 + 8 + 8 = 80 B. Incluso 1 × 1 necesita un bloque BC1.",
+    "mip.configure": "Introduce el ancho y el alto del nivel original en píxeles y elige el formato de textura.",
+    "mip.read": "Lee los bytes de cada fila. Cambia de formato sin modificar las dimensiones para comparar el total de la cadena."
   },
   "fr": {
     "tool.mipmap.name": "Taille des mipmaps 2D",
@@ -102,7 +114,9 @@ export const mipMessages = {
     "mip.size": "Dimensions (px)",
     "mip.bytes": "Octets",
     "mip.error": "Saisissez des entiers décimaux de 1 à 65536, de cinq chiffres au plus.",
-    "mip.example": "Quatre niveaux : 48 + 16 + 8 + 8 = 80 B. Même le niveau 1 × 1 occupe un bloc BC1."
+    "mip.example": "Quatre niveaux : 48 + 16 + 8 + 8 = 80 B. Même le niveau 1 × 1 occupe un bloc BC1.",
+    "mip.configure": "Saisissez la largeur et la hauteur du niveau d’origine en pixels, puis choisissez le format de la texture.",
+    "mip.read": "Lisez le nombre d’octets sur chaque ligne. Changez de format sans modifier les dimensions pour comparer les totaux."
   },
   "de": {
     "tool.mipmap.name": "2D-Mipmap-Größe",
@@ -117,7 +131,9 @@ export const mipMessages = {
     "mip.size": "Maße (px)",
     "mip.bytes": "Byte",
     "mip.error": "Dezimalzahlen von 1 bis 65536 mit höchstens fünf Stellen je Maß eingeben.",
-    "mip.example": "Vier Stufen: 48 + 16 + 8 + 8 = 80 B. Selbst 1 × 1 benötigt einen BC1-Block."
+    "mip.example": "Vier Stufen: 48 + 16 + 8 + 8 = 80 B. Selbst 1 × 1 benötigt einen BC1-Block.",
+    "mip.configure": "Breite und Höhe der Ausgangstextur in Pixeln eingeben und das Pixelformat wählen.",
+    "mip.read": "Die Bytezahl jeder Stufe in der Tabelle ablesen. Bei unveränderten Maßen das Format wechseln, um die Summen zu vergleichen."
   },
   "pt-BR": {
     "tool.mipmap.name": "Tamanho de mipmaps 2D",
@@ -132,7 +148,9 @@ export const mipMessages = {
     "mip.size": "Dimensões (px)",
     "mip.bytes": "Bytes",
     "mip.error": "Insira inteiros decimais de 1 a 65536, com até cinco dígitos cada.",
-    "mip.example": "Quatro níveis: 48 + 16 + 8 + 8 = 80 B. Até o nível de 1 × 1 requer um bloco BC1."
+    "mip.example": "Quatro níveis: 48 + 16 + 8 + 8 = 80 B. Até o nível de 1 × 1 requer um bloco BC1.",
+    "mip.configure": "Insira a largura e a altura do nível original em pixels e selecione o formato da textura.",
+    "mip.read": "Confira os bytes em cada linha. Mantenha as dimensões e altere o formato para comparar o total de toda a cadeia."
   },
   "id": {
     "tool.mipmap.name": "Ukuran mipmap 2D",
@@ -147,7 +165,9 @@ export const mipMessages = {
     "mip.size": "Dimensi (px)",
     "mip.bytes": "Bita",
     "mip.error": "Masukkan bilangan bulat desimal dari 1 hingga 65536, masing-masing maksimal lima digit.",
-    "mip.example": "Empat tingkat: 48 + 16 + 8 + 8 = 80 B. Ukuran 1 × 1 tetap membutuhkan satu blok BC1."
+    "mip.example": "Empat tingkat: 48 + 16 + 8 + 8 = 80 B. Ukuran 1 × 1 tetap membutuhkan satu blok BC1.",
+    "mip.configure": "Masukkan lebar dan tinggi tingkat awal dalam piksel, lalu pilih format tekstur.",
+    "mip.read": "Baca jumlah bita di setiap baris. Ubah format tanpa mengubah dimensi untuk membandingkan total seluruh tingkat."
   },
   "vi": {
     "tool.mipmap.name": "Dung lượng mipmap 2D",
@@ -162,6 +182,8 @@ export const mipMessages = {
     "mip.size": "Kích thước (px)",
     "mip.bytes": "Số byte",
     "mip.error": "Nhập số nguyên thập phân từ 1 đến 65536, mỗi số tối đa năm chữ số.",
-    "mip.example": "Bốn mức: 48 + 16 + 8 + 8 = 80 B. Ngay cả mức 1 × 1 cũng cần một khối BC1."
+    "mip.example": "Bốn mức: 48 + 16 + 8 + 8 = 80 B. Ngay cả mức 1 × 1 cũng cần một khối BC1.",
+    "mip.configure": "Nhập chiều rộng và chiều cao của mức gốc theo pixel, rồi chọn định dạng kết cấu.",
+    "mip.read": "Xem số byte trên từng dòng. Giữ nguyên kích thước và đổi định dạng để so sánh tổng dung lượng của các mức."
   }
 } as const;
