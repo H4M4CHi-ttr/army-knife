@@ -28,6 +28,7 @@ export type ToolId =
   | "sqlite-varint"
   | "iso-week"
   | "a1-range"
+  | "mipmap"
   | "dib-stride"
   | "pcm-offset"
   | "sector-boundary"
@@ -188,6 +189,8 @@ export const tools: readonly ToolDefinition[] = [
     keywords: "iso week date calendar week-year 8601 週番号 週次 暦日", color: "blue" },
   { id: "a1-range", category: "data", wasm: false, devtoys: false,
     keywords: "a1 gridrange sheets excel spreadsheet index range row column 表計算 セル 範囲", color: "blue" },
+  { id: "mipmap", category: "data", wasm: false, devtoys: false,
+    keywords: "mipmap mip map texture BC1 BC3 DXT1 DXT5 RGBA8 blocks texel glyph atlas text rendering texture memory ミップマップ テクスチャ 容量 紋理 纹理 밉맵", color: "blue" },
   { id: "dib-stride", category: "data", wasm: false, devtoys: false,
     keywords: "DIB stride bitmap BMP bitmapinfoheader row pitch pixel scanline DWORD padding bpp 画像 ビットマップ 行ストライド パディング 位图 點陣圖 비트맵", color: "blue" },
   { id: "pcm-offset", category: "data", wasm: false, devtoys: false,

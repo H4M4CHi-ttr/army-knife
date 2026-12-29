@@ -1,3 +1,4 @@
+import { mipGuide } from "../mipmap-guide.ts";
 import { dibGuide } from "../dib-stride-guide.ts";
 import { pcmGuide } from "../pcm-offset-guide.ts";
 import { sectorGuide } from "../sector-boundary-guide.ts";
@@ -60,6 +61,7 @@ export const toolGuidesId = {
       "Hanya indeks. Tambahkan sheetId dan periksa ukuran lembar sebelum digunakan."
     ]
   },
+  "mipmap": mipGuide("id"),
   "dib-stride": dibGuide("id"),
   "pcm-offset": pcmGuide("id"),
   "sector-boundary": sectorGuide("id"),

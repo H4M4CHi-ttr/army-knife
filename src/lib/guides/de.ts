@@ -1,3 +1,4 @@
+import { mipGuide } from "../mipmap-guide.ts";
 import { dibGuide } from "../dib-stride-guide.ts";
 import { pcmGuide } from "../pcm-offset-guide.ts";
 import { sectorGuide } from "../sector-boundary-guide.ts";
@@ -60,6 +61,7 @@ export const toolGuidesDe = {
       "Nur Indizes. Vor Nutzung sheetId ergänzen und Blattgröße prüfen."
     ]
   },
+  "mipmap": mipGuide("de"),
   "dib-stride": dibGuide("de"),
   "pcm-offset": pcmGuide("de"),
   "sector-boundary": sectorGuide("de"),

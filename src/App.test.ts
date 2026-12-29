@@ -502,6 +502,17 @@ describe("App integration with real local tools", () => {
     expect(result().exists()).toBe(false);
   });
 
+  it("updates every mip level after a format or size change and clears invalid output", async () => {
+    const wrapper = await mountPage(toolPath("en", "mipmap"));
+    await expectElement(wrapper, "#mipmap-input");
+    const total = () => wrapper.get('[data-testid="mip-total"]').text();
+    expect(total()).toBe("80 B");
+    await wrapper.get("#mip-format").setValue("RGBA8");
+    expect(total()).toBe("508 B");
+    await wrapper.get("#mip-height").setValue("0");
+    expect(wrapper.find('[data-testid="mip-result"]').exists()).toBe(false);
+  });
+
   it("recalculates DIB padding and removes stale results", async () => {
     const wrapper = await mountPage(toolPath("en", "dib-stride"));
     await expectElement(wrapper, "#dib-stride-input");

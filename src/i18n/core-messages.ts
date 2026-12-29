@@ -2,6 +2,7 @@ import { objectFitMessages } from "./object-fit.ts";
 import { sqliteVarintMessages } from "./sqlite-varint.ts";
 import { isoWeekMessages } from "./iso-week.ts";
 import { a1RangeMessages } from "./a1-range.ts";
+import { mipMessages } from "./mipmap.ts";
 import { dibMessages } from "./dib-stride.ts";
 import { pcmMessages } from "./pcm-offset.ts";
 import { sectorMessages } from "./sector-boundary.ts";
@@ -95,6 +96,7 @@ export const coreMessages = {
     ...sqliteVarintMessages.en,
     ...isoWeekMessages.en,
     ...a1RangeMessages.en,
+    ...mipMessages.en,
     ...dibMessages.en,
     ...pcmMessages.en,
     ...sectorMessages.en,
@@ -181,6 +183,7 @@ export const coreMessages = {
     ...sqliteVarintMessages.ja,
     ...isoWeekMessages.ja,
     ...a1RangeMessages.ja,
+    ...mipMessages.ja,
     ...dibMessages.ja,
     ...pcmMessages.ja,
     ...sectorMessages.ja,
@@ -267,6 +270,7 @@ export const coreMessages = {
     ...sqliteVarintMessages["zh-CN"],
     ...isoWeekMessages["zh-CN"],
     ...a1RangeMessages["zh-CN"],
+    ...mipMessages["zh-CN"],
     ...dibMessages["zh-CN"],
     ...pcmMessages["zh-CN"],
     ...sectorMessages["zh-CN"],
@@ -353,6 +357,7 @@ export const coreMessages = {
     ...sqliteVarintMessages["zh-TW"],
     ...isoWeekMessages["zh-TW"],
     ...a1RangeMessages["zh-TW"],
+    ...mipMessages["zh-TW"],
     ...dibMessages["zh-TW"],
     ...pcmMessages["zh-TW"],
     ...sectorMessages["zh-TW"],
@@ -439,6 +444,7 @@ export const coreMessages = {
     ...sqliteVarintMessages.ko,
     ...isoWeekMessages.ko,
     ...a1RangeMessages.ko,
+    ...mipMessages.ko,
     ...dibMessages.ko,
     ...pcmMessages.ko,
     ...sectorMessages.ko,
