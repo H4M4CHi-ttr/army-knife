@@ -1,5 +1,9 @@
 # DevToys overlap policy
 
+## 2D mipmap size (2026-12-30 JST)
+
+The [official bundled tool catalog](https://devtoys.app/) lists image conversion but no 2D texture mip-chain payload calculator. This [size planner](mipmap.md) computes per-level texel or block storage without reading image data. Unlike the DIB row tool, it counts complete sub-4×4 BC blocks and does not apply bitmap row padding. Defaults **on**; extensions are outside the comparison.
+
 ## Windows DIB row stride (2026-12-29 JST)
 
 The [official default DevToys catalog](https://devtoys.app/) includes image conversion, but no dedicated packed-row layout calculator. This [minimum-stride planner](dib-stride.md) does not open or convert images. It defaults **on**; third-party extensions are outside the comparison.

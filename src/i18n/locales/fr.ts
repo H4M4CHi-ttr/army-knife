@@ -1,9 +1,11 @@
+import { mipMessages } from "../mipmap.ts";
 import { dibMessages } from "../dib-stride.ts";
 import { pcmMessages } from "../pcm-offset.ts";
 import { sectorMessages } from "../sector-boundary.ts";
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesFr = {
+  ...mipMessages["fr"],
   ...dibMessages["fr"],
   ...pcmMessages["fr"],
   ...sectorMessages["fr"],
