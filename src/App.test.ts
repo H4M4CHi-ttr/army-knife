@@ -504,7 +504,7 @@ describe("App integration with real local tools", () => {
 
   it("calculates a dense glTF accessor range, reports overflow and invalidates stale results", async () => {
     const wrapper = await mountPage(toolPath("en", "gltf-accessor"));
-    await expectElement(wrapper, "#gltf-count");
+    await expectElement(wrapper, "#gltf-accessor-input");
     expect(wrapper.get('[data-testid="gltf-range"]').text()).toBe("[76, 136)");
     expect(wrapper.get('[data-testid="gltf-required"]').text()).toBe("72 B");
     await wrapper.get("#gltf-viewLength").setValue("71");

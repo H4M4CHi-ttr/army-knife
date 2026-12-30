@@ -12,11 +12,11 @@ const example: AccessorInput = {
 const input = ref({ ...example });
 const result = computed(() => accessorLayout(input.value));
 const fields = [
-  { key: "count", label: "accessor.count" },
-  { key: "offset", label: "accessor.byteOffset" },
-  { key: "viewOffset", label: "bufferView.byteOffset" },
-  { key: "viewLength", label: "bufferView.byteLength" },
-  { key: "stride", label: "bufferView.byteStride" },
+  { key: "count", id: "gltf-accessor-input", label: "accessor.count" },
+  { key: "offset", id: "gltf-offset", label: "accessor.byteOffset" },
+  { key: "viewOffset", id: "gltf-viewOffset", label: "bufferView.byteOffset" },
+  { key: "viewLength", id: "gltf-viewLength", label: "bufferView.byteLength" },
+  { key: "stride", id: "gltf-stride", label: "bufferView.byteStride" },
 ] as const;
 
 function sample() { input.value = { ...example }; }
@@ -38,8 +38,8 @@ function sample() { input.value = { ...example }; }
         </select>
       </div>
       <div v-for="field in fields" :key="field.key" class="min-w-0">
-        <label :for="'gltf-' + field.key" class="field-label block break-all">{{ field.label }}</label>
-        <input :id="'gltf-' + field.key" v-model="input[field.key]" class="w-full rounded-md border bg-background p-2 font-mono text-base" type="text" inputmode="numeric" autocomplete="off" />
+        <label :for="field.id" class="field-label block break-all">{{ field.label }}</label>
+        <input :id="field.id" v-model="input[field.key]" class="w-full rounded-md border bg-background p-2 font-mono text-base" type="text" inputmode="numeric" autocomplete="off" />
       </div>
     </div>
     <p class="hint my-2">{{ t("gltf.rule") }}</p>

@@ -6,7 +6,7 @@ test("opens the glTF accessor planner and measures matrix padding", async ({ pag
   await expect(page.getByTestId("gltf-range")).toHaveText("[76, 136)");
   await page.locator("#gltf-type").selectOption("MAT3");
   await page.locator("#gltf-component").selectOption("5123");
-  await page.locator("#gltf-count").fill("2");
+  await page.locator("#gltf-accessor-input").fill("2");
   await page.locator("#gltf-offset").fill("0");
   await page.locator("#gltf-viewLength").fill("48");
   await page.locator("#gltf-stride").fill("");

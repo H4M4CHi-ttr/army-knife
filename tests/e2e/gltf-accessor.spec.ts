@@ -34,7 +34,7 @@ test("keyboard, matrix padding, stale result and input privacy", async ({ page, 
   await expect(page.locator("#gltf-component")).toBeFocused();
   await page.locator("#gltf-type").selectOption("MAT3");
   await page.locator("#gltf-component").selectOption("5123");
-  await page.locator("#gltf-count").fill("2");
+  await page.locator("#gltf-accessor-input").fill("2");
   await page.locator("#gltf-offset").fill("0");
   await page.locator("#gltf-viewLength").fill("48");
   await page.locator("#gltf-stride").fill("");
@@ -46,11 +46,11 @@ test("keyboard, matrix padding, stale result and input privacy", async ({ page, 
   await expect(page.getByTestId("gltf-result")).toHaveCount(0);
   await page.locator("#gltf-stride").fill("");
   const marker = "4132789020";
-  await page.locator("#gltf-count").fill(marker);
+  await page.locator("#gltf-accessor-input").fill(marker);
   await expect(page.getByTestId("gltf-result")).toBeVisible();
   expect(await page.evaluate(() => JSON.stringify([location.href, localStorage, sessionStorage]))).not.toContain(marker);
   await page.reload();
-  await expect(page.locator("#gltf-count")).toHaveValue("3");
+  await expect(page.locator("#gltf-accessor-input")).toHaveValue("3");
   expect(errors).toEqual([]);
   for (const { url, method, body } of requests) {
     expect(url.origin).toBe(new URL(baseURL!).origin);
