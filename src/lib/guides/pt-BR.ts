@@ -1,3 +1,4 @@
+import { gltfGuide } from "../gltf-accessor-guide.ts";
 import { mipGuide } from "../mipmap-guide.ts";
 import { dibGuide } from "../dib-stride-guide.ts";
 import { pcmGuide } from "../pcm-offset-guide.ts";
@@ -61,6 +62,7 @@ export const toolGuidesPtBR = {
       "Somente índices. Adicione sheetId e confira o tamanho da planilha antes de usar."
     ]
   },
+  "gltf-accessor": gltfGuide("pt-BR"),
   "mipmap": mipGuide("pt-BR"),
   "dib-stride": dibGuide("pt-BR"),
   "pcm-offset": pcmGuide("pt-BR"),

@@ -502,6 +502,20 @@ describe("App integration with real local tools", () => {
     expect(result().exists()).toBe(false);
   });
 
+  it("calculates a dense glTF accessor range, reports overflow and invalidates stale results", async () => {
+    const wrapper = await mountPage(toolPath("en", "gltf-accessor"));
+    await expectElement(wrapper, "#gltf-count");
+    expect(wrapper.get('[data-testid="gltf-range"]').text()).toBe("[76, 136)");
+    expect(wrapper.get('[data-testid="gltf-required"]').text()).toBe("72 B");
+    await wrapper.get("#gltf-viewLength").setValue("71");
+    expect(wrapper.get('[data-testid="gltf-result"]').text()).toContain("Bytes missing");
+    expect(wrapper.get('[data-testid="gltf-gap"]').text()).toBe("1 B");
+    await wrapper.get("#gltf-stride").setValue("8");
+    expect(wrapper.find('[data-testid="gltf-result"]').exists()).toBe(false);
+    await wrapper.get("#gltf-stride").setValue("");
+    expect(wrapper.get('[data-testid="gltf-required"]').text()).toBe("48 B");
+  });
+
   it("updates every mip level after a format or size change and clears invalid output", async () => {
     const wrapper = await mountPage(toolPath("en", "mipmap"));
     await expectElement(wrapper, "#mipmap-input");

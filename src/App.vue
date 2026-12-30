@@ -74,6 +74,7 @@ const ObjectFitTool = defineAsyncComponent(() => import("@/components/tools/Obje
 const SqliteVarintTool = defineAsyncComponent(() => import("@/components/tools/SqliteVarintTool.vue"));
 const IsoWeekTool = defineAsyncComponent(() => import("@/components/tools/IsoWeekTool.vue"));
 const A1RangeTool = defineAsyncComponent(() => import("@/components/tools/A1RangeTool.vue"));
+const GltfAccessorTool = defineAsyncComponent(() => import("@/components/tools/GltfAccessorTool.vue"));
 const MipmapTool = defineAsyncComponent(() => import("@/components/tools/MipmapTool.vue"));
 const DibStrideTool = defineAsyncComponent(() => import("@/components/tools/DibStrideTool.vue"));
 const PcmOffsetTool = defineAsyncComponent(() => import("@/components/tools/PcmOffsetTool.vue"));
@@ -903,6 +904,7 @@ onBeforeUnmount(() => {
             <SqliteVarintTool v-else-if="selectedTool.id === 'sqlite-varint'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <IsoWeekTool v-else-if="selectedTool.id === 'iso-week'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <A1RangeTool v-else-if="selectedTool.id === 'a1-range'" :key="`${selectedTool.id}:${preferences.locale}`" />
+            <GltfAccessorTool v-else-if="selectedTool.id === 'gltf-accessor'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <MipmapTool v-else-if="selectedTool.id === 'mipmap'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <DibStrideTool v-else-if="selectedTool.id === 'dib-stride'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <PcmOffsetTool v-else-if="selectedTool.id === 'pcm-offset'" :key="`${selectedTool.id}:${preferences.locale}`" />

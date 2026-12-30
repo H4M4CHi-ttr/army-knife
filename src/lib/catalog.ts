@@ -28,6 +28,7 @@ export type ToolId =
   | "sqlite-varint"
   | "iso-week"
   | "a1-range"
+  | "gltf-accessor"
   | "mipmap"
   | "dib-stride"
   | "pcm-offset"
@@ -189,6 +190,8 @@ export const tools: readonly ToolDefinition[] = [
     keywords: "iso week date calendar week-year 8601 週番号 週次 暦日", color: "blue" },
   { id: "a1-range", category: "data", wasm: false, devtoys: false,
     keywords: "a1 gridrange sheets excel spreadsheet index range row column 表計算 セル 範囲", color: "blue" },
+  { id: "gltf-accessor", category: "data", wasm: false, devtoys: false,
+    keywords: "glTF GLB accessor bufferView byteOffset byteStride packed vertex matrix animation binary layout バッファ 頂点 アクセサ 缓冲 存取 버퍼", color: "blue" },
   { id: "mipmap", category: "data", wasm: false, devtoys: false,
     keywords: "mipmap mip map texture BC1 BC3 DXT1 DXT5 RGBA8 blocks texel glyph atlas text rendering texture memory ミップマップ テクスチャ 容量 紋理 纹理 밉맵", color: "blue" },
   { id: "dib-stride", category: "data", wasm: false, devtoys: false,

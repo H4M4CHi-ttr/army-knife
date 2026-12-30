@@ -1,3 +1,4 @@
+import { gltfMessages } from "../gltf-accessor.ts";
 import { mipMessages } from "../mipmap.ts";
 import { dibMessages } from "../dib-stride.ts";
 import { pcmMessages } from "../pcm-offset.ts";
@@ -5,6 +6,7 @@ import { sectorMessages } from "../sector-boundary.ts";
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesId = {
+  ...gltfMessages["id"],
   ...mipMessages["id"],
   ...dibMessages["id"],
   ...pcmMessages["id"],

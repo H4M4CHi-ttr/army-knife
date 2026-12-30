@@ -1,5 +1,9 @@
 # DevToys overlap policy
 
+## glTF accessor byte layout (2026-12-31 JST)
+
+The [official bundled DevToys catalog](https://devtoys.app/) lists no glTF accessor layout planner. The [accessor calculator](gltf-accessor.md) complements the existing raster payload and binary viewing tools by predicting byte spans, alignment and bufferView length of dense 3D geometry data without a file. It defaults **on**; community extensions are outside the comparison.
+
 ## 2D mipmap size (2026-12-30 JST)
 
 The [official bundled tool catalog](https://devtoys.app/) lists image conversion but no 2D texture mip-chain payload calculator. This [size planner](mipmap.md) computes per-level texel or block storage without reading image data. Unlike the DIB row tool, it counts complete sub-4×4 BC blocks and does not apply bitmap row padding. Defaults **on**; extensions are outside the comparison.
