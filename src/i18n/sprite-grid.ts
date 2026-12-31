@@ -15,7 +15,8 @@ export const spriteMessages = {
     "sprite.error": "Enter ASCII integers: dimensions 1–65535, margin and gap 0–65535 (up to 5 digits); index 0–4294967295 (up to 10 digits).",
     "sprite.missing": "No complete frame at this index.",
     "sprite.step": "Enter the sheet and frame dimensions, then select a zero-based frame in left-to-right, top-to-bottom order.",
-    "sprite.example": "The sheet fits 4 columns and 2 rows. Frame 5 starts at (19, 19) and is 16 × 16 px."
+    "sprite.example": "The sheet fits 4 columns and 2 rows. Frame 5 starts at (19, 19) and is 16 × 16 px.",
+    "sprite.read": "Use columns × rows as the frame count. Read the selected crop as x, y, width and height; the final valid index is the count minus one."
   },
   "ja": {
     "tool.sprite-grid.name": "スプライトシートのコマ位置",
@@ -33,7 +34,8 @@ export const spriteMessages = {
     "sprite.error": "半角整数で入力してください。寸法は1～65535、余白・間隔は0～65535（各5桁まで）、番号は0～4294967295（10桁まで）です。",
     "sprite.missing": "この番号に対応する完全なコマはありません。",
     "sprite.step": "シートとコマの寸法を入力し、左から右、上から下の順に0から数えたコマ番号を指定します。",
-    "sprite.example": "4列2行の8コマが収まります。5番の左上は (19, 19)、大きさは16 × 16 pxです。"
+    "sprite.example": "4列2行の8コマが収まります。5番の左上は (19, 19)、大きさは16 × 16 pxです。",
+    "sprite.read": "列数×行数が全コマ数です。切り出し欄は左上のx・yと幅・高さを示します。最後のコマ番号は全コマ数から1を引いた値です。"
   },
   "zh-CN": {
     "tool.sprite-grid.name": "精灵图帧定位",
@@ -51,7 +53,8 @@ export const spriteMessages = {
     "sprite.error": "使用半角整数：尺寸 1–65535，边距和间距 0–65535（最多 5 位），编号 0–4294967295（最多 10 位）。",
     "sprite.missing": "此编号没有对应的完整帧。",
     "sprite.step": "输入图集与帧尺寸，然后按从左到右、从上到下的顺序填写从 0 开始的编号。",
-    "sprite.example": "图集可容纳 4 列 2 行。第 5 号帧起点为 (19, 19)，大小为 16 × 16 px。"
+    "sprite.example": "图集可容纳 4 列 2 行。第 5 号帧起点为 (19, 19)，大小为 16 × 16 px。",
+    "sprite.read": "列数乘行数得到总帧数。裁切结果依次为左上角 x、y、宽度和高度；最后一帧的编号是总数减一。"
   },
   "zh-TW": {
     "tool.sprite-grid.name": "精靈圖幀位置",
@@ -69,7 +72,8 @@ export const spriteMessages = {
     "sprite.error": "請輸入半形整數：尺寸 1–65535，邊距與間距 0–65535（最多 5 位），編號 0–4294967295（最多 10 位）。",
     "sprite.missing": "此編號沒有對應的完整幀。",
     "sprite.step": "輸入圖集與幀尺寸，再依從左到右、從上到下的順序填入從 0 開始的編號。",
-    "sprite.example": "圖集可容納 4 欄 2 列。編號 5 的起點是 (19, 19)，大小為 16 × 16 px。"
+    "sprite.example": "圖集可容納 4 欄 2 列。編號 5 的起點是 (19, 19)，大小為 16 × 16 px。",
+    "sprite.read": "欄數乘列數就是總幀數。裁切結果依序為左上角 x、y、寬度與高度；最後一幀的編號是總數減一。"
   },
   "ko": {
     "tool.sprite-grid.name": "스프라이트 시트 프레임 위치",
@@ -87,7 +91,8 @@ export const spriteMessages = {
     "sprite.error": "반각 정수를 입력하세요. 크기는 1–65535, 여백과 간격은 0–65535(각 5자리 이하), 번호는 0–4294967295(10자리 이하)입니다.",
     "sprite.missing": "이 번호에 해당하는 온전한 프레임이 없습니다.",
     "sprite.step": "시트와 프레임의 크기를 입력하고 왼쪽에서 오른쪽, 위에서 아래로 0부터 센 프레임 번호를 지정하세요.",
-    "sprite.example": "4열 2행이 들어갑니다. 5번 프레임의 시작점은 (19, 19)이며 크기는 16 × 16 px입니다."
+    "sprite.example": "4열 2행이 들어갑니다. 5번 프레임의 시작점은 (19, 19)이며 크기는 16 × 16 px입니다.",
+    "sprite.read": "열 수와 행 수를 곱한 값이 전체 프레임 수입니다. 자르기 값은 왼쪽 위 x, y, 너비, 높이 순서이며 마지막 번호는 전체 개수에서 1을 뺀 값입니다."
   },
   "es": {
     "tool.sprite-grid.name": "Localizador de fotogramas de sprites",
@@ -105,7 +110,8 @@ export const spriteMessages = {
     "sprite.error": "Usa enteros ASCII: dimensiones 1–65535, margen y separación 0–65535 (hasta 5 dígitos); índice 0–4294967295 (hasta 10).",
     "sprite.missing": "No hay un fotograma completo en ese índice.",
     "sprite.step": "Introduce las dimensiones de la hoja y el fotograma. Indica el índice empezando por 0, de izquierda a derecha y de arriba abajo.",
-    "sprite.example": "Caben 4 columnas y 2 filas. El fotograma 5 empieza en (19, 19) y mide 16 × 16 px."
+    "sprite.example": "Caben 4 columnas y 2 filas. El fotograma 5 empieza en (19, 19) y mide 16 × 16 px.",
+    "sprite.read": "Multiplica columnas por filas para obtener el total. Lee el recorte como x, y, ancho y alto; el último índice es el total menos uno."
   },
   "fr": {
     "tool.sprite-grid.name": "Repérage de sprites sur une planche",
@@ -123,7 +129,8 @@ export const spriteMessages = {
     "sprite.error": "Entiers ASCII : dimensions 1–65535, marge et espacement 0–65535 (5 chiffres max.) ; indice 0–4294967295 (10 chiffres max.).",
     "sprite.missing": "Aucun sprite entier à cet indice.",
     "sprite.step": "Saisissez les dimensions de la planche et des sprites. Comptez depuis 0, de gauche à droite puis de haut en bas.",
-    "sprite.example": "Il y a 4 colonnes et 2 lignes. Le sprite 5 commence en (19, 19) et mesure 16 × 16 px."
+    "sprite.example": "Il y a 4 colonnes et 2 lignes. Le sprite 5 commence en (19, 19) et mesure 16 × 16 px.",
+    "sprite.read": "Le produit des colonnes et des lignes donne le total. Le rectangle indique x, y, largeur et hauteur ; le dernier indice vaut le total moins un."
   },
   "de": {
     "tool.sprite-grid.name": "Sprite-Position im Raster",
@@ -141,7 +148,8 @@ export const spriteMessages = {
     "sprite.error": "ASCII-Ganzzahlen: Maße 1–65535, Rand und Abstand 0–65535 (je bis zu 5 Stellen); Index 0–4294967295 (bis zu 10 Stellen).",
     "sprite.missing": "Für diesen Index gibt es keinen vollständigen Frame.",
     "sprite.step": "Bogen- und Framemaße eingeben. Der Index zählt ab 0 von links nach rechts, dann von oben nach unten.",
-    "sprite.example": "Es passen 4 Spalten und 2 Zeilen. Frame 5 beginnt bei (19, 19) und ist 16 × 16 px groß."
+    "sprite.example": "Es passen 4 Spalten und 2 Zeilen. Frame 5 beginnt bei (19, 19) und ist 16 × 16 px groß.",
+    "sprite.read": "Spalten mal Zeilen ergibt die Gesamtzahl. Lies den Ausschnitt als x, y, Breite und Höhe; der letzte Index ist die Gesamtzahl minus eins."
   },
   "pt-BR": {
     "tool.sprite-grid.name": "Localizador de quadros de sprites",
@@ -159,7 +167,8 @@ export const spriteMessages = {
     "sprite.error": "Use inteiros ASCII: dimensões de 1 a 65535; margem e espaçamento de 0 a 65535 (até 5 dígitos); índice de 0 a 4294967295 (até 10).",
     "sprite.missing": "Não há quadro inteiro neste índice.",
     "sprite.step": "Insira as dimensões da folha e do quadro e indique o índice começando em 0, da esquerda para a direita e de cima para baixo.",
-    "sprite.example": "Cabem 4 colunas e 2 linhas. O quadro 5 começa em (19, 19) e mede 16 × 16 px."
+    "sprite.example": "Cabem 4 colunas e 2 linhas. O quadro 5 começa em (19, 19) e mede 16 × 16 px.",
+    "sprite.read": "Multiplique colunas por linhas para obter o total. Leia o recorte como x, y, largura e altura; o último índice é o total menos um."
   },
   "id": {
     "tool.sprite-grid.name": "Pencari bingkai lembar sprite",
@@ -177,7 +186,8 @@ export const spriteMessages = {
     "sprite.error": "Masukkan bilangan bulat ASCII: dimensi 1–65535, margin dan jarak 0–65535 (maks. 5 digit); indeks 0–4294967295 (maks. 10 digit).",
     "sprite.missing": "Tidak ada bingkai utuh pada indeks ini.",
     "sprite.step": "Masukkan ukuran lembar dan bingkai, lalu tentukan indeks dari 0 menurut urutan kiri ke kanan dan atas ke bawah.",
-    "sprite.example": "Muat 4 kolom dan 2 baris. Bingkai 5 mulai di (19, 19) dengan ukuran 16 × 16 px."
+    "sprite.example": "Muat 4 kolom dan 2 baris. Bingkai 5 mulai di (19, 19) dengan ukuran 16 × 16 px.",
+    "sprite.read": "Kalikan kolom dengan baris untuk memperoleh total. Baca potongan sebagai x, y, lebar dan tinggi; indeks terakhir adalah total dikurangi satu."
   },
   "vi": {
     "tool.sprite-grid.name": "Định vị khung hình trong bảng sprite",
@@ -195,6 +205,7 @@ export const spriteMessages = {
     "sprite.error": "Nhập số nguyên ASCII: kích thước 1–65535, lề và khoảng cách 0–65535 (tối đa 5 chữ số); chỉ số 0–4294967295 (tối đa 10 chữ số).",
     "sprite.missing": "Không có khung nguyên vẹn tại chỉ số này.",
     "sprite.step": "Nhập kích thước bảng và khung, sau đó chọn chỉ số từ 0 theo thứ tự trái sang phải, trên xuống dưới.",
-    "sprite.example": "Bảng chứa 4 cột và 2 hàng. Khung 5 bắt đầu tại (19, 19) và có kích thước 16 × 16 px."
+    "sprite.example": "Bảng chứa 4 cột và 2 hàng. Khung 5 bắt đầu tại (19, 19) và có kích thước 16 × 16 px.",
+    "sprite.read": "Nhân số cột với số hàng để biết tổng số khung. Đọc vùng cắt theo thứ tự x, y, rộng, cao; chỉ số cuối cùng bằng tổng số khung trừ một."
   }
 } as const;
