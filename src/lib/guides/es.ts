@@ -1,3 +1,4 @@
+import { spriteGuide } from "../sprite-grid-guide.ts";
 import { gltfGuide } from "../gltf-accessor-guide.ts";
 import { mipGuide } from "../mipmap-guide.ts";
 import { dibGuide } from "../dib-stride-guide.ts";
@@ -62,6 +63,7 @@ export const toolGuidesEs = {
       "Solo índices. Añade sheetId y comprueba el tamaño de la hoja antes de usarlo."
     ]
   },
+  "sprite-grid": spriteGuide("es"),
   "gltf-accessor": gltfGuide("es"),
   "mipmap": mipGuide("es"),
   "dib-stride": dibGuide("es"),

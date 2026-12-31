@@ -2,6 +2,7 @@ import { objectFitGuide } from "./object-fit-guide.ts";
 import { sqliteVarintGuide } from "./sqlite-varint-guide.ts";
 import { isoWeekGuide } from "./iso-week-guide.ts";
 import { a1RangeGuide } from "./a1-range-guide.ts";
+import { spriteCoreGuide } from "./sprite-grid-guide.ts";
 import { gltfCoreGuide } from "./gltf-accessor-guide.ts";
 import { mipCoreGuide } from "./mipmap-guide.ts";
 import { dibCoreGuide } from "./dib-stride-guide.ts";
@@ -183,6 +184,7 @@ export const coreToolGuides = {
   "sqlite-varint": sqliteVarintGuide,
   "iso-week": isoWeekGuide,
   "a1-range": a1RangeGuide,
+  "sprite-grid": spriteCoreGuide,
   "gltf-accessor": gltfCoreGuide,
   "mipmap": mipCoreGuide,
   "dib-stride": dibCoreGuide,

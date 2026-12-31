@@ -73,6 +73,7 @@ describe("browser LinearSVC classifier parity", () => {
   });
 
   it.each([
+    ["sprite sheet", "sprite-grid"],
     ["glTF accessor", "gltf-accessor"],
     ["mipmap", "mipmap"],
     ["DIB stride", "dib-stride"],

@@ -502,6 +502,21 @@ describe("App integration with real local tools", () => {
     expect(result().exists()).toBe(false);
   });
 
+  it("locates a sprite and clears its rectangle for incomplete frames or invalid input", async () => {
+    const wrapper = await mountPage(toolPath("en", "sprite-grid"));
+    await expectElement(wrapper, "#sprite-grid-input");
+    expect(wrapper.get('[data-testid="sprite-rect"]').text()).toBe("19, 19, 16, 16");
+    await wrapper.get("#sprite-index").setValue("8");
+    expect(wrapper.find('[data-testid="sprite-rect"]').exists()).toBe(false);
+    expect(wrapper.get('[data-testid="sprite-grid"]').text()).toBe("4 × 2 = 8");
+    await wrapper.get("#sprite-grid-input").setValue("0");
+    expect(wrapper.find('[data-testid="sprite-grid"]').exists()).toBe(false);
+    expect(wrapper.get('[role="alert"]').isVisible()).toBe(true);
+    await wrapper.get("#sprite-grid-input").setValue("70");
+    await wrapper.get("#sprite-index").setValue("5");
+    expect(wrapper.get('[data-testid="sprite-rect"]').text()).toBe("36, 19, 16, 16");
+  });
+
   it("calculates a dense glTF accessor range, reports overflow and invalidates stale results", async () => {
     const wrapper = await mountPage(toolPath("en", "gltf-accessor"));
     await expectElement(wrapper, "#gltf-accessor-input");
