@@ -1,3 +1,4 @@
+import { spriteGuide } from "../sprite-grid-guide.ts";
 import { gltfGuide } from "../gltf-accessor-guide.ts";
 import { mipGuide } from "../mipmap-guide.ts";
 import { dibGuide } from "../dib-stride-guide.ts";
@@ -62,6 +63,7 @@ export const toolGuidesId = {
       "Hanya indeks. Tambahkan sheetId dan periksa ukuran lembar sebelum digunakan."
     ]
   },
+  "sprite-grid": spriteGuide("id"),
   "gltf-accessor": gltfGuide("id"),
   "mipmap": mipGuide("id"),
   "dib-stride": dibGuide("id"),

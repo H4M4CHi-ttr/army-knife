@@ -1,3 +1,4 @@
+import { spriteGuide } from "../sprite-grid-guide.ts";
 import { gltfGuide } from "../gltf-accessor-guide.ts";
 import { mipGuide } from "../mipmap-guide.ts";
 import { dibGuide } from "../dib-stride-guide.ts";
@@ -62,6 +63,7 @@ export const toolGuidesPtBR = {
       "Somente índices. Adicione sheetId e confira o tamanho da planilha antes de usar."
     ]
   },
+  "sprite-grid": spriteGuide("pt-BR"),
   "gltf-accessor": gltfGuide("pt-BR"),
   "mipmap": mipGuide("pt-BR"),
   "dib-stride": dibGuide("pt-BR"),

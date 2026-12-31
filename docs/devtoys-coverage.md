@@ -1,5 +1,9 @@
 # DevToys overlap policy
 
+## Sprite sheet frame locator (2027-01-01 JST)
+
+The [bundled DevToys catalog](https://devtoys.app/) includes image conversion but no regular sprite sheet frame locator. Our [local calculator](sprite-grid.md) finds pixel rectangles from dimensions alone, not mipmap storage or image conversion. Defaults **on**; third-party extensions were not classified.
+
 ## glTF accessor byte layout (2026-12-31 JST)
 
 The [official bundled DevToys catalog](https://devtoys.app/) lists no glTF accessor layout planner. The [accessor calculator](gltf-accessor.md) complements the existing raster payload and binary viewing tools by predicting byte spans, alignment and bufferView length of dense 3D geometry data without a file. It defaults **on**; community extensions are outside the comparison.

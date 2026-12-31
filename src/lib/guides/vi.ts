@@ -1,3 +1,4 @@
+import { spriteGuide } from "../sprite-grid-guide.ts";
 import { gltfGuide } from "../gltf-accessor-guide.ts";
 import { mipGuide } from "../mipmap-guide.ts";
 import { dibGuide } from "../dib-stride-guide.ts";
@@ -62,6 +63,7 @@ export const toolGuidesVi = {
       "Chỉ xuất chỉ số. Hãy thêm sheetId và kiểm tra kích thước trang tính trước khi dùng."
     ]
   },
+  "sprite-grid": spriteGuide("vi"),
   "gltf-accessor": gltfGuide("vi"),
   "mipmap": mipGuide("vi"),
   "dib-stride": dibGuide("vi"),

@@ -2,6 +2,7 @@ import { objectFitMessages } from "./object-fit.ts";
 import { sqliteVarintMessages } from "./sqlite-varint.ts";
 import { isoWeekMessages } from "./iso-week.ts";
 import { a1RangeMessages } from "./a1-range.ts";
+import { spriteMessages } from "./sprite-grid.ts";
 import { gltfMessages } from "./gltf-accessor.ts";
 import { mipMessages } from "./mipmap.ts";
 import { dibMessages } from "./dib-stride.ts";
@@ -97,6 +98,7 @@ export const coreMessages = {
     ...sqliteVarintMessages.en,
     ...isoWeekMessages.en,
     ...a1RangeMessages.en,
+    ...spriteMessages.en,
     ...gltfMessages.en,
     ...mipMessages.en,
     ...dibMessages.en,
@@ -185,6 +187,7 @@ export const coreMessages = {
     ...sqliteVarintMessages.ja,
     ...isoWeekMessages.ja,
     ...a1RangeMessages.ja,
+    ...spriteMessages.ja,
     ...gltfMessages.ja,
     ...mipMessages.ja,
     ...dibMessages.ja,
@@ -273,6 +276,7 @@ export const coreMessages = {
     ...sqliteVarintMessages["zh-CN"],
     ...isoWeekMessages["zh-CN"],
     ...a1RangeMessages["zh-CN"],
+    ...spriteMessages["zh-CN"],
     ...gltfMessages["zh-CN"],
     ...mipMessages["zh-CN"],
     ...dibMessages["zh-CN"],
@@ -361,6 +365,7 @@ export const coreMessages = {
     ...sqliteVarintMessages["zh-TW"],
     ...isoWeekMessages["zh-TW"],
     ...a1RangeMessages["zh-TW"],
+    ...spriteMessages["zh-TW"],
     ...gltfMessages["zh-TW"],
     ...mipMessages["zh-TW"],
     ...dibMessages["zh-TW"],
@@ -449,6 +454,7 @@ export const coreMessages = {
     ...sqliteVarintMessages.ko,
     ...isoWeekMessages.ko,
     ...a1RangeMessages.ko,
+    ...spriteMessages.ko,
     ...gltfMessages.ko,
     ...mipMessages.ko,
     ...dibMessages.ko,
