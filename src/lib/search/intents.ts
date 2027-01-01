@@ -58,6 +58,7 @@ export const searchIntents = {
       "2つのJSONの変更点を比較したい",
       "JSONの構造と値の差分を知りたい",
       "JSONオブジェクトのキーの違いを調べる",
+      "ネストしたJSONオブジェクトの追加・削除・変更を比較",
     ],
     "json-format": [
       "JSONをきれいに整形したい",

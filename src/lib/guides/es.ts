@@ -1,3 +1,4 @@
+import { atlasGuide } from "../atlas-bleed-guide.ts";
 import { spriteGuide } from "../sprite-grid-guide.ts";
 import { gltfGuide } from "../gltf-accessor-guide.ts";
 import { mipGuide } from "../mipmap-guide.ts";
@@ -63,6 +64,7 @@ export const toolGuidesEs = {
       "Solo índices. Añade sheetId y comprueba el tamaño de la hoja antes de usarlo."
     ]
   },
+  "atlas-bleed": atlasGuide("es"),
   "sprite-grid": spriteGuide("es"),
   "gltf-accessor": gltfGuide("es"),
   "mipmap": mipGuide("es"),

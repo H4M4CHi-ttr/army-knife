@@ -69,6 +69,7 @@ const icons = {
   "sqlite-varint": Braces,
   "iso-week": CalendarClock,
   "a1-range": TableProperties,
+  "atlas-bleed": Layers,
   "sprite-grid": TableProperties,
   "gltf-accessor": Layers,
   "mipmap": Layers,

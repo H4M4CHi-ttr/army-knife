@@ -1,5 +1,9 @@
 # DevToys overlap policy
 
+## Texture atlas bleed footprint (2027-01-02 JST)
+
+The [bundled DevToys catalog](https://devtoys.app/) lists no atlas sampling-footprint calculator. This [diagnostic](atlas-bleed.md) analyzes repeated-border widths across mip levels in an explicit ideal model; neither sprite crop placement nor texture byte count answers this question. Defaults **on**; third-party extensions are outside the comparison.
+
 ## Sprite sheet frame locator (2027-01-01 JST)
 
 The [bundled DevToys catalog](https://devtoys.app/) includes image conversion but no regular sprite sheet frame locator. Our [local calculator](sprite-grid.md) finds pixel rectangles from dimensions alone, not mipmap storage or image conversion. Defaults **on**; third-party extensions were not classified.

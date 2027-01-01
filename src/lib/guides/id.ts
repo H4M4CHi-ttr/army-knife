@@ -1,3 +1,4 @@
+import { atlasGuide } from "../atlas-bleed-guide.ts";
 import { spriteGuide } from "../sprite-grid-guide.ts";
 import { gltfGuide } from "../gltf-accessor-guide.ts";
 import { mipGuide } from "../mipmap-guide.ts";
@@ -63,6 +64,7 @@ export const toolGuidesId = {
       "Hanya indeks. Tambahkan sheetId dan periksa ukuran lembar sebelum digunakan."
     ]
   },
+  "atlas-bleed": atlasGuide("id"),
   "sprite-grid": spriteGuide("id"),
   "gltf-accessor": gltfGuide("id"),
   "mipmap": mipGuide("id"),

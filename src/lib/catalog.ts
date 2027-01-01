@@ -28,6 +28,7 @@ export type ToolId =
   | "sqlite-varint"
   | "iso-week"
   | "a1-range"
+  | "atlas-bleed"
   | "sprite-grid"
   | "gltf-accessor"
   | "mipmap"
@@ -191,6 +192,8 @@ export const tools: readonly ToolDefinition[] = [
     keywords: "iso week date calendar week-year 8601 週番号 週次 暦日", color: "blue" },
   { id: "a1-range", category: "data", wasm: false, devtoys: false,
     keywords: "a1 gridrange sheets excel spreadsheet index range row column 表計算 セル 範囲", color: "blue" },
+  { id: "atlas-bleed", category: "data", wasm: false, devtoys: false,
+    keywords: "atlas bleed texture atlas mipmap bleeding bilinear trilinear extrusion extrude アトラス 色にじみ テクスチャ ミップマップ 縁 複製 纹理 渗色 紋理 滲色 텍스처 번짐", color: "blue" },
   { id: "sprite-grid", category: "data", wasm: false, devtoys: false,
     keywords: "sprite sheet spritesheet atlas texture tileset tile crop frame index margin spacing スプライトシート コマ 座標 精灵图 精靈圖 스프라이트", color: "blue" },
   { id: "gltf-accessor", category: "data", wasm: false, devtoys: false,

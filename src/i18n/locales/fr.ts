@@ -1,3 +1,4 @@
+import { atlasMessages } from "../atlas-bleed.ts";
 import { spriteMessages } from "../sprite-grid.ts";
 import { gltfMessages } from "../gltf-accessor.ts";
 import { mipMessages } from "../mipmap.ts";
@@ -7,6 +8,7 @@ import { sectorMessages } from "../sector-boundary.ts";
 import type { LocaleMessages } from "../message-schema.ts";
 
 export const messagesFr = {
+  ...atlasMessages["fr"],
   ...spriteMessages["fr"],
   ...gltfMessages["fr"],
   ...mipMessages["fr"],

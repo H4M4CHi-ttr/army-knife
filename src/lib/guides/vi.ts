@@ -1,3 +1,4 @@
+import { atlasGuide } from "../atlas-bleed-guide.ts";
 import { spriteGuide } from "../sprite-grid-guide.ts";
 import { gltfGuide } from "../gltf-accessor-guide.ts";
 import { mipGuide } from "../mipmap-guide.ts";
@@ -63,6 +64,7 @@ export const toolGuidesVi = {
       "Chỉ xuất chỉ số. Hãy thêm sheetId và kiểm tra kích thước trang tính trước khi dùng."
     ]
   },
+  "atlas-bleed": atlasGuide("vi"),
   "sprite-grid": spriteGuide("vi"),
   "gltf-accessor": gltfGuide("vi"),
   "mipmap": mipGuide("vi"),
