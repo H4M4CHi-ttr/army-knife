@@ -52,6 +52,12 @@ function oldSearch(query: string, language: Case[0]) {
 }
 
 describe("local multilingual intent search", () => {
+  it("retains nested JSON comparison and atlas bleed as distinct workflows", () => {
+    expect(searchTools("JSONオブジェクトの追加と削除の比較")[0]?.id).toBe("json-diff");
+    expect(searchTools("atlas bleed")[0]?.id).toBe("atlas-bleed");
+    expect(searchTools("sprite sheet")[0]?.id).toBe("sprite-grid");
+  });
+
   it("indexes both flat and vue-i18n nested message keys", () => {
     expect(searchLabel({ "tool.har.name": "Network Wizard" }, "tool.har.name")).toBe("Network Wizard");
     expect(searchLabel({ tool: { har: { name: "Network Wizard" } } }, "tool.har.name")).toBe("Network Wizard");

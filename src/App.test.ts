@@ -502,6 +502,22 @@ describe("App integration with real local tools", () => {
     expect(result().exists()).toBe(false);
   });
 
+  it("checks atlas border coverage across mip levels without stale results", async () => {
+    const wrapper = await mountPage(toolPath("en", "atlas-bleed"));
+    await expectElement(wrapper, "#atlas-bleed-input");
+    expect(wrapper.get('[data-testid="atlas-status"]').text()).toContain("L2");
+    expect(wrapper.get('[data-testid="atlas-required"]').text()).toBe("3 / 4 / 5 / 4 px");
+    await wrapper.get("#atlas-x").setValue("18");
+    expect(wrapper.get('[data-testid="atlas-status"]').text()).toContain("All selected levels covered");
+    await wrapper.get("#atlas-bleed-input").setValue("63");
+    expect(wrapper.find('[data-testid="atlas-result"]').exists()).toBe(false);
+    expect(wrapper.get('[role="alert"]').isVisible()).toBe(true);
+    await wrapper.get("#atlas-bleed-input").setValue("64");
+    await wrapper.get("#atlas-left").setValue("0");
+    await wrapper.get("#atlas-x").setValue("0");
+    expect(wrapper.get('[data-testid="atlas-status"]').text()).toContain("Footprint outside atlas");
+  });
+
   it("locates a sprite and clears its rectangle for incomplete frames or invalid input", async () => {
     const wrapper = await mountPage(toolPath("en", "sprite-grid"));
     await expectElement(wrapper, "#sprite-grid-input");

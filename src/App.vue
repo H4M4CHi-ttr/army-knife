@@ -74,6 +74,7 @@ const ObjectFitTool = defineAsyncComponent(() => import("@/components/tools/Obje
 const SqliteVarintTool = defineAsyncComponent(() => import("@/components/tools/SqliteVarintTool.vue"));
 const IsoWeekTool = defineAsyncComponent(() => import("@/components/tools/IsoWeekTool.vue"));
 const A1RangeTool = defineAsyncComponent(() => import("@/components/tools/A1RangeTool.vue"));
+const AtlasBleedTool = defineAsyncComponent(() => import("@/components/tools/AtlasBleedTool.vue"));
 const SpriteGridTool = defineAsyncComponent(() => import("@/components/tools/SpriteGridTool.vue"));
 const GltfAccessorTool = defineAsyncComponent(() => import("@/components/tools/GltfAccessorTool.vue"));
 const MipmapTool = defineAsyncComponent(() => import("@/components/tools/MipmapTool.vue"));
@@ -905,6 +906,7 @@ onBeforeUnmount(() => {
             <SqliteVarintTool v-else-if="selectedTool.id === 'sqlite-varint'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <IsoWeekTool v-else-if="selectedTool.id === 'iso-week'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <A1RangeTool v-else-if="selectedTool.id === 'a1-range'" :key="`${selectedTool.id}:${preferences.locale}`" />
+            <AtlasBleedTool v-else-if="selectedTool.id === 'atlas-bleed'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <SpriteGridTool v-else-if="selectedTool.id === 'sprite-grid'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <GltfAccessorTool v-else-if="selectedTool.id === 'gltf-accessor'" :key="`${selectedTool.id}:${preferences.locale}`" />
             <MipmapTool v-else-if="selectedTool.id === 'mipmap'" :key="`${selectedTool.id}:${preferences.locale}`" />

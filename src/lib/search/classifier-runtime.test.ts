@@ -73,6 +73,7 @@ describe("browser LinearSVC classifier parity", () => {
   });
 
   it.each([
+    ["atlas bleed", "atlas-bleed"],
     ["sprite sheet", "sprite-grid"],
     ["glTF accessor", "gltf-accessor"],
     ["mipmap", "mipmap"],
